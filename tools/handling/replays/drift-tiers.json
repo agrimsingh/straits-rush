@@ -1,0 +1,26 @@
+{
+ "name": "drift-tiers",
+ "world": "flat",
+ "spawns": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "heading": 0
+  }
+ ],
+ "startSpeed": [
+  28
+ ],
+ "karts": [
+  [
+   { "ticks": 60, "input": { "throttle": 1 } },
+   { "ticks": 168, "input": { "throttle": 1, "steer": 1, "drift": true } },
+   { "ticks": 408, "input": { "throttle": 1 } },
+   { "ticks": 288, "input": { "throttle": 1, "steer": -1, "drift": true } },
+   { "ticks": 408, "input": { "throttle": 1 } },
+   { "ticks": 408, "input": { "throttle": 1, "steer": 1, "drift": true } },
+   { "ticks": 408, "input": { "throttle": 1 } }
+  ]
+ ]
+}

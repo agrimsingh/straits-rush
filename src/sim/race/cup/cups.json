@@ -1,0 +1,189 @@
+{
+ "cups": [
+  {
+   "id": "rain_tree",
+   "name": "Rain Tree Cup",
+   "color": "#4E9A51"
+  },
+  {
+   "id": "monsoon",
+   "name": "Monsoon Cup",
+   "color": "#3F7FD9"
+  },
+  {
+   "id": "firefly",
+   "name": "Firefly Cup",
+   "color": "#C8D94A"
+  },
+  {
+   "id": "anchor",
+   "name": "Anchor Cup",
+   "color": "#C99A3E"
+  },
+  {
+   "id": "kingfisher",
+   "name": "Kingfisher Cup",
+   "color": "#1FA6C9"
+  },
+  {
+   "id": "equator",
+   "name": "Equator Cup",
+   "color": "#F2683C"
+  }
+ ],
+ "defaultCup": {
+  "cupId": "rain_tree",
+  "trackIds": [
+   "bumboat_bend",
+   "canopy_afterglow",
+   "five_foot_dash",
+   "flyer_lights",
+   "skyline_leap"
+  ]
+ },
+ "layouts": [
+  {
+   "cups": [
+    {
+     "cupId": "rain_tree",
+     "trackIds": [
+      "bumboat_bend",
+      "canning_climb",
+      "five_foot_dash"
+     ]
+    },
+    {
+     "cupId": "monsoon",
+     "trackIds": [
+      "canopy_afterglow",
+      "flyer_lights",
+      "skyline_leap"
+     ]
+    }
+   ]
+  }
+ ],
+ "trackOrder": [
+  "bumboat_bend",
+  "canopy_afterglow",
+  "five_foot_dash",
+  "flyer_lights",
+  "canning_climb",
+  "kampong_corners",
+  "tekka_turns",
+  "orchard_mile",
+  "deco_drift",
+  "kallang_basin",
+  "heartland_loop",
+  "southern_shores",
+  "skyline_leap"
+ ],
+ "finale": [
+  "skyline_leap",
+  "southern_shores"
+ ],
+ "aliases": {
+  "marina_night": "flyer_lights",
+  "floodlight_bay": "flyer_lights",
+  "supertree_loop": "canopy_afterglow",
+  "canopy_run": "canopy_afterglow",
+  "river_run": "bumboat_bend",
+  "quay_run": "bumboat_bend",
+  "chinatown_sprint": "five_foot_dash",
+  "skyline_glide": "skyline_leap",
+  "canning_hill": "canning_climb"
+ },
+ "assembly": {
+  "minSize": 3,
+  "target": 4,
+  "maxSingle": 5
+ },
+ "points": [
+  15,
+  12,
+  10,
+  9,
+  8,
+  7,
+  6,
+  5,
+  4,
+  3,
+  2,
+  1
+ ],
+ "crestGaps": {
+  "1": [
+   0,
+   0,
+   3
+  ],
+  "2": [
+   0,
+   3,
+   5
+  ],
+  "3": [
+   0,
+   3,
+   6
+  ],
+  "4": [
+   3,
+   6,
+   10
+  ],
+  "5": [
+   3,
+   7,
+   12
+  ],
+  "6": [
+   3,
+   9,
+   15
+  ],
+  "7": [
+   5,
+   10,
+   18
+  ],
+  "8": [
+   6,
+   12,
+   20
+  ]
+ },
+ "crestGapFrac": [
+  0.05,
+  0.1,
+  0.17
+ ],
+ "trophies": [
+  "gold",
+  "silver",
+  "bronze"
+ ],
+ "gridSize": 12,
+ "startCoinsPerSlots": 2,
+ "roles": [
+  "contender",
+  "contender",
+  "chaser",
+  "chaser",
+  "chaser",
+  "midfield",
+  "midfield",
+  "midfield",
+  "midfield",
+  "tail",
+  "tail",
+  "midfield"
+ ],
+ "dropOrder": [
+  "midfield",
+  "tail",
+  "chaser",
+  "contender"
+ ]
+}

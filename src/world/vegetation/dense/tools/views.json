@@ -1,0 +1,146 @@
+[
+ {
+  "name": "chase-supertree-loop-1080",
+  "camera": {
+   "chase": true,
+   "track": "supertree-loop",
+   "teleport": {
+    "x": 1101.15,
+    "y": 5.42,
+    "z": 151.93,
+    "heading": -0.1241
+   },
+   "at": 1,
+   "pos": [
+    1100.581,
+    7.624,
+    156.495
+   ],
+   "target": [
+    1103.015,
+    3.999,
+    136.977
+   ],
+   "vfov": 57
+  },
+  "time": 19.6,
+  "weather": "clear",
+  "quality": "medium",
+  "size": [
+   1600,
+   900
+  ],
+  "place": "Heritage Gardens",
+  "ref": "mapillary-1126021092639014",
+  "refPath": "internal/refs/streets/gardens-by-the-bay/mapillary-1126021092639014.jpg",
+  "refMatch": "nearby"
+ },
+ {
+  "name": "chase-supertree-loop-465",
+  "camera": {
+   "chase": true,
+   "track": "supertree-loop",
+   "teleport": {
+    "x": 1403.18,
+    "y": 4.74,
+    "z": -27.9,
+    "heading": 1.7183
+   },
+   "at": 1,
+   "pos": [
+    1407.73,
+    6.942,
+    -28.576
+   ],
+   "target": [
+    1388.26,
+    3.401,
+    -25.683
+   ],
+   "vfov": 57
+  },
+  "time": 19.6,
+  "weather": "clear",
+  "quality": "medium",
+  "size": [
+   1600,
+   900
+  ],
+  "place": "Supertree Grove",
+  "ref": "commons-140763224",
+  "refPath": "internal/refs/streets/supertree-night-paths/commons-140763224.jpg",
+  "refMatch": "nearby"
+ },
+ {
+  "name": "chase-supertree-loop-740",
+  "camera": {
+   "chase": true,
+   "track": "supertree-loop",
+   "teleport": {
+    "x": 1219.94,
+    "y": 5.14,
+    "z": 156.82,
+    "heading": 2.9104
+   },
+   "at": 1,
+   "pos": [
+    1220.994,
+    7.342,
+    152.342
+   ],
+   "target": [
+    1216.478,
+    3.932,
+    171.525
+   ],
+   "vfov": 57
+  },
+  "time": 19.6,
+  "weather": "clear",
+  "quality": "medium",
+  "size": [
+   1600,
+   900
+  ],
+  "place": "Supertree Grove",
+  "ref": "commons-148559698",
+  "refPath": "internal/refs/streets/supertree-grove/commons-148559698.jpg",
+  "refMatch": "nearby"
+ },
+ {
+  "name": "chase-supertree-loop-215",
+  "camera": {
+   "chase": true,
+   "track": "supertree-loop",
+   "teleport": {
+    "x": 1474.63,
+    "y": 4.95,
+    "z": -149.31,
+    "heading": -2.088
+   },
+   "at": 1,
+   "pos": [
+    1470.632,
+    7.15,
+    -151.584
+   ],
+   "target": [
+    1487.768,
+    3.789,
+    -141.836
+   ],
+   "vfov": 57
+  },
+  "time": 19.6,
+  "weather": "clear",
+  "quality": "medium",
+  "size": [
+   1600,
+   900
+  ],
+  "place": "Conservatory Shore",
+  "ref": "mapillary-306948537696004",
+  "refPath": "internal/refs/streets/gardens-by-the-bay/mapillary-306948537696004.jpg",
+  "refMatch": "nearby"
+ }
+]

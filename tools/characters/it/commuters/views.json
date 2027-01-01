@@ -1,0 +1,10 @@
+{"shots":[
+{"id":"rp-bench","title":"Raffles Place MRT platform","station":"raffles-place","time":8.5,"eye":[-167.77,-10,-183.45],"at":[-163.27,-10.6,-191.25],"fov":52},
+{"id":"rp-seats","title":"Raffles Place MRT platform","station":"raffles-place","time":8.5,"eye":[-160.49,-16,-103.31],"at":[-164.99,-16.6,-95.52],"fov":50},
+{"id":"bf-doors","title":"Bayfront MRT platform","station":"bayfront","time":8.5,"eye":[664.33,-15.4,147.01],"at":[668.83,-16,139.22],"fov":44},
+{"id":"bf-edge","title":"Bayfront MRT platform","station":"bayfront","time":8.5,"eye":[704.05,-15.4,89.02],"at":[696.26,-16,93.52],"fov":50},
+{"id":"bus-raffles","title":"Bus stop Raffles Hotel","time":9,"eye":[98.43,5.75,-1284.96],"at":[92.72,5.15,-1292.43],"fov":50},
+{"id":"bus-dhoby","title":"Bus stop Dhoby Ghaut Stn Exit B","time":9,"eye":[-853.17,6.39,-1673.3],"at":[-845.37,5.79,-1668.05],"fov":50},
+{"id":"bus-somerset","title":"Bus stop Somerset Stn","time":9,"eye":[-1585.55,5.75,-1915.23],"at":[-1577.33,5.15,-1910.67],"fov":50},
+{"id":"bus-edward","title":"Bus stop Prince Edward Rd Stn Exit 2","time":9,"eye":[-681.51,5.75,978.63],"at":[-673.45,5.15,973.8],"fov":50}
+]}

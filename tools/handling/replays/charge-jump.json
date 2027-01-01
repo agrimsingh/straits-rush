@@ -1,0 +1,12 @@
+{
+ "name": "charge-jump",
+ "world": "flat",
+ "spawns": [{"x":0,"y":0,"z":0,"heading":0}],
+ "startSpeed": [28],
+ "karts": [[
+   {"ticks": 60, "input": {"throttle":1}},
+   {"ticks": 156, "input": {"throttle":1,"drift":true}},
+   {"ticks": 1, "input": {"throttle":1,"steer":1}},
+   {"ticks": 360, "input": {"throttle":1}}
+ ]]
+}

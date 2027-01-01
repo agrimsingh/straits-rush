@@ -1,0 +1,73 @@
+// Night look of each prominent tower around Marina Bay, read from night photographs.
+// Footprints are oriented boxes in world metres; heights are world y.
+
+import type { TowerLook } from './look';
+
+export const TOWERS: TowerLook[] = [
+  { name: 'Maybank Tower', id: 'w106193386', box: [-53.7, -323.2, -2.0225, 18.7, 11.0], base: 38, top: 178, cap: 172,
+    lit: 0, warm: 0.5, gain: 0, cluster: 0.8, cell: [3.0, 4.48, 0.38], body: 0.45, keep: 1, pad: 6 },
+  // The tower's own baked light map carries its night look; the row stays so later seeds hold.
+  { name: 'OUE Bayfront', id: 'w679032154', box: [-10.5, 7.6, -1.1532, 31.6, 23.7], base: 13.5, top: -100, cap: 84.9,
+    lit: 0, warm: 0.45, gain: 0, cluster: 0.85, cell: [3.0, 4.2, 0.4], body: 1, keep: 1 },
+  // The hero bakes its own window pattern; from afar this lifts it to skyline brightness.
+  { name: '21 Collyer Quay (HSBC)', id: 'w46595384', box: [-24.0, -232.5, 0.2919, 20.2, 13.8], base: 24, top: 101, cap: 92,
+    lit: 0, warm: 0.62, gain: 0, cluster: 0.8, cell: [2.6, 4.0, 0.48], body: 0.12, keep: 3.0 },
+  { name: 'Ocean Financial Centre', id: 'w172915346', box: [-110.5, -11.6, -0.4809, 40.1, 20.7], base: 24, top: 248, cap: 236,
+    lit: 0.6, warm: 0.65, gain: 1.0, cluster: 0.9, cell: [3.0, 4.2, 0.36], body: 0.45, keep: 0.1,
+    accent: 'rim', color: '#fff0d8', accentGain: 1.2, depth: 0 },
+  { name: 'CapitaSpring', id: 'w694047464', box: [-325.1, -99.9, 4.0279, 26.9, 26.3], base: 119, top: 284, cap: 263.0,
+    lit: 0.6, warm: 0.42, gain: 0.9, cluster: 0.95, cell: [5.6, 4.8, 0.45], body: 0.5, keep: 0.2,
+    accent: 'wash', color: '#d8dce4', accentGain: 0.35, depth: 0 },
+  { name: 'NTUC Centre', id: 'w172915350', box: [-35.9, 74.8, -2.5735, 31.6, 21.6], base: 24, top: 166, cap: 148,
+    lit: 0.3, warm: 0.75, gain: 0.9, cluster: 0.7, cell: [3.0, 4.1, 0.42], body: 0.45, keep: 0.1 },
+  // The next three heroes carry their own baked night light; this layer adds a light fill.
+  { name: '16 Collyer Quay', id: 'w407926393', box: [-49.4, -124.1, -1.2925, 15.4, 11.3], base: 27.1, top: 170, cap: 159.4,
+    lit: 0.05, warm: 0.3, gain: 0.6, cluster: 0.7, cell: [2.8, 4.4, 0.4], body: 0.65, keep: 1 },
+  { name: 'MYP Centre', id: 'w171999283', box: [-79.1, -231.7, -3.1157, 21.4, 16.5], base: 30, top: 150, cap: 140,
+    lit: 0, warm: 0.45, gain: 0, cluster: 0.8, cell: [3.0, 5.0, 0.4], body: 0.75, keep: 1 },
+  { name: 'SGX Centre (Singapore Land Tower)', id: 'w46595418', box: [-109.2, -189.5, -0.6654, 20.2, 19.8], base: 28, top: 212, cap: 186.5,
+    lit: 0.1, warm: 0.4, gain: 0.65, cluster: 0.8, cell: [3.3, 3.7, 0.45], body: 0.6, keep: 1 },
+  { name: 'Six Battery Road', id: 'w172916311', box: [-121.4, -280.5, 1.6702, 31.3, 15.1], base: 21.1, top: 176.1, cap: 165.5,
+    lit: 0.52, warm: 0.7, gain: 0.85, cluster: 0.65, cell: [2.7, 3.8, 0.5], body: 0.7, keep: 0.2 },
+  { name: 'Bank of China', id: 'w106193390', box: [-84.8, -305.2, 2.7125, 16.9, 15.1], base: 24, top: 171, cap: 165,
+    lit: 0, warm: 0.35, gain: 0, cluster: 0.5, cell: [2.4, 3.9, 0.5], body: 0.5, keep: 1 },
+  // The hero bakes its own window pattern.
+  { name: '20 Collyer Quay', id: 'w46595385', box: [-32.0, -180.7, -1.3734, 22.8, 18.5], base: 24.9, top: 101.2, cap: 95.2,
+    lit: 0, warm: 0.4, gain: 0, cluster: 0.8, cell: [2.8, 3.7, 0.45], body: 1, keep: 1 },
+  // The hero bakes its own lit rooms; this only calms the reflections.
+  { name: 'Marina Bay Residences', id: 'w116905045', box: [244.5, 368.2, -0.5966, 27.9, 14.3], base: 24.84, top: 230, cap: 189.3,
+    lit: 0, warm: 0.6, gain: 0, cluster: 0.3, cell: [3.0, 3.5, 0.45], body: 0.35, keep: 1 },
+  { name: 'One George Street', id: 'w47300930', box: [-591.1, -309.4, -1.0368, 39.9, 16.0], base: 41, top: 156, cap: 150,
+    lit: 0.4, warm: 0.4, gain: 0.95, cluster: 0.8, cell: [3.0, 4.0, 0.45], body: 0.5, keep: 0.15 },
+  { name: 'Pickering Operations Complex', id: 'w126520582', box: [-536.0, -240.6, 0.453, 23.2, 13.8], base: 24, top: 180, cap: 174,
+    lit: 0.12, warm: 0.2, gain: 0.7, cluster: 0.4, cell: [2.4, 4.0, 0.45], body: 0.55, keep: 0.1 },
+  { name: 'The Arcade', id: 'w171999284', box: [-85.8, -63.6, 0.2652, 25.8, 9.2], base: 14, top: 68, cap: 62,
+    lit: 0.5, warm: 0.95, gain: 0.9, cluster: 0.6, cell: [2.2, 3.6, 0.55], body: 0.55, keep: 0.15 },
+  { name: 'Chevron House', id: 'w106193388', box: [-115.4, -129.0, 0.0885, 29.6, 14.4], base: 24, top: 155, cap: 146,
+    lit: 0.35, warm: 0.25, gain: 0.95, cluster: 0.75, cell: [3.0, 4.0, 0.42], body: 0.45, keep: 0.1 },
+  { name: 'Royal Group Building', id: 'w172002558', box: [-334.2, -189.4, -1.3361, 19.0, 11.8], base: 24, top: 86, cap: 80,
+    lit: 0.3, warm: 0.7, gain: 0.85, cluster: 0.6, cell: [2.4, 3.6, 0.5], body: 0.55, keep: 0.15 },
+  { name: 'Bank of Singapore Centre', id: 'w171999341', box: [-268.3, -121.9, -1.5038, 30.7, 18.5], base: 24, top: 79, cap: 73,
+    lit: 0.5, warm: 0.5, gain: 1.0, cluster: 0.8, cell: [3.0, 3.9, 0.45], body: 0.5, keep: 0.1 },
+  { name: 'CapitaGreen', id: 'w393100853', box: [-323.0, 132.0, -1.0084, 31.1, 28.3], base: 24, top: 248, cap: 232,
+    lit: 0.5, warm: 0.45, gain: 1.0, cluster: 0.8, cell: [3.0, 4.2, 0.45], body: 0.45, keep: 0.15 },
+  { name: 'RB Capita Building', id: 'w171999314', box: [-239.7, -101.0, 0.0859, 12.3, 12.0], base: 24, top: 68, cap: 62,
+    lit: 0.4, warm: 0.65, gain: 0.9, cluster: 0.7, cell: [2.8, 3.8, 0.45], body: 0.5, keep: 0.1 },
+  { name: '6 Raffles Quay', id: 'w47345004', box: [-177.3, 132.9, 2.1283, 21.5, 15.8], base: 24, top: 115, cap: 109,
+    lit: 0.55, warm: 0.3, gain: 1.0, cluster: 0.85, cell: [3.0, 4.0, 0.45], body: 0.45, keep: 0.1,
+    accent: 'rim', color: '#e8f0ff', accentGain: 1.0, depth: 0 },
+  { name: 'Manulife Tower', id: 'w171999340', box: [-446.3, 75.8, -2.6082, 25.6, 19.7], base: 30, top: 139, cap: 133,
+    lit: 0.5, warm: 0.6, gain: 1.0, cluster: 0.8, cell: [3.0, 4.0, 0.45], body: 0.5, keep: 0.15 },
+  { name: 'One Shenton', id: 'w47345021', box: [-269.7, 407.5, 2.0939, 35.0, 14.2], base: 31, top: 217, cap: 210,
+    lit: 0.28, warm: 0.9, gain: 0.95, cluster: 0.2, cell: [3.2, 3.5, 0.55], body: 0.5, keep: 0.2 },
+  // The tower places its own lit floors; from afar this only calms the reflected light on its fins.
+  { name: '18 Robinson', id: 'w424896147', box: [-271.5, 127.1, -1.2982, 20.2, 17.2], base: 60, top: 183, cap: 172,
+    lit: 0, warm: 0.2, gain: 0, cluster: 0.8, cell: [3.0, 4.2, 0.45], body: 0.6, keep: 1 },
+  { name: 'GSH Plaza', id: 'w171999278', box: [-283.3, -6.7, 1.6107, 26.1, 21.9], base: 24, top: 98, cap: 92,
+    lit: 0.4, warm: 0.7, gain: 0.95, cluster: 0.8, cell: [3.0, 3.9, 0.45], body: 0.5, keep: 0.1,
+    accent: 'rim', color: '#ffd8a0', accentGain: 0.9, depth: 0 },
+  { name: 'Fook Hai Building', id: 'w47299042', box: [-720.4, -217.7, -2.5966, 15.3, 14.5], base: 36, top: 89, cap: 83,
+    lit: 0.2, warm: 0.85, gain: 0.8, cluster: 0.4, cell: [2.4, 3.6, 0.5], body: 0.55, keep: 0.15 },
+  { name: 'Marina Bay Suites', id: 'w393092728', box: [-80.7, 299.2, -1.7699, 22.5, 12.1], base: 24, top: 228, cap: 222,
+    lit: 0.25, warm: 0.8, gain: 0.95, cluster: 0.2, cell: [3.2, 3.6, 0.55], body: 0.45, keep: 0.2 },
+];

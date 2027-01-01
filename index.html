@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Straits Rush</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #eee; font-family: system-ui, sans-serif; }
+      #app, #ui { position: fixed; inset: 0; }
+      #ui { pointer-events: none; }
+      #app > canvas { display: block; width: 100%; height: 100%; }
+    </style>
+    <style id="boot-css">
+      /* Startup screen. Fonts are subsets of Big Shoulders and Barlow Semi Condensed (OFL, src/ui/redesign/fonts). */
+      @font-face { font-family: 'BootHead'; src: url(data:font/woff2;base64,d09GMgABAAAAAARwAA8AAAAACHAAAAQWAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgQwcKgZgP1NUQVQyAEQRCAqEWINyATYCJAMgCxIABCAFhRoHIBvvBlFUUSopfhzGbpMhDNEsFKEQ7aMb/xFrluI+nv9vP3773Jkvjrh3k1LdIl0joVJZJNEUfkJL4x3kWRMUa6crOl0hhbMQ7yfpJSfpQa/zS4z/6e+dNhZoNidhF2gie1H/taaNNU0C2zQmFRVINEkjxBTFG3yiecgHCqYBJWJMBJN2iYWdyi6sBOurHVI1WN9q6dKBNRz+jrKb0g4dCInwumKOcWUTxJ6+VmowHIPioiUQTXSjWVkAqAQZ+KixZkTexheqN50L1t4M8ebeXrcpI4ws6UfwpjC5vthR94EKi7/gubulhCvSkGPH/1eAyWP1FECgvxtNBbCBQMS4whIItkDvtnUOIM7g6VVFF+IGUSJkVZsChYYlMMESuAPAuHGF4/KQA3BcrvJh+HFueC8AIgMzxDhYAEzgLcgEoJ8kso7OKiHfGLc0yRY6Gw2a9BvXGlc3GdXWGlZXOXAjXjXEM8Sbpf5tFllyK8sQDFPZYNxoiAuMFvUe2/Wc+zbO0LBlgROvG9c7mSAaUVsZh21mdN3ERYs5zrtp3E0fS5riWHIjQxgXNeJoquEC47xlTLSRzSLZ+Cpy7dgWe4YxGTTGLFDjfu0CJ346XWfCPH5CjvWZj+ifPRWbPJmqBmMeJm9S/2W8EaIiUyGQRHIeLXajjTOAAn5q4IqfKwIKwYB9P/eVS7k8/30rX109wb9vBxVQYYeNF+8sDzhflLTaqcrZU5mcGudBICpERXimxiYr4ZfVqxtnhXqzIqywxBHLRZZrU/Mi05KzI0vD0HQ0PSwuKevXKT+FXb80ajVKGWXhvBX1hy+Vrnl9/YyQc0QHPUVoJjJPCWZ5EZnJd2kqV5TnBKX7bxHRdguKtI2YjB9uwRfqb50FV7xYa2Gl0Np5wcTqQ80FqB4LkmOBgdh12IfuRa7H5yRnZWQnx6PXqzT7oicKxAPleBCqv3kWAM8AAVAw+Wqr+aUms8RvQkxwH4D5cxkFAPyrueDxb+a/ePS7MBwJGFUg3GXL2EUE9/ecrGtjfML46DUo7WBzt0HlM1DN/uQrpDQFGPaVyiAY9xDPJbig+lYJTXlerOgT+AA0NbY4Qy2z5qnNKR+o3ZEEU0esSit11IEMUWYdywGurGKYn9Q17PPpPusZV3cSrU2/DkpyCl0I4UKFiUOorIZL9enI9YQKCrRuGhJSHToRSnWgqUhRfVikQVy6KNB6377XdWnTKV6IEHJK7PxurYJRaFoh+tC69GsjbQAhWscW3aRzfL95yebOqKRTTioHZrXoEC5YqNACc4JctFJ5Xy2UWg0Jop2PPYzQRjEGlGhEPZuuzqH5burpHQM6sv5Tu2goUdUSDEgFnwOQS+8jRlErUfouUNPSYEfMrGKAVBWpOwBgYnHDETsAAAA=) format('woff2'); font-weight: 900; font-display: block; }
+      @font-face { font-family: 'BootSans'; src: url(data:font/woff2;base64,d09GMgABAAAAAA7MAA4AAAAAH/wAAA52AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjobjTocKgZgAGwRCAqmSJ4SATYCJAOBOAteAAQgBYQcByAbcRojA7WLkhoo2V8X2GSoC1Z/E2Kc1s22dYVY9Iux+fhe3TzHew/+fWZb3Na4ZSDUBUZO16Z0hBFOYZRmYhohySw8/7/2v33OvfNGnojOfDFLfJpJJmtk0TxECIVQKRGSlWpyh2db/hN56oFzsxoDTy+NGlYu9XJRVrCKctU/IpIoG6Jz74psbGbUqAHrqJWCTVMJCw8MMwyuNDg8AFkLPf7t9vYsAMrsvtbilmgkiRU0r4NxVieUMDeGphwX52zhySuA//wHBxic02bjpFMlmDqBInd9PQJ7MCo2tXQAUsBCcpefFcH8z5k2/4g3lshC3iYUoJ4xSX/y0t+fnxLkiHKMSTtoO0BQ905tLh0BaAR7ajN2dsLI+ea7tY6kmycze8gnx/3Y/FX55Ee6YniTAw960f8pCMgAAOUTQhge4csQOXmipErU1YmmFiEgMrFOp2bGDwLe7dGiOYDHAhwoIDdnC+YADlAgVKoEqICR8cILxIAFacs2HZtqrEFT5TTMswRCtU3AtGkR0ckf1aG6lOrkRy8fVCde+gQxNnWF4bcYjTUddfh32xdiBFTveWatUhbuziIGAS2NWGKOlEDK2gK6wKYggn98mJinDNylOSiUqL6RNiwrWPF6qbmnpQJWriS2y+7DMM+CokvmqJljupqCVoUWyZt00nm/+Oo3USSUYXl8obS8gqKSsqZYYpqq5kODENNABAGlkc9R00UByaMKINdyqU7HbmRbM9PigCFgPOkxrRJKAckfk2VWkGdACvnziaP4cAP6QB4VDCiGLuVXOYviGJjMP1R7hk0nwBI/hgaPkc6/TP6UAlqbB4W+b3cZpQz392zKt8P9rWMCmzJYlnu9Q7hKBtz6TabgRf5TGK5/lSUAF6/IB7fs+cahy8bysAI8gqW4r9339VkjXNYsAQEAK6jh748n/42oBzUKqf2U3Sw8kOwiruoLi5Gg/4D/L6XUSAKP7XC1Dj/gX18dt3HvrxIcorHgklMiNPBmL/4kGPiHM7Rm5xKeAwFZswkgYV+M4V7ubWlUSRSLgPz2jcoDcGxmkDJ9DvhGfVOVIQIQyQjkNKQJVSc8Ikt58iBiWJDjSfH4AqFIWlqGEHMyclRuTlRXWV4RvHRVQgAeIq4yjaGslwqiI7ssoCbnqoGLRFT34v3Tn8ySWqGbzJxpKyoaLE5wD5kEdiPVki9lv6TuwbvjiV1QGbjQHuvRoxyFzzbm7eGFm6b0b/UKEy4xh/xDSy/eWQrPnguPN80yQIkdki99XsPpH0gZeh2zym6mR8SKPQCDCfaqNafEdJRMBTtnfdpBYKGf22SAiz8nlX32cgOE3V310a51ZTk6BTwgHmwaVZ8PO15Q3Ea7kHsABjZifgZXGNLDunG9BQUGxKYs2bHr1qDcwUaPecvhJ7jnqoWuMT01n4Azg7UhMSM2fXz16AdY7AF3jr+P1DvA/wLQKBVHw6aULCLVB89LNcDQgDPQvTSPDKTF2RE9pVxXvDVfGMzXlxL9WGRZdc6YDfYG9bnZ/iTHk6+fsUPzxcF0pbRQyHJHZXijcm0o7m7dxIwLIeFTtgotVT2ELKEsiMEaIe+ACeb/V3yOC8J47PKBWFXBd0Pf/wzgU+HuG5PNJv5rrzGCmL5um78K0IapBeyqQo6ZeHKdmZ0MpVeHwZtXMEuq51WQMgtSPEskKa007yGMnUMwsTWQxAphWwULnzCcb2UNb22DAu9zdgukxFEUvivS2isNYskAGaLWCYL2cFCdOl4SK18MglX2w12SI2X/z83nbCHvMEJIxIzL99ktVeEqXRDsmxhy/ybbKJhNsEJIO1LWElgDFCYxl+QdCxQo827SkTRQ0nwPfW8xTueFVKhTQfhutvzgIUeLolSS8wSLt4tNLLjxggpEryP8nnPOl1OrrgO8dthf2fId3eYrjKsHvXVP/pDnxL4TJKqKoONEyUfIV8BMYsVwbrJIxWIXfMmG29Q7OVdLhM+FkTHMjIUuOh10Nobb0xYD1DJaQ5HPhwqApaLXcrakj7A9A/Rg/dd07tgoiDEMfEkcUxg7OnQGMkPK0sN7Q7knlejG/ZSBtyDZYLxK5t2s6U34gUHzw86dV4xcGz5t4lDEHMLolVx5XRtnYHVKWxttm7oIsJT1XLINU7aD/KGfgxIJBcJZzonQKmXYaS55B+o3Km3HVR+t74gnu0Q+Kjg9PLbLkY4Ap2/b96A9mSqMtAFrCpi+tzCpYz5GHsGK/AOsllT12mrMljDcue/AVndUtjsYuGO6M1nWev4M2zrM3faTY4yYbfFqd42KnyjPIo5ptMl3bfdb0YS/oxdI0h6sMtN8l1+4RYU1SSWLPdst+kg3DfdbeQNTSrBO9pCeSGPAhRq/CDEB1ntoSTJgfQPx4cjijvy825Z0OBUNAwJy/3mUccFeQf6Ub3p+aex/jlsnWhfYuMpNCqKroSBrqpMs0XpebEJO1MRfWTCOnN031nDs4X0dDXb96tMna4vlr2AFXoQV+Ob85TNLuURnf7TPMcdZg2sh9BmiOt2A3lc6nTQaPLoEhLsgjIPH2bSHqsZZcapMe1Ip2kUVoyiswt2Qi/P0y3W65XrZt8zDubvhbmskSpVodwrY1DR+P9V0UDOCqmBDd48l9f6x3TACNHesX01ziAiELfCRswIRCFdDeBJW4BJYkTK4HkJkBZ3T4ReZZAYfguGMyBPUCcRhsqdO+Fmtx9lNj68S48R95dQmlaTdvlxQDDiVkKjrdauMPOM9OqKi63kVhAEN3jWfi8EV7hSY+k0eLDGHDuCoOOGoiJrJb28LrmfXnKPzoeCWJkHCo9VWiY+eaDcd8qMQlWu4EmCfu/8ZtQqO/sHDTrKT7psNCPOeRUKEg59oS6/600WKhcjdMpW189UQsqyXL4Eb7sa+yfO1zqBWwYT1HkyFeXh7gRU9Q6vybszTvJUk6+XBWvPkQ5j34nzIwqB3c/NLPIh5L8wVoChoeqpt9mh/PflPwl/rzOn0JKuW+Ce5YrSWfs9pE8t0vd5wup1/62kDmPOacztLkbAzn3OGZkL4u+Jb+xdaj5Omk/oohMcgjILM9yZFNZN/ZDML4hJPsvWeUha1JiQTF2T/SFLNOpWMf01O1xI0ySVpQjudBMXRGRwh02w8L/eMILjvduTDIdeM360iWs7IfvPJ7qPLgEmiajDWiCR4kN2wUVP9CkK76vsUqG4jtf9LhY3FnJ0Zp3fI7x89pWqNJZpO/8ygsMYl89VHjep/FcLpX//enPFvR8oxcx3dAP/cvYuWZvktCFX6S1UQ7oOc47wGauyml6rGX+a3eduwkiCahreXTS/H9a01vCnwiOXqi2gbfhxXDF2FoMjAVRi3xeu69qJlmQPutJzrDjzMxSJTYwJT9evGsBjw6fcjRYcuKPCtNi5OU3TjjUA5Yzo7HkFqXdr8Wgvz9t9FkgN3ebHD7K3UoajBSwPPMCrwR3jNFQyUgx3DLJlvEBRpGlmwo2yP+NorEsw4St1mDcf93x6S9Uu2Wc/DdfB/1K+XDI7iK5ZXBZUVy6q1lcsqgurK5TXVHpa+kFhq5XenSrDylXMgR6+Lz4oMcZkYzqhhG6fowQ/7hcxPZKHr80tY1Da0avO46XJjRKn6QCH/QaF30MHvkt3kHyh3h6JFp3vaaKtxOLtpZq4KXiIj4x47mHPHhxYNj0jlBFzuXi5Xlom3RIJLsVVGw/J/DKKcDmU5UhkjEzq2ruAzmY+rAvuo5ealC9eVx47SJoBo3IPVgumUFLEHKVm7wDIf2mbGj46csKUMZ+kQFkVU8QmawNv6mP1xYYxO9/fPm8BPD7YjGHc/ppCLbicFl+wVqap4M2l824u5ABwhR5W/yD8hXMu08Ru2wIDHDt5W+t1fisLNRDY4o/fqynjgWllaKIZyXa4+t8FxVWX3iaTPyYbfeCxdDt9gYHD/DqL94PM67XcHzdrS5Sbh4n4wc11yp1zMWg6hWYE5dnDd+fH0K9rEd6ssWAu8xvI6O7bUw/FDCxyzuDzjPvrY7jggJO2hd64p2EKhvPWa7wOO5H83O+wvM/9vk6S57AY+/2B2jkw4M3JRIDgUqQ+qpJXHSeGmWE6lWPSYgb+xDzxjneCmG+WhBJFivZpN1NCzdiZIfSoKN4x8vIe/eO4yUlF/3Gh8o6w2tp7XA/1lBcq+x/CVvC7qBws+DEbM/X3Bgu8aOeEvk7cbqP+6zm6HP68BvHn3hAkvWPAmr6vnBQW+C+j+VFDeiwiG71mvT1n4oMCbzr6IOzvPWd1z5+KOrvkLYwqze/a4nV0bj3nkfX0KNb2n23j2tRVa7Uu15mXIfaXpX+wDuqhO2uKOLv2qZnf3pkSrea1Wv9Zo20sHT8dAMpw3JY4yRAzfgi9vj5uKoxT7fzLf+e/1AuRpTvLtvbeyEP/qFwTI5XN23QrdLLz/G4LN/ALwseefvXv9vew73gIRjXWGAJ8CEDzXo6UTSgALFbuUxXoGuoXfDMw2JYNGirn+zdE3c6Ch2s1+jzIOss27B/6UVzG3rCDTWVMZU01CvxlNVR7oNDk1fMKkUVQ7jFSYueykXl+a0AjoVYKg/qNdP6iqbsr1E71a7tbzMvK3atVX8v6Y+KpTGdl6XbaWkfoM3sE7xMzCiTDAokegN9g2XZ9lQeAuJulsAxBQCkA1lCHowFAEzwtDmbLe80fFQyFF9QxloSr9eHictQHEzDXPcgvUVdUsQrCzsvEgDK5A2R2VJ0RjaCmhbKo5V0NZceyOWCyotq6+wEIEMwYT0bxZS0qvXlV1YdXFCnoULZq906Nh3vq9CsjBLHrcA8qYVEeQlOcoKbdgISrpqgnLLLIARtEwkFbSX1K1GI3wZ216OFl5+QzqFzWFD50b+RpNrhsM6+zDdaAf0V9YeJyfuJG0UDEOzE9hRtyjR6L1+BVVz1pkJI3HxOYGfnYAAAA=) format('woff2'); font-weight: 800; font-display: block; }
+      #boot { --d: min(calc(100vw / 1600), calc(100vh / 900)); position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; contain: strict; color: #f4f0e6; background: #1c1c1e; font: 800 max(13px, calc(var(--d) * 22))/1.2 'BootSans', 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: opacity .35s ease-out; }
+      #boot.out { opacity: 0; pointer-events: none; }
+      #boot::before { content: ''; position: absolute; top: -10%; bottom: -10%; right: -8%; width: 58%; transform: skewX(-14deg); background: linear-gradient(90deg, transparent 0 18%, #e8432a 18% 21%, transparent 21% 24%, #26262a 24%); }
+      #boot .bt-corner { position: absolute; z-index: 1; top: calc(var(--d) * 34); left: calc(var(--d) * 56); right: calc(var(--d) * 56); display: flex; justify-content: space-between; font-size: max(12px, calc(var(--d) * 19)); }
+      #boot .bt-body { position: absolute; z-index: 1; left: calc(var(--d) * 70); top: 50%; transform: translateY(-50%); padding-bottom: calc(var(--d) * 70); letter-spacing: .12em; }
+      #boot .bt-title { margin: calc(var(--d) * 22) 0 0; font: 900 calc(var(--d) * 270)/.8 'BootHead', Impact, sans-serif; letter-spacing: 0; transform: skewX(-8deg); text-shadow: 0 calc(var(--d) * 8) 0 rgba(0, 0, 0, .55); }
+      #boot .bt-title span { display: block; }
+      #boot .bt-title span + span { color: #e8432a; margin-left: .3em; }
+      #boot .bt-bar { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(var(--d) * 130); box-sizing: border-box; padding: 0 calc(var(--d) * 56); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #141416; }
+      #boot .bt-track { position: absolute; left: 0; right: 0; top: calc(var(--d) * -10); height: max(5px, calc(var(--d) * 10)); background: #444; overflow: hidden; }
+      #boot .bt-track i { display: block; height: 100%; background: #f2b705; transform-origin: left; transform: scaleX(.04); animation: bt-fill 24s cubic-bezier(.15, .6, .3, 1) forwards; }
+      #boot .bt-track::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 18%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent); animation: bt-run 1.6s linear infinite; }
+      @keyframes bt-fill { to { transform: scaleX(.92); } }
+      @keyframes bt-run { from { transform: translateX(-100%); } to { transform: translateX(560%); } }
+      #boot small { display: block; margin-bottom: 6px; font-size: max(12px, calc(var(--d) * 18)); letter-spacing: .1em; color: #f2b705; }
+      #boot .bt-err { display: none; }
+      #boot.failed .bt-wait, #boot.failed .bt-track { display: none; }
+      #boot.failed .bt-err { display: block; }
+      #boot.failed .bt-bar { height: auto; min-height: calc(var(--d) * 130); padding-top: 20px; padding-bottom: 20px; border-top: 6px solid #e8432a; flex-wrap: wrap; }
+      #boot.failed small { color: #ff5a47; }
+      #boot .bt-why { margin: 8px 0 0; max-width: 70ch; font: 400 14px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #b9b5ac; overflow-wrap: anywhere; }
+      #boot button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: #1c1c1e; background: #f2b705; border: 0; padding: .8em 1.8em; cursor: pointer; transform: skewX(-7deg); }
+      #boot button:hover, #boot button:focus-visible { background: #f4f0e6; outline: 2px solid #f2b705; outline-offset: 3px; }
+      @media (max-aspect-ratio: 1/1) {
+        #boot { --d: min(calc(100vw / 900), calc(100vh / 1300)); }
+          #boot .bt-bar { height: auto; min-height: 96px; }
+      }
+      @media (prefers-reduced-motion: reduce) { #boot { transition: none; } #boot .bt-track::after { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="ui"></div>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="bt-corner"><span>Singapore</span><span>1.28 N 103.86 E</span></div>
+      <div class="bt-body">
+        <span>The harbour city's racing league</span>
+        <h1 class="bt-title" aria-label="Straits Rush"><span>Straits</span><span>Rush</span></h1>
+      </div>
+      <div class="bt-bar">
+        <div class="bt-track"><i></i></div>
+        <div class="bt-wait"><small>Loading</small><span id="boot-step">Warming up</span></div>
+        <div class="bt-err"><small>Pit stop</small><span>Straits Rush could not start</span><p class="bt-why" id="boot-why"></p></div>
+        <button class="bt-err" type="button" onclick="location.reload()">Reload</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('boot'), q = new URLSearchParams(location.search), w = window, started = false;
+        var off = function () { el.remove(); var c = document.getElementById('boot-css'); if (c) c.remove(); };
+        // Captures and automated runs keep the bare page.
+        var tool = navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent) || w.__capture ||
+          ['manual', 'capture', 'perf', 'standalone', 'alpha'].some(function (k) { return q.has(k); }) || q.get('hud') === '0';
+        if (q.get('splash') === '0' || (tool && q.get('splash') !== '1')) { off(); return; }
+        var fail = function (why) {
+          if (!el.isConnected || el.classList.contains('out')) return false;
+          el.classList.add('failed'); el.setAttribute('role', 'alert');
+          document.getElementById('boot-why').textContent = String(why || '').slice(0, 200);
+          return true;
+        };
+        var onError = function (e) {
+          if (started) return;
+          var t = e.target;
+          if (t && t.tagName === 'SCRIPT') fail('The game files did not download. Check your connection and reload.');
+          else if (e.message && !(e.filename && e.filename.indexOf(location.origin) !== 0)) fail(e.message);
+        };
+        addEventListener('error', onError, true);
+        var stop = function () { started = true; removeEventListener('error', onError, true); };
+        w.__boot = {
+          step: function (text) { stop(); if (el.classList.contains('failed')) { el.classList.remove('failed'); el.setAttribute('role', 'status'); } document.getElementById('boot-step').textContent = text; },
+          done: function (now) {
+            stop(); w.__boot = null;
+            if (now) return off();
+            el.classList.add('out'); setTimeout(off, 400);
+          },
+          fail: function (why) { stop(); return fail(why); }
+        };
+      })();
+    </script>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>

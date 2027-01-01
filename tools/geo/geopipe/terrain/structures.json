@@ -1,0 +1,49 @@
+{
+ "structures": [
+  {
+   "name": "Benjamin Sheares Bridge",
+   "kind": "bridge",
+   "names": [
+    "Benjamin Sheares Bridge",
+    "East Coast Parkway",
+    "Sheares Avenue"
+   ],
+   "classes": [
+    "motorway"
+   ],
+   "lat": 1.292,
+   "lon": 103.8625,
+   "radius": 450,
+   "peakY": 29,
+   "source": "https://en.wikipedia.org/wiki/Benjamin_Sheares_Bridge"
+  },
+  {
+   "name": "Marina Coastal Expressway undersea tunnel",
+   "kind": "tunnel",
+   "names": [
+    "Marina Coastal Expressway"
+   ],
+   "classes": [
+    "motorway"
+   ],
+   "lat": 1.28,
+   "lon": 103.8735,
+   "radius": 1200,
+   "y": -20,
+   "underWaterOnly": true,
+   "source": "https://www.straitstimes.com/singapore/how-could-the-proposed-undersea-tunnels-linking-mainland-singapore-to-pulau-tekong-be-built"
+  }
+ ],
+ "cuttings": [
+  {
+   "name": "Central Expressway under Chin Swee Road",
+   "upper": "w480747909:0",
+   "lower": [
+    "w23126398:0",
+    "w45071006:0",
+    "w23135311:0"
+   ],
+   "clearance": 7.0
+  }
+ ]
+}

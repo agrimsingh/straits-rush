@@ -1,0 +1,33 @@
+{
+ "_doc": "Visual estimates from KartaView frames in the same order the evaluator compares them. stretch = 10..70 m ahead of the camera on one side. spacing = metres between neighbouring trunks of the nearest row (flat-ground projection, fov 100, camera ~2 m calibrated on 3.4 m lanes; about +-30%). treeCover = share of the stretch lined by trees. beds = 1 if a shrub bed or hedge lines the kerb.",
+ "observations": [
+  {"ref": "kartaview-1881529545", "road": "raffles-avenue", "x": 520.2, "z": -746.9, "bearingDeg": 274.0, "side": "left", "spacing": null, "treeCover": 0.2, "beds": 0},
+  {"ref": "kartaview-1881366121", "road": "raffles-avenue", "x": 330.4, "z": -828.3, "bearingDeg": 310.7, "side": "left", "spacing": null, "treeCover": 0.7, "beds": 1},
+  {"ref": "kartaview-1881584841", "road": "republic-boulevard", "x": 1051.4, "z": -1238.0, "bearingDeg": 182.9, "side": "left", "spacing": null, "treeCover": 0.7, "beds": 0, "note": "f1 works"},
+  {"ref": "kartaview-1881551817", "road": "temasek-boulevard", "x": 586.1, "z": -1161.3, "bearingDeg": 209.1, "side": "right", "spacing": null, "treeCover": 0.9, "beds": 1},
+  {"ref": "kartaview-1881477209", "road": "temasek-boulevard", "x": 735.4, "z": -1444.9, "bearingDeg": 26.2, "side": "left", "spacing": null, "treeCover": 1.0, "beds": 0},
+  {"ref": "kartaview-1881367497", "road": "raffles-boulevard", "x": 460.1, "z": -1032.9, "bearingDeg": 119.7, "side": "right", "spacing": null, "treeCover": 0.5, "beds": 1},
+  {"ref": "kartaview-1881367497", "road": "raffles-boulevard", "x": 460.1, "z": -1032.9, "bearingDeg": 119.7, "side": "left", "spacing": null, "treeCover": 0.0, "beds": 0},
+  {"ref": "kartaview-1877737641", "road": "esplanade-drive", "x": 215.9, "z": -906.8, "bearingDeg": 198.0, "side": "left", "spacing": null, "treeCover": 1.0, "beds": null, "note": "f1 works"},
+  {"ref": "kartaview-1881335545", "road": "sheares-avenue", "x": 612.6, "z": 563.2, "bearingDeg": 212.1, "side": "left", "spacing": null, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1881334345", "road": "sheares-avenue", "x": 841.5, "z": 195.9, "bearingDeg": 206.0, "side": "right", "spacing": 13, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1887765097", "road": "sheares-avenue", "x": 512.2, "z": 690.7, "bearingDeg": 33.4, "side": "left", "spacing": 15, "treeCover": 0.9, "beds": 1},
+  {"ref": "kartaview-1887765097", "road": "sheares-avenue", "x": 512.2, "z": 690.7, "bearingDeg": 33.4, "side": "right", "spacing": 7, "treeCover": 0.8, "beds": 1, "note": "young median planting"},
+  {"ref": "kartaview-1877777657", "road": "marina-boulevard", "x": -74.7, "z": 107.9, "bearingDeg": 123.4, "side": "left", "spacing": null, "treeCover": 0.6, "beds": 1},
+  {"ref": "kartaview-1881229049", "road": "marina-boulevard", "x": 370.3, "z": 389.1, "bearingDeg": 123.0, "side": "left", "spacing": 16, "treeCover": 0.9, "beds": 1},
+  {"ref": "kartaview-1881244073", "road": "central-boulevard", "x": 89.5, "z": 454.9, "bearingDeg": 302.4, "side": "right", "spacing": 13, "treeCover": 0.7, "beds": 1},
+  {"ref": "kartaview-1881287705", "road": "central-boulevard", "x": 746.7, "z": 882.8, "bearingDeg": 302.6, "side": "right", "spacing": null, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1887893721", "road": "central-boulevard", "x": 1118.7, "z": 1120.7, "bearingDeg": 301.4, "side": "left", "spacing": null, "treeCover": 0.0, "beds": 0, "note": "bridge approach"},
+  {"ref": "kartaview-1881255865", "road": "central-boulevard", "x": 420.8, "z": 681.5, "bearingDeg": 302.7, "side": "left", "spacing": 13, "treeCover": 0.9, "beds": 1},
+  {"ref": "kartaview-1881323417", "road": "bayfront-avenue", "x": 463.7, "z": 436.7, "bearingDeg": 30.4, "side": "right", "spacing": null, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1881340649", "road": "bayfront-avenue", "x": 840.3, "z": -132.0, "bearingDeg": 205.1, "side": "right", "spacing": null, "treeCover": 0.8, "beds": 1, "note": "gappy row"},
+  {"ref": "kartaview-1881328425", "road": "bayfront-avenue", "x": 876.7, "z": -688.7, "bearingDeg": 357.7, "side": "left", "spacing": null, "treeCover": 0.2, "beds": 0, "note": "junction"},
+  {"ref": "kartaview-1881241609", "road": "bayfront-avenue", "x": 583.3, "z": 279.5, "bearingDeg": 212.5, "side": "right", "spacing": 13, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1881241609", "road": "bayfront-avenue", "x": 583.3, "z": 279.5, "bearingDeg": 212.5, "side": "left", "spacing": null, "treeCover": 0.4, "beds": 1},
+  {"ref": "kartaview-1877541049", "road": "stamford-road", "x": -337.0, "z": -1350.3, "bearingDeg": 34.5, "side": "right", "spacing": null, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1881616617", "road": "fullerton-road", "x": 68.9, "z": -291.4, "bearingDeg": 203.2, "side": "right", "spacing": 11, "treeCover": 1.0, "beds": null, "note": "f1 works"},
+  {"ref": "kartaview-1881219753", "road": "marina-gardens-drive", "x": 1231.3, "z": 425.5, "bearingDeg": 39.2, "side": "right", "spacing": null, "treeCover": 1.0, "beds": 1},
+  {"ref": "kartaview-1881577513", "road": "temasek-avenue", "x": 810.9, "z": -1201.2, "bearingDeg": 298.7, "side": "left", "spacing": 15, "treeCover": 0.7, "beds": 0},
+  {"ref": "kartaview-1881577513", "road": "temasek-avenue", "x": 810.9, "z": -1201.2, "bearingDeg": 298.7, "side": "right", "spacing": null, "treeCover": 0.7, "beds": 0, "note": "grass tufts"}
+ ]
+}

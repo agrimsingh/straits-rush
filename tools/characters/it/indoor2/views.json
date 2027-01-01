@@ -1,0 +1,471 @@
+{
+ "views": [
+  {
+   "id": "eve-mall",
+   "title": "Shoppers by the kiosks in The Shoppes in the evening",
+   "at": "the-shoppes",
+   "time": 20,
+   "cam": [
+    -4.5,
+    2.0,
+    99.5,
+    -1,
+    1.6,
+    88
+   ],
+   "fov": 58,
+   "refs": [
+    "the-shoppes/commons-55148079",
+    "the-shoppes/commons-122318352"
+   ]
+  },
+  {
+   "id": "eve-gallery",
+   "title": "Evening visitors in DBS Singapore Gallery 1",
+   "at": "national-gallery",
+   "time": 20,
+   "cam": [
+    21.5,
+    1.7,
+    9,
+    11,
+    1.5,
+    16.5
+   ],
+   "fov": 60,
+   "refs": [
+    "national-gallery/commons-46030104",
+    "national-gallery/commons-46030630"
+   ]
+  },
+  {
+   "id": "eve-temple",
+   "title": "Evening chanting service in the Buddha Tooth Relic Temple",
+   "at": "buddha-tooth",
+   "time": 19.5,
+   "cam": [
+    4.8,
+    1.65,
+    -9.6,
+    0,
+    1.0,
+    2
+   ],
+   "fov": 58,
+   "refs": [
+    "buddha-tooth-relic-temple/commons-195280662",
+    "buddha-tooth-relic-temple/commons-145940549"
+   ]
+  },
+  {
+   "id": "eve-maxwell",
+   "title": "Maxwell Food Centre central aisle at dinner time",
+   "at": "maxwell",
+   "time": 19.5,
+   "cam": [
+    -943.552,
+    6.109,
+    266.559,
+    -936.443,
+    6.255,
+    273.593
+   ],
+   "world": true,
+   "fov": 52,
+   "refs": [
+    "maxwell/commons-109954370",
+    "maxwell/commons-109954341"
+   ]
+  },
+  {
+   "id": "eve-maxwell-west",
+   "title": "Diners and walkers along the stalls of Maxwell in the evening",
+   "at": "maxwell",
+   "time": 19.5,
+   "cam": [
+    -935.16,
+    5.9,
+    302.18,
+    -935.16,
+    5.15,
+    292.18
+   ],
+   "world": true,
+   "fov": 58,
+   "refs": [
+    "maxwell/commons-109954366",
+    "maxwell/commons-109954332"
+   ]
+  },
+  {
+   "id": "cc-aisle",
+   "title": "Customers along the stalls of Chinatown Complex food centre",
+   "at": "chinatown-complex",
+   "time": 19.5,
+   "cam": [
+    -1083.81,
+    10.5,
+    122.33,
+    -1073.69,
+    10.45,
+    128.61
+   ],
+   "world": true,
+   "fov": 54,
+   "refs": [
+    "chinatown-complex/commons-140767447",
+    "chinatown-complex/commons-134411657"
+   ]
+  },
+  {
+   "id": "cc-stalls",
+   "title": "Hawkers and customers at Chinatown Complex stalls",
+   "at": "chinatown-complex",
+   "time": 19.5,
+   "cam": [
+    -1069.79,
+    10.55,
+    100.9,
+    -1072.47,
+    10.65,
+    105.7
+   ],
+   "world": true,
+   "fov": 54,
+   "refs": [
+    "chinatown-complex/commons-140767459",
+    "chinatown-complex/commons-134411657"
+   ]
+  },
+  {
+   "id": "eve-lps",
+   "title": "Lau Pa Sat hall in the evening",
+   "at": "lau-pa-sat",
+   "time": 20.5,
+   "cam": [
+    -295.5,
+    5.7,
+    253.64,
+    -285.5,
+    4.9,
+    253.95
+   ],
+   "world": true,
+   "fov": 55,
+   "refs": [
+    "lau-pa-sat/commons-156456006",
+    "lau-pa-sat/commons-156456001"
+   ]
+  },
+  {
+   "id": "eve-lps-walk",
+   "title": "Walkway through Lau Pa Sat in the evening",
+   "at": "lau-pa-sat",
+   "time": 20.5,
+   "cam": [
+    -278.99,
+    5.6,
+    259.33,
+    -287.65,
+    4.8,
+    254.33
+   ],
+   "world": true,
+   "fov": 60,
+   "refs": [
+    "lau-pa-sat/commons-156456001",
+    "lau-pa-sat/commons-182788639"
+   ]
+  },
+  {
+   "id": "eve-lps-inner",
+   "title": "Seating west of the Lau Pa Sat kiosk in the evening",
+   "at": "lau-pa-sat",
+   "time": 20.5,
+   "cam": [
+    -304.58,
+    5.65,
+    270.22,
+    -294.0,
+    4.9,
+    267.32
+   ],
+   "world": true,
+   "fov": 58,
+   "refs": [
+    "lau-pa-sat/commons-172200857",
+    "lau-pa-sat/commons-156456006"
+   ]
+  },
+  {
+   "id": "eve-mall-north",
+   "title": "Evening shoppers heading north through The Shoppes",
+   "at": "the-shoppes",
+   "time": 20,
+   "cam": [
+    5.5,
+    2.0,
+    78,
+    0,
+    1.6,
+    92
+   ],
+   "fov": 58,
+   "refs": [
+    "the-shoppes/commons-55148079",
+    "the-shoppes/commons-31892205"
+   ]
+  },
+  {
+   "id": "eve-mall-south",
+   "title": "Evening shoppers on the south concourse of The Shoppes",
+   "at": "the-shoppes",
+   "time": 20,
+   "cam": [
+    -7.5,
+    2.0,
+    60.5,
+    -2,
+    1.6,
+    70
+   ],
+   "fov": 58,
+   "refs": [
+    "the-shoppes/commons-122318352",
+    "the-shoppes/commons-55148079"
+   ]
+  },
+  {
+   "id": "eve-gallery-door",
+   "title": "Evening visitors seen from the door of DBS Singapore Gallery 1",
+   "at": "national-gallery",
+   "time": 20,
+   "cam": [
+    28.5,
+    1.7,
+    8.3,
+    14,
+    1.4,
+    15.5
+   ],
+   "fov": 60,
+   "refs": [
+    "national-gallery/commons-46030104",
+    "national-gallery/commons-46030630"
+   ]
+  },
+  {
+   "id": "eve-gallery-2",
+   "title": "Evening visitors in DBS Singapore Gallery 2",
+   "at": "national-gallery",
+   "time": 20,
+   "cam": [
+    21.8,
+    1.7,
+    -17.6,
+    11,
+    1.4,
+    -25
+   ],
+   "fov": 60,
+   "refs": [
+    "national-gallery/commons-46030630",
+    "national-gallery/commons-46030104"
+   ]
+  },
+  {
+   "id": "eve-temple-rows",
+   "title": "Rows of worshippers at the evening service",
+   "at": "buddha-tooth",
+   "time": 19.5,
+   "cam": [
+    6.6,
+    1.65,
+    1.2,
+    0.5,
+    1.1,
+    -9
+   ],
+   "fov": 58,
+   "refs": [
+    "buddha-tooth-relic-temple/commons-195280662",
+    "buddha-tooth-relic-temple/commons-64785718"
+   ]
+  },
+  {
+   "id": "eve-temple-entry",
+   "title": "Evening service seen from the back of the temple hall",
+   "at": "buddha-tooth",
+   "time": 19.5,
+   "cam": [
+    -3.5,
+    1.65,
+    7.0,
+    1.5,
+    1.2,
+    -6
+   ],
+   "fov": 58,
+   "refs": [
+    "buddha-tooth-relic-temple/commons-195280662",
+    "buddha-tooth-relic-temple/commons-64785718"
+   ]
+  },
+  {
+   "id": "eve-maxwell-back",
+   "title": "Looking back up the Maxwell aisle in the evening",
+   "at": "maxwell",
+   "time": 19.5,
+   "cam": [
+    -920.41,
+    5.9,
+    292.33,
+    -929.3,
+    5.1,
+    287.76
+   ],
+   "world": true,
+   "fov": 55,
+   "refs": [
+    "maxwell/commons-109954370",
+    "maxwell/commons-109954349"
+   ]
+  },
+  {
+   "id": "eve-lps-corner",
+   "title": "Corner of the Lau Pa Sat hall in the evening",
+   "at": "lau-pa-sat",
+   "time": 20.5,
+   "cam": [
+    -289.5,
+    5.65,
+    256.5,
+    -293.33,
+    4.9,
+    247.26
+   ],
+   "world": true,
+   "fov": 58,
+   "refs": [
+    "lau-pa-sat/commons-156456006",
+    "lau-pa-sat/commons-172200851"
+   ]
+  },
+  {
+   "id": "eve-lps-south",
+   "title": "South side of the Lau Pa Sat hall in the evening",
+   "at": "lau-pa-sat",
+   "time": 20.5,
+   "cam": [
+    -293,
+    5.7,
+    280.36,
+    -295.41,
+    4.9,
+    270.65
+   ],
+   "world": true,
+   "fov": 55,
+   "refs": [
+    "lau-pa-sat/commons-156456001",
+    "lau-pa-sat/commons-156456006"
+   ]
+  },
+  {
+   "id": "eve-mall-mid",
+   "title": "Evening shoppers in the middle of The Shoppes concourse",
+   "at": "the-shoppes",
+   "time": 20,
+   "cam": [
+    -6.5,
+    2.0,
+    80,
+    -1,
+    1.6,
+    92
+   ],
+   "fov": 58,
+   "refs": [
+    "the-shoppes/commons-55148079",
+    "the-shoppes/commons-122318352"
+   ]
+  },
+  {
+   "id": "cc-middle",
+   "title": "Customers along the middle aisle of Chinatown Complex food centre",
+   "at": "chinatown-complex",
+   "time": 19.5,
+   "cam": [
+    -1072.35,
+    10.55,
+    114.93,
+    -1084.0,
+    10.45,
+    112.21
+   ],
+   "world": true,
+   "fov": 56,
+   "refs": [
+    "chinatown-complex/commons-140767447",
+    "chinatown-complex/commons-134411657"
+   ]
+  },
+  {
+   "id": "eve-temple-west",
+   "title": "Evening service seen from the west side of the temple hall",
+   "at": "buddha-tooth",
+   "time": 19.5,
+   "cam": [
+    -6.8,
+    1.65,
+    -1.5,
+    1,
+    1.1,
+    -9
+   ],
+   "fov": 58,
+   "refs": [
+    "buddha-tooth-relic-temple/commons-195280662",
+    "buddha-tooth-relic-temple/commons-145940549"
+   ]
+  },
+  {
+   "id": "eve-gallery-end",
+   "title": "Evening visitors seen from the east end of DBS Singapore Gallery 1",
+   "at": "national-gallery",
+   "time": 20,
+   "cam": [
+    30.5,
+    1.7,
+    17.5,
+    18,
+    1.4,
+    11
+   ],
+   "fov": 60,
+   "refs": [
+    "national-gallery/commons-46030104",
+    "national-gallery/commons-46030630"
+   ]
+  },
+  {
+   "id": "eve-mall-east",
+   "title": "Evening shoppers on the east side of The Shoppes",
+   "at": "the-shoppes",
+   "time": 20,
+   "cam": [
+    7.5,
+    2.0,
+    96,
+    2,
+    1.6,
+    84
+   ],
+   "fov": 58,
+   "refs": [
+    "the-shoppes/commons-55148079",
+    "the-shoppes/commons-122318352"
+   ]
+  }
+ ]
+}

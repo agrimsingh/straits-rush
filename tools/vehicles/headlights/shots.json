@@ -1,0 +1,106 @@
+{
+ "track": "marina-night",
+ "defaultTime": 20,
+ "shots": [
+  {
+   "id": "08-chase-start",
+   "title": "Chase: start straight, Raffles Avenue",
+   "kind": "chase",
+   "near": [
+    690,
+    -743
+   ],
+   "drive": 1,
+   "time": "default",
+   "judge": "track lighting, surface, stands and crowd, kart"
+  },
+  {
+   "id": "10-chase-causeway",
+   "title": "Chase: causeway toward Marina Bay Sands",
+   "kind": "chase",
+   "near": [
+    140,
+    -148
+   ],
+   "drive": 1,
+   "time": "default",
+   "judge": "hero landmark, night balance, surface, waterfront"
+  },
+  {
+   "id": "route-chinatown-night",
+   "title": "chinatown-sprint: Robinson Road",
+   "area": "cbd",
+   "kind": "chase",
+   "track": "chinatown-sprint",
+   "near": [
+    -437,
+    410
+   ],
+   "drive": 1,
+   "eye": [
+    -436.8,
+    7,
+    409.7
+   ],
+   "at": [
+    -412.5,
+    9,
+    371.8
+   ],
+   "hfov": 85,
+   "time": 19.3,
+   "judge": "night street, towers, track lighting"
+  },
+  {
+   "id": "route-supertree",
+   "title": "supertree-loop: Supertree Grove",
+   "area": "gardens-by-the-bay",
+   "kind": "chase",
+   "track": "supertree-loop",
+   "near": [
+    1343,
+    29
+   ],
+   "drive": 1,
+   "eye": [
+    1342.8,
+    7.7,
+    28.6
+   ],
+   "at": [
+    1308.5,
+    9.8,
+    56.4
+   ],
+   "hfov": 85,
+   "time": 19.6,
+   "judge": "grove, planting, evening light"
+  },
+  {
+   "id": "dusk-chinatown",
+   "title": "chinatown-sprint: Smith Street at dusk",
+   "area": "chinatown",
+   "kind": "chase",
+   "track": "chinatown-sprint",
+   "near": [
+    -934,
+    104
+   ],
+   "drive": 1,
+   "eye": [
+    -934,
+    7,
+    104.4
+   ],
+   "at": [
+    -973.5,
+    9,
+    82.9
+   ],
+   "hfov": 85,
+   "time": 19.3,
+   "weather": "clear",
+   "judge": "headlight beam at dusk"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "sg-04-left": {
+  "trees": {
+   "crown": "conical",
+   "heightM": [
+    6,
+    9
+   ],
+   "crownWidthM": [
+    3,
+    4.5
+   ],
+   "spacingM": 14
+  },
+  "sp": "young-street-tree",
+  "band": [
+   0,
+   30
+  ]
+ },
+ "sg-04-right": {
+  "trees": {
+   "crown": "oval",
+   "heightM": [
+    6,
+    9
+   ],
+   "crownWidthM": [
+    3.5,
+    5
+   ],
+   "spacingM": 14
+  },
+  "sp": "young-street-tree",
+  "band": [
+   0,
+   30
+  ]
+ },
+ "sg-03-left": {
+  "depth": 20
+ },
+ "sg-01-right": {
+  "skip": true
+ },
+ "sg-01-left": {
+  "sp": "young-street-tree",
+  "c": 1.1
+ },
+ "sg-05-left": {
+  "skip": true
+ },
+ "sg-06-left": {
+  "skip": true
+ },
+ "sg-06-right": {
+  "skip": true
+ },
+ "sg-09-left": {
+  "span": [
+   4160,
+   4265
+  ]
+ },
+ "sg-09-right": {
+  "span": [
+   4160,
+   4265
+  ],
+  "h": 1.1,
+  "c": 1.15
+ },
+ "sg-05-right": {
+  "skip": true
+ },
+ "sg-08-left": {
+  "skip": true
+ },
+ "sg-08-right": {
+  "skip": true
+ }
+}

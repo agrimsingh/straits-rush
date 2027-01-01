@@ -1,0 +1,3 @@
+# Vegetation: refitted roadside trees at the Esplanade esses and Bayfront Avenue
+
+The trees added to `src/world/vegetation/fit/plans/marina-night.json` at the end of Raffles Avenue, beside the Esplanade forecourt and where the circuit joins Bayfront Avenue use approximate heights, crown widths and spacing judged from street photographs. No photograph is included. Species follow the October 2021 NParks tree inventory as summarised by Leafora: https://leafora.sg/tree-atlas/method. Individual recorded positions were not copied. The trees are drawn with the existing floodlit bough models credited in `vegetation.md`.

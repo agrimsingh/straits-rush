@@ -1,0 +1,3 @@
+# Seated diners
+
+The seated diners (`tools/characters/it/dinefit/`, `src/characters/it/dinefit/`) are closed 3D bodies of 32 invented adults, textured from AI-generated turnaround sheets. The close-up head sheets were made from text-only prompts, and each full-body sheet was generated from a text prompt and the head sheet of the same invented person. Their textures are AI-generated, partly de-lit and mapped onto meshes built and animated for this game, with cloth folds taken from AI-generated images of fabric. The food on their tables uses AI-generated overhead images of dishes on tableware modelled for this game. Fabric and food images were made from text-only prompts.

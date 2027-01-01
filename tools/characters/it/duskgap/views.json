@@ -1,0 +1,17 @@
+[
+{"id": "clarke-riverside", "title": "Riverside walk near Clarke Quay", "x": -805, "y": 5.65, "z": -748, "bearing": 55.8, "pitch": -0.9, "hfov": 75, "track": "river-run"},
+{"id": "raffles-green", "title": "Raffles Place park", "x": -153.1, "y": 5.65, "z": -78.75, "bearing": 240.3, "pitch": -2.9, "hfov": 75, "track": "river-run"},
+{"id": "merlion-park", "title": "Merlion Park plaza", "x": 161.37, "y": 5.75, "z": -419.43, "bearing": 270.1, "pitch": -2.9, "hfov": 75, "track": "marina-night"},
+{"id": "empress-place", "title": "Forecourt of the Asian Civilisations Museum, Empress Place", "x": -120.75, "y": 5.61, "z": -439.25, "bearing": 247.5, "pitch": -1.7, "hfov": 75, "track": "river-run"},
+{"id": "north-boat-walk", "title": "Riverside walk at North Boat Quay", "x": -436.25, "y": 5.61, "z": -656.75, "bearing": 292.5, "pitch": -1.7, "hfov": 75, "track": "river-run"},
+{"id": "robertson-quay", "title": "Riverside at Robertson Quay", "x": -1254.75, "y": 5.61, "z": -822.75, "bearing": 90.0, "pitch": -1.7, "hfov": 75, "track": "river-run"},
+{"id": "esplanade-west", "title": "Walkway beside the Esplanade", "x": 215.75, "y": 5.71, "z": -753.25, "bearing": 180.0, "pitch": -1.7, "hfov": 75, "track": "marina-night"},
+{"id": "market-street", "title": "Pedestrian stretch of Market Street, CBD", "x": -294.75, "y": 5.61, "z": -49.75, "bearing": 202.5, "pitch": -1.7, "hfov": 75, "track": "river-run"},
+{"id": "fullerton-promenade", "title": "Fullerton Promenade", "x": 127.75, "y": 5.61, "z": -292.25, "bearing": 22.5, "pitch": -1.7, "hfov": 75, "track": "marina-night"},
+{"id": "boat-quay", "title": "Boat Quay after work", "x": -405.3, "z": -533, "eye": 1.65, "bearing": 3.8, "pitch": 0, "hfov": 70, "track": "river-run"},
+{"id": "clarke-quay", "title": "Clarke Quay riverside", "x": -764, "z": -781, "eye": 1.65, "bearing": 67.7, "pitch": 0, "hfov": 70, "track": "river-run"},
+{"id": "pagoda-street", "title": "Pagoda Street, Chinatown", "x": -1010, "z": -72, "eye": 1.65, "bearing": 119.9, "pitch": 0, "hfov": 70, "track": "chinatown-sprint"},
+{"id": "pagoda-east", "title": "Pagoda Street looking west", "x": -945, "z": -35, "eye": 1.65, "bearing": 299.1, "pitch": 0, "hfov": 70, "track": "chinatown-sprint"},
+{"id": "merlion-plaza", "title": "Merlion Park plaza", "x": 140, "z": -424, "bearing": 102.5, "pitch": 0, "hfov": 65, "y": 5.8, "track": "marina-night"},
+{"id": "robinson-walk", "title": "Footpath near Lau Pa Sat, CBD", "x": -232.82, "y": 5.8, "z": 296.28, "bearing": 179.9, "pitch": -2.9, "hfov": 75, "track": "river-run"}
+]

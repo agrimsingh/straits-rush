@@ -1,0 +1,82 @@
+{
+ "track": "marina-night",
+ "defaultTime": 20,
+ "shots": [
+  {
+   "id": "marina-2745",
+   "title": "Descent from the sky deck",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    701.5,
+    81.6
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881271401-f32"
+  },
+  {
+   "id": "marina-2800",
+   "title": "Approach to Canyon Right",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    730.0,
+    33.3
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881574265"
+  },
+  {
+   "id": "marina-2900",
+   "title": "Bayfront Avenue",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    780,
+    -53
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881595769"
+  },
+  {
+   "id": "marina-3000",
+   "title": "Tower Canyon straight",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    840.5,
+    -119.7
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881310409"
+  },
+  {
+   "id": "unseen-marina-3094",
+   "title": "Unseen view on Bayfront Avenue",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    856.9,
+    -212.3
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881313321",
+   "unseen": true
+  }
+ ]
+}

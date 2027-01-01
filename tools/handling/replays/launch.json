@@ -1,0 +1,19 @@
+{
+ "name": "launch",
+ "world": "flat",
+ "spawns": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "heading": 0
+  }
+ ],
+ "countdown": 3,
+ "karts": [
+  [
+   { "ticks": 150, "input": {} },
+   { "ticks": 570, "input": { "throttle": 1 } }
+  ]
+ ]
+}

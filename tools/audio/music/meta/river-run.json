@@ -1,0 +1,189 @@
+{
+ "id": "river-run",
+ "metrics": {
+  "music/river-run.mp3": {
+   "dur": 71.386,
+   "lufs": -16.0,
+   "lufsMaxM": -13.1,
+   "lra": 3.1,
+   "truePeak": -2.9,
+   "crest": 15.7,
+   "clipped": 0,
+   "dc": 1e-05,
+   "centroid": 798,
+   "flatness": 0.1608,
+   "corr": 0.75,
+   "bands": {
+    "sub": -10.3,
+    "low": -3.3,
+    "lowmid": -7.9,
+    "mid": -7.1,
+    "highmid": -12.6,
+    "high": -14.9
+   },
+   "seam": 0.63
+  },
+  "music/river-run-final.mp3": {
+   "dur": 65.015,
+   "lufs": -16.0,
+   "lufsMaxM": -13.8,
+   "lra": 1.3,
+   "truePeak": -3.36,
+   "crest": 14.9,
+   "clipped": 0,
+   "dc": -1e-05,
+   "centroid": 836,
+   "flatness": 0.1709,
+   "corr": 0.77,
+   "bands": {
+    "sub": -9.9,
+    "low": -3.6,
+    "lowmid": -7.8,
+    "mid": -7.0,
+    "highmid": -12.4,
+    "high": -14.6
+   },
+   "seam": 0.19
+  },
+  "music/river-run-overlay.mp3": {
+   "dur": 7.161,
+   "lufs": -22.9,
+   "lufsMaxM": -21.6,
+   "lra": 0.2,
+   "truePeak": -9.56,
+   "crest": 16.4,
+   "clipped": 0,
+   "dc": 0.0,
+   "centroid": 2901,
+   "flatness": 0.2885,
+   "corr": 0.76,
+   "bands": {
+    "sub": -50.6,
+    "low": -30.6,
+    "lowmid": -5.5,
+    "mid": -3.8,
+    "highmid": -9.4,
+    "high": -7.5
+   },
+   "seam": 0.39
+  },
+  "music/river-run-intro.mp3": {
+   "dur": 3.036,
+   "lufs": -17.2,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -5.9,
+   "crest": 15.1,
+   "clipped": 0,
+   "dc": -6e-05,
+   "centroid": 1509,
+   "flatness": 0.072,
+   "corr": 0.68,
+   "bands": {
+    "sub": -12.9,
+    "low": -4.1,
+    "lowmid": -9.9,
+    "mid": -5.5,
+    "highmid": -11.5,
+    "high": -9.7
+   }
+  },
+  "music/river-run-finalLap.mp3": {
+   "dur": 3.597,
+   "lufs": -17.6,
+   "lufsMaxM": -16.0,
+   "lra": 1.0,
+   "truePeak": -6.29,
+   "crest": 15.9,
+   "clipped": 0,
+   "dc": -2e-05,
+   "centroid": 1474,
+   "flatness": 0.1257,
+   "corr": 0.74,
+   "bands": {
+    "sub": -10.3,
+    "low": -3.6,
+    "lowmid": -11.4,
+    "mid": -6.7,
+    "highmid": -10.7,
+    "high": -10.2
+   }
+  }
+ },
+ "def": {
+  "main": {
+   "file": "music/river-run.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 71.185917,
+   "dur": 70.985917
+  },
+  "final": {
+   "file": "music/river-run-final.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 64.815375,
+   "dur": 64.615375
+  },
+  "overlay": {
+   "file": "music/river-run-overlay.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 6.960562,
+   "dur": 6.760562
+  },
+  "bpm": 142,
+  "finalBpm": 156,
+  "beatsPerBar": 4,
+  "key": 55,
+  "finalKey": 56,
+  "scale": "mixolydian",
+  "gain": -4.0,
+  "mood": "river",
+  "stingers": {
+   "intro": {
+    "file": "music/river-run-intro.mp3",
+    "dur": 3.0362
+   },
+   "finalLap": {
+    "file": "music/river-run-finalLap.mp3",
+    "dur": 3.5975
+   }
+  }
+ },
+ "sets": [
+  "agtr",
+  "bass",
+  "bongo_hi",
+  "bongo_lo",
+  "cl_stac",
+  "cl_sus",
+  "clap",
+  "clave",
+  "crash",
+  "crash2",
+  "frame_hi",
+  "frame_lo",
+  "frame_mute",
+  "harmonica",
+  "harmonica_acc",
+  "hat",
+  "kick",
+  "mute",
+  "piano",
+  "ride",
+  "shaker",
+  "snare",
+  "stick",
+  "tamb",
+  "tbn_stac",
+  "tbn_sus",
+  "tom_hi",
+  "tom_lo",
+  "tom_mid",
+  "tpt_stac",
+  "tpt_sus",
+  "tri",
+  "tsx_nv",
+  "tsx_stac",
+  "vibes",
+  "wood"
+ ]
+}

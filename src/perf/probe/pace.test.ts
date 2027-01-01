@@ -1,0 +1,32 @@
+import * as THREE from 'three';
+import { expect, it } from 'vitest';
+import { LoadPace } from './pace';
+
+it('paces new lit programs only while loading', () => {
+  let reads = 0, draws = 0, id = 0;
+  const gl = new Proxy({ getParameter: () => [true, true, true, true], isContextLost: () => false, readPixels: () => { reads++; } } as Record<string, unknown>, { get: (t, k: string) => t[k] ?? (() => ({})) });
+  const props = new Map<unknown, unknown>();
+  const r: any = { isWebGLRenderer: true, getContext: () => gl, properties: { get: (m: unknown) => props.get(m) }, renderBufferDirect: (_c: unknown, _s: unknown, _g: unknown, m: unknown) => { draws++; props.set(m, { currentProgram: { id: id++ } }); } };
+  const frame = () => { for (let i = 0; i < 8; i++) r.renderBufferDirect(null, null, null, new THREE.MeshStandardMaterial()); };
+  expect(LoadPace.attach(r, new URLSearchParams(''))).toBeNull();
+  expect(LoadPace.attach(r, new URLSearchParams('perf=bench&ramp=0'))).toBeNull();
+  const p = LoadPace.attach(r, new URLSearchParams('perf=bench'))!;
+  frame();
+  expect(reads).toBeGreaterThan(0);
+  const n = reads;
+  const inner = r.renderBufferDirect;
+  let outer = 0;
+  const hook = (...a: unknown[]) => { outer++; inner(...a); };
+  r.renderBufferDirect = hook;
+  p.host(); frame();
+  expect(p.on).toBe(false);
+  expect(reads).toBe(n);
+  p.set(true); frame();
+  expect(reads).toBeGreaterThan(n);
+  const m = reads, seen = p.stats.programs;
+  p.set(false); frame();
+  expect(r.renderBufferDirect).toBe(hook);
+  expect(reads).toBe(m);
+  expect(p.stats.programs).toBe(seen);
+  expect([draws, outer]).toEqual([32, 24]);
+});

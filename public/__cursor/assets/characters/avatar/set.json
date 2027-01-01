@@ -1,0 +1,167 @@
+{
+ "format": "characters",
+ "version": 1,
+ "id": "avatar",
+ "textures": {
+  "body": {
+   "albedo": "body_a.webp",
+   "normal": "body_n.webp",
+   "orm": "body_o.webp"
+  },
+  "hair": {
+   "albedo": "hair.webp",
+   "orm": "hair_o.png",
+   "alphaTest": 0.35,
+   "strand": "v",
+   "doubleSided": true
+  }
+ },
+ "parts": [
+  {
+   "id": "avatar-body",
+   "slot": "full",
+   "lods": {
+    "hero": {
+     "mesh": "body_hero.bin",
+     "tex": "body",
+     "tris": 34642
+    },
+    "near": {
+     "mesh": "body_near.bin",
+     "tex": "body",
+     "tris": 17266
+    }
+   },
+   "tintBase": {
+    "skin": "#b78a6b",
+    "top": "#56737b",
+    "bottom": "#aa957a",
+    "shoe": "#dad2c8",
+    "bag": "#6f675a"
+   }
+  },
+  {
+   "id": "avatar-hair",
+   "slot": "hair",
+   "lods": {
+    "hero": {
+     "mesh": "hair_hero.bin",
+     "tex": "hair",
+     "tris": 1600
+    },
+    "near": {
+     "mesh": "hair_near.bin",
+     "tex": "hair",
+     "tris": 800
+    }
+   }
+  },
+  {
+   "id": "avatar-bag",
+   "slot": "acc",
+   "lods": {
+    "hero": {
+     "mesh": "bag_hero.bin",
+     "tex": "body",
+     "tris": 1168
+    },
+    "near": {
+     "mesh": "bag_near.bin",
+     "tex": "body",
+     "tris": 664
+    }
+   },
+   "tintBase": {
+    "skin": "#b78a6b",
+    "top": "#56737b",
+    "bottom": "#aa957a",
+    "shoe": "#dad2c8",
+    "bag": "#6f675a"
+   }
+  }
+ ],
+ "characters": [
+  {
+   "id": "avatar-a",
+   "parts": [
+    "avatar-body",
+    "avatar-hair"
+   ],
+   "colors": {
+    "skin": "#b78a6b",
+    "hair": "#272524",
+    "top": "#56737b",
+    "bottom": "#aa957a",
+    "shoe": "#dad2c8",
+    "bag": "#6f675a"
+   },
+   "recolor": false,
+   "sex": "m",
+   "age": "adult",
+   "years": 29,
+   "group": "cn",
+   "outfits": [
+    "tee"
+   ],
+   "build": 0.0,
+   "tags": [
+    "avatar"
+   ]
+  },
+  {
+   "id": "avatar-b",
+   "parts": [
+    "avatar-body",
+    "avatar-hair",
+    "avatar-bag"
+   ],
+   "colors": {
+    "skin": "#b78a6b",
+    "hair": "#272524",
+    "top": "#56737b",
+    "bottom": "#aa957a",
+    "shoe": "#dad2c8",
+    "bag": "#6f675a"
+   },
+   "recolor": false,
+   "sex": "m",
+   "age": "adult",
+   "years": 29,
+   "group": "cn",
+   "outfits": [
+    "tee"
+   ],
+   "build": 0.0,
+   "tags": [
+    "avatar"
+   ]
+  },
+  {
+   "id": "avatar-c",
+   "parts": [
+    "avatar-body",
+    "avatar-hair"
+   ],
+   "colors": {
+    "skin": "#b78a6b",
+    "hair": "#272524",
+    "top": "#b9b4aa",
+    "bottom": "#4a4d55",
+    "shoe": "#dad2c8",
+    "bag": "#6f675a"
+   },
+   "recolor": false,
+   "sex": "m",
+   "age": "adult",
+   "years": 29,
+   "group": "cn",
+   "outfits": [
+    "tee"
+   ],
+   "build": 0.0,
+   "tags": [
+    "avatar"
+   ]
+  }
+ ]
+}

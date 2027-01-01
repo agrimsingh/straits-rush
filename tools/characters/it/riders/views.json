@@ -1,0 +1,148 @@
+{
+"shots": [
+{
+"id": "coleman",
+"boat": 1000005,
+"at": 84,
+"eye": [
+-446.4,
+-714.7
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 44,
+"time": 15,
+"title": "Bumboat passing near Coleman Bridge"
+},
+{
+"id": "cavenagh",
+"boat": 1000015,
+"at": 252,
+"eye": [
+-64.1,
+-360.7
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 38,
+"time": 15,
+"title": "Bumboat off the Asian Civilisations Museum"
+},
+{
+"id": "robertson-cat",
+"boat": 1000022,
+"at": 474,
+"eye": [
+-955.8,
+-861.4
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 43,
+"time": 15,
+"title": "River catamaran at Robertson Quay"
+},
+{
+"id": "robertson",
+"boat": 1000023,
+"at": 186,
+"eye": [
+-989.7,
+-846
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 42,
+"time": 15,
+"title": "Bumboat at Robertson Quay"
+},
+{
+"id": "boatquay",
+"boat": 1000009,
+"at": 24,
+"eye": [
+-132.2,
+-395
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 32,
+"time": 15,
+"title": "Bumboat off Boat Quay"
+},
+{
+"id": "cavenagh-cat",
+"boat": 1000013,
+"at": 330,
+"eye": [
+-22.9,
+-414
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 38,
+"time": 15,
+"title": "River catamaran near Cavenagh Bridge"
+},
+{
+"id": "fullerton",
+"boat": 1000035,
+"at": 186,
+"eye": [
+153.6,
+-355.1
+],
+"y": 4,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 42,
+"time": 15,
+"title": "Bumboat off One Fullerton"
+},
+{
+"id": "merlion",
+"boat": 1000030,
+"at": 318,
+"eye": [
+98,
+-40.6
+],
+"y": 4.15,
+"look": [
+0,
+1.7,
+0.3
+],
+"fov": 32,
+"time": 15,
+"title": "Bumboat off the Merlion"
+}
+]
+}

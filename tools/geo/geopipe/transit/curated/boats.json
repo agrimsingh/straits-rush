@@ -1,0 +1,182 @@
+{
+ "jetties": [
+  {
+   "id": "clarke-quay",
+   "name": "Clarke Quay Jetty",
+   "operator": "Singapore River Cruise",
+   "lonlat": [
+    103.845947,
+    1.289982
+   ],
+   "osm": "n4915000222",
+   "hours": [
+    "10:00",
+    "22:30"
+   ]
+  },
+  {
+   "id": "read-bridge",
+   "name": "Read Bridge Jetty",
+   "operator": "Singapore River Cruise",
+   "lonlat": [
+    103.844869,
+    1.289331
+   ],
+   "osm": null,
+   "hours": [
+    "13:00",
+    "22:00"
+   ]
+  },
+  {
+   "id": "fort-canning",
+   "name": "Fort Canning jetty",
+   "operator": "WaterB",
+   "lonlat": [
+    103.8468,
+    1.290099
+   ],
+   "osm": null,
+   "hours": [
+    "14:00",
+    "21:00"
+   ]
+  },
+  {
+   "id": "merlion-park",
+   "name": "Merlion Park jetty",
+   "operator": "WaterB",
+   "lonlat": [
+    103.854662,
+    1.286798
+   ],
+   "osm": null,
+   "hours": [
+    "14:00",
+    "21:00"
+   ]
+  },
+  {
+   "id": "clifford-pier",
+   "name": "Clifford Pier Jetty",
+   "operator": "Singapore River Cruise",
+   "lonlat": [
+    103.853899,
+    1.283995
+   ],
+   "osm": null,
+   "hours": [
+    "10:30",
+    "21:00"
+   ]
+  },
+  {
+   "id": "bayfront-south",
+   "name": "Bayfront South Jetty",
+   "operator": "Singapore River Cruise",
+   "lonlat": [
+    103.856747,
+    1.282213
+   ],
+   "osm": "w172471577",
+   "hours": [
+    "10:30",
+    "21:00"
+   ]
+  },
+  {
+   "id": "bayfront-north",
+   "name": "Bayfront North jetty",
+   "operator": "WaterB",
+   "lonlat": [
+    103.860008,
+    1.286617
+   ],
+   "osm": "w1169523072",
+   "hours": [
+    "14:00",
+    "21:00"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "singapore-river-cruise",
+   "name": "Singapore River cruise",
+   "river": "Singapore River",
+   "start": [
+    103.844374,
+    1.290235
+   ],
+   "via": [
+    [
+     103.854348,
+     1.288064
+    ],
+    [
+     103.855336,
+     1.287522
+    ],
+    [
+     103.855336,
+     1.285261
+    ],
+    [
+     103.854797,
+     1.283904
+    ],
+    [
+     103.855696,
+     1.282638
+    ],
+    [
+     103.856414,
+     1.282457
+    ],
+    [
+     103.856953,
+     1.283723
+    ],
+    [
+     103.856864,
+     1.285351
+    ],
+    [
+     103.857672,
+     1.285984
+    ],
+    [
+     103.858391,
+     1.286798
+    ],
+    [
+     103.859469,
+     1.286798
+    ],
+    [
+     103.85875,
+     1.287251
+    ],
+    [
+     103.856774,
+     1.288064
+    ]
+   ],
+   "jetties": [
+    "read-bridge",
+    "clarke-quay",
+    "fort-canning",
+    "clifford-pier",
+    "bayfront-south",
+    "bayfront-north",
+    "merlion-park"
+   ],
+   "durationMinutes": 40,
+   "headwayMinutes": 15,
+   "hours": [
+    "10:00",
+    "22:30"
+   ]
+  }
+ ]
+}

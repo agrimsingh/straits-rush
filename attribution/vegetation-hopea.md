@@ -1,0 +1,3 @@
+# Vegetation: Hopea rows on Bayfront Avenue
+
+The trees in `src/world/vegetation/hopea/` are grown procedurally. Their heights, crown widths, spacing and positions along Bayfront Avenue are approximate figures judged from street photographs (© Grab and KartaView Contributors, KartaView, CC BY-SA 4.0). No photograph is included. The species follows the October 2021 NParks tree inventory as summarised by Leafora: https://leafora.sg/tree-atlas/method. Individual recorded positions were not copied. Leaf and bark textures are reused from `lookdev/straitsview.pack.bin`, credited under "Straits View" in `lookdev-stretch.md`.

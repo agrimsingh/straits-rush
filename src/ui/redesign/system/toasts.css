@@ -1,0 +1,23 @@
+/* Toasts and the travel cover. */
+.sr-root .sx-toasts { --sr-ink: #1C1C1E; --sr-sail: #F4F0E6; --sr-mist: #D2CDC2; --sr-beacon: #F2B705; --sr-channel: #E8E4DA; --sr-line: rgba(244, 240, 230, .2); --font-display: var(--im-head); --font-ui: var(--im-sans); font-family: var(--im-sans); color: #F4F0E6; }
+.sr-root:not(.color-safe) .sx-toasts { --sr-gain: #3CC184; --sr-loss: #F0593F; }
+.sx-toasts .sy-toast { background: var(--asphalt), #262628; clip-path: none; box-shadow: inset 0 calc(var(--u) * 4) 0 var(--t), 0 8px 24px rgba(0, 0, 0, .45); animation: sx-toast .3s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.sx-toasts .sy-toast.is-out { animation: sx-toast-out .2s ease-in both; }
+.sx-toasts .sy-toast.is-bump { animation: sy-bump .24s; }
+.sx-toasts .sy-toast-icon { color: #1C1C1E; }
+.sx-toasts .sy-toast-text b { font: 900 calc(var(--u) * 32)/1 var(--im-head); text-transform: uppercase; }
+.sx-toasts .sy-toast-text small { font-weight: 600; color: #E2DDD2; }
+.sx-toasts .sy-toast-life { height: calc(var(--u) * 5); opacity: 1; }
+.high-contrast .sx-toasts .sy-toast { background: #000; box-shadow: inset 0 0 0 2px #fff; }
+.sr-root.in-menu .sx-toasts .sy-toasts { bottom: calc(var(--d) * 240); }
+.sr-root.in-menu:is([data-screen='settings'], [data-screen='pause'], [data-screen='credits']) .sx-toasts .sy-toasts { top: calc(var(--d) * 90); bottom: auto; left: auto; right: calc(var(--d) * 56); align-items: flex-end; }
+.sx-toasts .sy-fade { background: var(--asphalt), #1C1C1E; }
+.sx-toasts .sy-fade::after { content: ''; position: absolute; left: 0; right: 0; bottom: 12%; height: 8px; background: repeating-linear-gradient(90deg, rgba(244, 240, 230, .5) 0 120px, transparent 120px 220px); animation: sx-road .6s linear infinite; }
+.high-contrast .sx-toasts .sy-fade { background: #000; }
+.sx-toasts .sy-fade-mark { width: auto; }
+.sx-toasts .sy-fade-kicker { font-weight: 800; }
+.sx-toasts .sy-fade-name { font: 900 min(calc(var(--u) * 130), 15vw)/.95 var(--im-head); overflow-wrap: break-word; text-wrap: balance; text-transform: uppercase; transform: skewX(-7deg); }
+.sx-toasts .sy-fade-bar { transform: none; height: calc(var(--u) * 8); }
+@keyframes sx-toast { from { opacity: 0; transform: translateX(-80px); } }
+@keyframes sx-toast-out { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes sx-road { to { background-position: -220px 0; } }

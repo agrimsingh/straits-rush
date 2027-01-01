@@ -1,0 +1,48 @@
+# National Gallery Singapore
+
+- Footprint and placement follow the National Gallery landmark, derived from © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright.
+- Layout, proportions and finishes were estimated from the gallery's architecture pages (https://www.nationalgallery.sg/sg/en/architecture-and-history.html), the gallery's published floor guide (Gallery Guide Map 2025 Q4), the studioMilou monograph and by viewing openly licensed photographs on Wikimedia Commons. No photographs of the building are included.
+- Geometry, signage, sculpture and the fallback paintings are generated procedurally. Exhibition titles are invented. The gallery name is set in plain type and no logo is reproduced.
+- Some surfaces sample the shared scanned material textures credited with the render materials.
+- Paintings in `interiors/national-gallery/paintings.webp` are public-domain works, cropped and resized, from Wikimedia Commons:
+  - Raden Saleh, *Javanese Landscape, View of Merbabu and Merapi* (1862), https://commons.wikimedia.org/wiki/File:Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape,_view_of_Merbabu_and_Merapi_(1862).jpg
+  - Raden Saleh, *Javanese Landscape, with Tigers Listening to the Sound of a Travelling Group* (1849), https://commons.wikimedia.org/wiki/File:Raden_Saleh_-_Javanese_Landscape,_with_Tigers_Listening_to_the_Sound_of_a_Travelling_Group.jpg
+  - Raden Saleh, *Javanese Landscape with Gunung Merapi and Horseman* (c. 1867), https://commons.wikimedia.org/wiki/File:Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(c._1867).jpg
+  - Raden Saleh, *Javanese Temple in Ruins* (1860), https://commons.wikimedia.org/wiki/File:Raden_Saleh_-_Javanese_Temple_in_Ruins_-_1985.66.328,263_-_Smithsonian_American_Art_Museum.jpg
+  - Félix Resurrección Hidalgo, *La Casa Cerca del Río*, https://commons.wikimedia.org/wiki/File:La_Casa_Cerca_del_Rio_F%C3%A9lix_Resurrecci%C3%B3n_Hidalgo.jpg
+  - Félix Resurrección Hidalgo, *Seascape* (1910), https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Resurreccion_Hidalgo_y_Padilla_(1857-1915)_-_Seascape_-_334_-_Blackburn_Museum_and_Art_Gallery.jpg
+  - Raden Saleh, *Forest Fire* (1849), https://commons.wikimedia.org/wiki/File:Raden_Saleh_-_Forest_fire_(1849).jpg
+  - Félix Resurrección Hidalgo, *La Marina* (1911), https://commons.wikimedia.org/wiki/File:La_Marina_by_F%C3%A9lix_Resurrecci%C3%B3n_Hidalgo.jpg
+  - John Turnbull Thomson, *Public Offices, Singapore* (1846), https://commons.wikimedia.org/wiki/File:Public_Offices,_Singapore_by_John_Turnbull_Thomson_1846.jpg
+  - Wilhelm Heine and Eliphalet M. Brown, *River Jurong, Singapore* (c. 1856), https://commons.wikimedia.org/wiki/File:River_Jurong,_Singapore_(c_1856)_by_Peter_Berhard_Wilhelm_Heine_and_Eliphalet_M_Brown.jpg
+  - Raden Saleh, *A Flood on Java* (1865–1876), https://commons.wikimedia.org/wiki/File:A_Flood_on_Java_1865-1876_Raden_Saleh.jpg
+  - John Turnbull Thomson, *Telok Ayer Market* (1847), https://commons.wikimedia.org/wiki/File:Telok_Ayer_Market_-_J.T._Thomson.jpg
+  - Juan Luna, *El Violinista* (1876), https://commons.wikimedia.org/wiki/File:El_Violinista_by_Juan_Luna_Lopez_Museum_and_Library.jpg
+  - Raden Saleh, *Javanese Nobleman and his Wife*, https://commons.wikimedia.org/wiki/File:Raden_Saleh_-_Javanese_Nobleman_and_his_Wife.jpg
+  - Juan Luna, *Chula*, https://commons.wikimedia.org/wiki/File:Chula_by_Juan_Luna.jpg
+  - Félix Resurrección Hidalgo, *Still Life (Flowers in a Vase)* (1882), https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Resurreccion_Hidalgo_y_Padilla_(1857-1915)_-_Still_Life_(Flowers_in_a_Vase)_-_335_-_Blackburn_Museum_and_Art_Gallery.jpg
+  - Raden Saleh, *Jeannette Pietermaat* (1870), https://commons.wikimedia.org/wiki/File:Jeannette_Pietermaat_-_Raden_Saleh_1870.jpg
+  - Juan Luna, *Una Manola* (1886), https://commons.wikimedia.org/wiki/File:Juan_Luna_Una_Manola.jpg
+  - Félix Resurrección Hidalgo, *Grove of Trees*, https://commons.wikimedia.org/wiki/File:Grove_of_Trees_(study,_oil)_by_F%C3%A9lix_Resurrecci%C3%B3n_Hidalgo.JPG
+  - Raden Saleh, *Ary Prins* (1838), https://commons.wikimedia.org/wiki/File:Raden_Sarief_Bustaman_Saleh_-_Ary_Prins_(1816-1867).jpg
+- Paintings in `interiors/national-gallery/paintings-2.webp` are public-domain works, cropped and resized, from Wikimedia Commons:
+  - Juan Luna, *The Parisian Life* (1892), https://commons.wikimedia.org/wiki/File:The_Parisian_Life_by_Juan_Luna.jpg
+  - Juan Luna, *Tampuhan* (1895), https://commons.wikimedia.org/wiki/File:Tampuhan_by_Juan_Luna.jpg
+  - Juan Luna, *Picnic in Normandy*, https://commons.wikimedia.org/wiki/File:Picnic_in_Normandy_by_Juan_Luna.jpg
+  - Raden Saleh, *Six Horsemen Chasing Deer* (1860), https://commons.wikimedia.org/wiki/File:Raden_Saleh_-_Six_Horsemen_Chasing_Deer,_1860.jpg
+  - Juan Luna, *Bay of Biscay*, https://commons.wikimedia.org/wiki/File:Bay_of_Biscay_by_Juan_Luna.jpg
+  - Juan Luna, *En el Balcón* (1884), https://commons.wikimedia.org/wiki/File:En_el_Balcon_by_Juan_Luna.jpg
+  - Félix Resurrección Hidalgo, *Interior de una Casa*, https://commons.wikimedia.org/wiki/File:Interior_de_una_Casa_by_F%C3%A9lix_Resurrecci%C3%B3n_Hidalgo.JPG
+  - Raden Saleh, *Wounded Lion* (c. 1838), https://commons.wikimedia.org/wiki/File:Raden_Saleh_-_Wounded_Lion_(c._1838).jpg
+  - Charles Dyce, *The Town and the Roadstead from Government Hill* (1842–47), https://commons.wikimedia.org/wiki/File:Charles_Dyce,_The_Town_and_the_Roadstead_from_Government_Hill,_1842-47,_Watercolour_%26_ink_on_paper,_353_x_514_mm.png
+  - Charles Dyce, *Cairnhill, Singapore* (1842), https://commons.wikimedia.org/wiki/File:Charles_Andrew_Dyce,_Cairnhill,_Singapore,_1842,_Watercolour_%26_ink_on_paper,_263_x_363_mm.png
+  - Juan Luna, *Puesta del Sol*, https://commons.wikimedia.org/wiki/File:Puesta_del_Sol_by_Juan_Luna.jpg
+  - Charles Dyce, *Government Hill from the New Harbour Road* (1846), https://commons.wikimedia.org/wiki/File:Charles_Dyce,_Government_Hill_from_the_New_Harbour_Road,_Singapore,_1846,_Watercolour_%26_Ink_on_paper,_27.2_x_44.8_cm.png
+  - Juan Luna, *La Bulaqueña* (1895), https://commons.wikimedia.org/wiki/File:La_Bulaquena_by_Juan_Luna.jpg
+  - Juan Luna, *Una Mestiza* (1887), https://commons.wikimedia.org/wiki/File:Una_Mestiza_by_Juan_Luna.jpg
+  - Juan Luna, *La Marquesa de Monte Olivar* (1881), https://commons.wikimedia.org/wiki/File:La_Marquesa_de_Monte_Olivar_painting_by_Juan_Luna.jpg
+  - Félix Resurrección Hidalgo, *Joven Filipina*, https://commons.wikimedia.org/wiki/File:Joven_Filipina_-_F%C3%A9lix_Resurrecci%C3%B3n_Hidalgo_Padilla_-_1251.jpg
+  - Raden Saleh, *Jean Chrétien Baud* (1835), https://commons.wikimedia.org/wiki/File:JeanChr%C3%A9tienBaud.jpg
+  - Juan Luna, *Nena y Tinita*, https://commons.wikimedia.org/wiki/File:Nena_y_Tinita_by_Juan_Luna.jpg
+  - Juan Luna, *Indio Bravo*, https://commons.wikimedia.org/wiki/File:Indio_Bravo_by_Juan_Luna.jpg
+  - Félix Resurrección Hidalgo, *Jarra de Agua*, https://commons.wikimedia.org/wiki/File:Jarra_de_Agua_F%C3%A9lix_Resurrecci%C3%B3n_Hidalgo.jpg

@@ -1,0 +1,453 @@
+{
+"asOf": 2027.0,
+"towerIds": {
+"Frasers Tower": [
+"w627103707"
+],
+"Keppel South Central": [
+"w1228196509"
+],
+"South Beach North Tower": [
+"w427064886"
+],
+"South Beach South Tower": [
+"w427064883"
+],
+"Marina Bay Sands Tower 1": [
+"w116801004"
+],
+"Marina Bay Sands Tower 2": [
+"w172307472"
+],
+"Marina Bay Sands Tower 3": [
+"w172307471"
+],
+"Marina One West Tower": [
+"w463857949"
+],
+"Marina One East Tower": [
+"w463857949"
+],
+"Shaw Tower": [
+"w1419179267"
+],
+"Oasia Hotel Downtown": [
+"w393100847"
+],
+"Guoco Midtown": [
+"w725743263"
+],
+"SGX Centre Two": [
+"w47345024"
+],
+"SBF Center": [
+"w48948265"
+],
+"CapitaSky": [
+"w45098519"
+],
+"Suntec City Tower 2": [
+"w46595147"
+],
+"Suntec City Tower 3": [
+"w46595148"
+],
+"Suntec City Tower 4": [
+"w102938119"
+],
+"18 Robinson": [
+"w424896147"
+],
+"Canninghill Piers Tower 1": [
+"w1057491643"
+],
+"One Pearl Bank 1": [
+"r15649684"
+],
+"One Pearl Bank 2": [
+"r15649684"
+],
+"State Courts Towers": [
+"w699163979",
+"w699163978"
+],
+"Oxley Tower": [
+"w172270395"
+],
+"Lumiere": [
+"w172097381"
+],
+"One Marina Boulevard": [
+"w172915350"
+],
+"Sky Everton": [
+"w971621251"
+],
+"The Landmark @ Chin Swee Road": [
+"r18306660"
+],
+"Irwell Hill Residences Tower 1": [
+"w1224993229"
+],
+"Irwell Hill Residences Tower 2": [
+"w1224993230"
+],
+"Robinson Suites": [
+"w172915352"
+],
+"New Futura North Tower": [
+"w1263230992"
+],
+"New Futura South Tower": [
+"w1263230991"
+],
+"Straits Trading Building": [
+"w171999283"
+],
+"Spottiswoode Suites": [
+"w464134246"
+],
+"One Bernam": [
+"w987029185"
+],
+"Riviere Tower 1": [
+"w1037875471"
+],
+"Riviere Tower 2": [
+"w1188813924"
+],
+"The Clift, Singapore": [
+"w171995553"
+],
+"Concourse Skyline": [
+"w427139378"
+],
+"76 Shenton": [
+"w172915342"
+],
+"The Concourse": [
+"w1077992828"
+],
+"The Pinnacle@Duxton Block 1C": [
+"w97585679"
+],
+"The Pinnacle@Duxton Block 1A": [
+"w97585681"
+],
+"The Pinnacle@Duxton Block 1B": [
+"w97585687"
+],
+"The Pinnacle@Duxton Block 1G": [
+"w97585683"
+],
+"The Pinnacle@Duxton Block 1D": [
+"w97585684"
+],
+"The Pinnacle@Duxton Block 1E": [
+"w97585685"
+],
+"The Pinnacle@Duxton Block 1F": [
+"w97585682"
+],
+"Raffles City Tower": [
+"w39487263"
+],
+"Swissôtel The Stamford": [
+"w39487263"
+],
+"DUO Residences": [
+"w560240322"
+],
+"DUO Tower": [
+"w560240322"
+]
+},
+"sites": {
+"w101217690": {
+"expect": 2027,
+"ref": "https://vionapropnex.sg/new-launch-condos/top-by-year/"
+},
+"w1121961682": {
+"expect": 2029,
+"ref": "https://vionapropnex.sg/new-launch-condos/top-by-year/"
+},
+"w1121961681": {
+"expect": 2030,
+"ref": "https://launchingsoon.com.sg/new-launches/"
+},
+"w1342066255": {
+"expect": 2029,
+"ref": "https://launchingsoon.com.sg/new-launches/"
+},
+"w1425360213": {
+"expect": 2029,
+"ref": "https://www.oftmw.com/projects/the-robertson-opus/"
+},
+"w1052018678": {
+"expect": 2027,
+"plannedHeight": 222,
+"ref": "https://www.cdlhomes.com.sg/construction/",
+"published": "Newport Tower"
+},
+"w786166051": {
+"done": true
+},
+"w48126413": {
+"done": true
+},
+"w1037872242": {
+"expect": 2028,
+"progress": 0.6,
+"ref": "https://www.btohq.com/bto-project-spec/havelock-hillside"
+}
+},
+"buildings": {
+"w261191086": {
+"name_": "ArtScience Museum",
+"height": 60,
+"storeys": 3,
+"year": 2011,
+"mode": "petals",
+"ref": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/artscience-museum",
+"typology": "modern-midrise"
+},
+"w171142597": {
+"name_": "Cloud Forest",
+"height": 58,
+"roof": "dome",
+"ref": "https://www.atelierten.com/articles/in-depth-gardens-by-the-bay/",
+"storeys": 1,
+"typology": "modern-midrise",
+"kit": "glass"
+},
+"w171142595": {
+"name_": "Flower Dome",
+"height": 38,
+"roof": "dome",
+"ref": "https://www.atelierten.com/articles/in-depth-gardens-by-the-bay/",
+"storeys": 1,
+"typology": "modern-midrise",
+"kit": "glass"
+},
+"w1061737632": {
+"name": "Mercure ICON Singapore City Centre",
+"type": "hotel",
+"year": 2024,
+"done": true,
+"ref": "https://www.edgeprop.sg/property-news/worlds-largest-mercure-hotel-opens-club-street"
+},
+"w1065816818": {
+"expect": 2027,
+"progress": 1.0,
+"ref": "https://www.sgh.com.sg/"
+},
+"w987029193": {
+"expect": 2027,
+"progress": 1.0,
+"ref": "https://all.accor.com/hotel/C3R0/index.en.shtml"
+},
+"w1455780795": {
+"expect": 2028,
+"progress": 0.5,
+"ref": "https://www.edgeprop.sg/living/homes/aman-singapore-unveils-sky-villas-atop-singapores-future-tallest-building"
+},
+"w171995562": {
+"expect": 2027,
+"plannedStoreys": 20,
+"progress": 0.8,
+"ref": "https://www.edgeprop.sg/property-news/last-three-floors-solitaire-on-cecil-sold-4130-to-4200-psf"
+},
+"w1343676213": {
+"expect": 2029,
+"ref": "https://vionapropnex.sg/new-launch-condos/top-by-year/"
+},
+"w1343676214": {
+"expect": 2029,
+"ref": "https://vionapropnex.sg/new-launch-condos/top-by-year/"
+},
+"w1343676217": {
+"expect": 2029,
+"ref": "https://vionapropnex.sg/new-launch-condos/top-by-year/"
+},
+"w1343518031": {
+"expect": 2027,
+"plannedHeight": 222,
+"ref": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Singapore"
+},
+"r15649684": {
+"name": "One Pearl Bank"
+},
+"w45098519": {
+"name": "CapitaSky"
+},
+"w47298639": {
+"height": 9,
+"estimated": true,
+"ref": "curated: single-storey hawker hall, consistent with nDSM"
+},
+"w295367649": {
+"height": 9,
+"estimated": true,
+"ref": "curated: two-storey 1960 community club, consistent with nDSM"
+},
+"w46595597": {
+"height": 24,
+"estimated": true,
+"ref": "curated: neoclassical hall storeys, consistent with nDSM"
+},
+"w46594825": {
+"height": 52,
+"estimated": true,
+"ref": "curated: court storeys of ~5.5 m plus disc, consistent with nDSM"
+},
+"w699163980": {
+"hidden": "envelope around separately modelled towers w699163978, w699163979"
+},
+"w47345027": {
+"height": 20,
+"estimated": true,
+"ref": "podium around separate towers"
+},
+"w474991675": {
+"typology": "colonial"
+},
+"w474991676": {
+"typology": "colonial"
+},
+"w474991677": {
+"typology": "colonial"
+},
+"w97666818": {
+"typology": "worship",
+"kit": "colonial",
+"keep": true
+},
+"w46522842": {
+"typology": "modern-midrise"
+},
+"w172092367": {
+"height": 22,
+"storeys": 3,
+"estimated": true,
+"ref": "curated: three tall colonial storeys"
+},
+"w47298692": {
+"height": 22,
+"estimated": true,
+"ref": "curated: consistent with nDSM and storeys"
+},
+"w147104298": {
+"height": 14,
+"estimated": true,
+"ref": "curated: temple-style hall, consistent with nDSM"
+},
+"w44414588": {
+"typology": "brutalist"
+},
+"w47345022": {
+"typology": "brutalist",
+"year": 1965
+},
+"w878100291": {
+"typology": "canopy"
+},
+"w46595418": {
+"remodeled": true
+},
+"w939684168": {
+"remodeled": true
+},
+"w172915340": {
+"remodeled": true
+},
+"w171999282": {
+"remodeled": true
+},
+"w52238208": {
+"remodeled": true
+},
+"w539767937": {
+"remodeled": true
+},
+"w1419179267": {
+"remodeled": true
+},
+"w125836967": {
+"typology": "brutalist"
+},
+"w47298646": {
+"typology": "brutalist"
+},
+"w560240330": {
+"hidden": "duplicates a tower modelled inside the Duo complex (w560240322)"
+},
+"w742205653": {
+"year": 1987,
+"typology": "brutalist"
+},
+"w713903741": {
+"hidden": "sub-surface outline under the hotel at 8 Club Street"
+},
+"w116905047": {
+"height": 227,
+"storeys": 61,
+"year": 2011,
+"typology": "condo",
+"ref": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Singapore # wing of Marina Bay Residences"
+},
+"w46503590": {
+"typology": "modern-midrise"
+},
+"w47345005": {
+"name_": "Ascott Raffles Place",
+"height": 56,
+"storeys": 14,
+"estimated": true,
+"ref": "curated: lower 14 storeys meeting the upper block w463857986 at 56 m"
+},
+"w463857986": {
+"keep": true
+},
+"w164180066": {
+"keep": true
+},
+"w97666815": {
+"name_": "CHIJMES Caldwell wing",
+"height": 13,
+"storeys": 2,
+"estimated": true,
+"ref": "curated: two-storey convent range beside Caldwell House"
+},
+"w256163011": {
+"keep": true
+},
+"w256163012": {
+"keep": true
+},
+"w152598430": {
+"typology": "condo"
+},
+"w171999293": {
+"kit": "glass"
+},
+"w147104299": {
+"height": 15,
+"estimated": true,
+"ref": "curated: small roadside mosque, consistent with nDSM"
+},
+"w183320721": {
+"height": 15,
+"estimated": true,
+"ref": "curated: two-storey convent ranges"
+},
+"w183319245": {
+"height": 15,
+"estimated": true,
+"ref": "curated: two-storey convent ranges"
+},
+"w725743855": {
+"name_": "Guoco Midtown Market",
+"typology": "mall"
+}
+}
+}

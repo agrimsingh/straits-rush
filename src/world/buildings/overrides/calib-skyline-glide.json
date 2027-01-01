@@ -1,0 +1,4 @@
+{"group":"calib-skyline-glide","version":1,"buildings":{
+"w699183711":{"at":[-314,-1052],"conf":3,"mat":"plaster","wall":"#dcdcdc","trim":"#e0e0e0","accent":"#3a4a60","glass":"#2e4060","frame":"#c8ccd0","pattern":"grid","bay":3.6,"win":[0.7,0.7],"sill":0.15,"split":[2,1],"interior":"hotel","x":{"scheme":"lattice","topper":"flat","relief":0.4,"rear":false}},
+"w1263045778":{"at":[-1848,-1000],"conf":2,"wall":"#d4d8d8","trim":"#dcdede","accent":"#8a9498","glass":"#4e6068","roofline":"parapet","roofH":0,"x":{"skin":"wave","crown":"none","sky":0,"setback":0}}
+}}

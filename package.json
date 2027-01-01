@@ -1,0 +1,44 @@
+{
+  "name": "straits-rush",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "predev": "node scripts/sync-assets.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit",
+    "test": "vitest run",
+    "check": "node scripts/check.mjs",
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "assets:index": "node scripts/assets/index.mjs",
+    "assets:pack": "node scripts/assets/pack.mjs",
+    "assets:compress": "node scripts/assets/compress.mjs",
+    "assets:texture": "node scripts/assets/texture.mjs",
+    "assets:report": "node scripts/assets/report.mjs",
+    "assets:verify": "node scripts/assets/verify.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "livecheck": "node scripts/livecheck.mjs",
+    "sim": "node scripts/headless.mjs src/sim/batch.ts",
+    "headless": "node scripts/headless.mjs",
+    "qa": "node scripts/qa/gate.mjs",
+    "qa:quick": "node scripts/qa/gate.mjs --quick",
+    "qa:ready": "node scripts/qa/readiness.mjs"
+  },
+  "dependencies": {
+    "meshoptimizer": "1.3.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.188.0",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

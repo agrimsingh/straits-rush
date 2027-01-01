@@ -1,0 +1,66 @@
+{
+ "track": "marina-night",
+ "defaultTime": 15,
+ "shots": [
+  {
+   "id": "chinatown",
+   "title": "chinatown-sprint: Smith Street Lanterns",
+   "kind": "chase",
+   "track": "chinatown-sprint",
+   "near": [
+    -934,
+    104
+   ],
+   "drive": 1,
+   "time": 15
+  },
+  {
+   "id": "esplanade",
+   "title": "Chase: Esplanade Drive chicane",
+   "kind": "chase",
+   "near": [
+    150,
+    -740
+   ],
+   "drive": 1,
+   "time": 15,
+   "track": "marina-night"
+  },
+  {
+   "id": "meadows",
+   "title": "skyline-glide: Marina Meadows",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "drive": 1,
+   "time": 15
+  },
+  {
+   "id": "marina-night",
+   "title": "Chase: start straight, Raffles Avenue",
+   "kind": "chase",
+   "near": [
+    690,
+    -743
+   ],
+   "drive": 1,
+   "time": 20,
+   "track": "marina-night"
+  },
+  {
+   "id": "river",
+   "title": "river-run: Hokien back street",
+   "kind": "chase",
+   "track": "river-run",
+   "near": [
+    -653,
+    -266
+   ],
+   "drive": 1,
+   "time": 15
+  }
+ ]
+}

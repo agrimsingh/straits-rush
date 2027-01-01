@@ -1,0 +1,10 @@
+import type { LayerView } from '../kit/layer';
+import ground from '../ground/index';
+import surface from '../surface/index';
+import markings from '../markings/index';
+import wear from '../wear/index';
+import structures from '../structures/index';
+import signals from '../signals/index';
+import furniture from '../furniture/index';
+import hero from '../hero/index';
+export const VIEWS = { ground, surface, markings, wear, structures, signals, furniture, hero } satisfies Record<string, LayerView>;

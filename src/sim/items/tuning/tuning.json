@@ -1,0 +1,76 @@
+{
+  "rules": { "extras": true, "pickups": true, "movementOnly": false, "gapGain": 1, "hitScale": 1, "rollTime": 1.2 },
+  "body": { "kartRadius": 0.8, "hitHeight": 1.6, "gravity": 22, "groundSnap": 0.6, "maxStep": 1.0, "voidDrop": 12, "pitchDead": 0.5, "aimWithPitch": false },
+  "pickup": { "radius": 1.7, "height": 2.8, "lockout": 0.5, "hide": 0.3, "perRowPerLap": 2, "reserveExtra": 0.3, "moveDelay": 0.1, "useCooldown": 0.12 },
+  "odds": {
+    "expectedPerPlace": 0.5,
+    "gapSteps": [[-3, -1], [1.5, 0], [4, 1]],
+    "gapShiftMax": 2,
+    "openingFrom": 3, "openingTo": 8, "openingUntil": 20,
+    "weakStreak": 2, "weakMaxColumn": 3,
+    "campSpeedFrac": 0.3, "campSeconds": 3, "campWindow": 10, "campCap": 4,
+    "pityAfter": 55, "pityGain": 2, "huntGap": 2.2, "huntGain": 0.7, "huntMin": 0.6, "huntMax": 3,
+    "fullCoinsLeaderScale": 0.5
+  },
+  "caps": { "traps": 24, "projectiles": 36 },
+  "trail": { "behind": 2.0, "spacing": 1.3, "fanRadius": 2.1, "fanStepDeg": 38, "rearDot": 0.15, "reach": 1.0 },
+  "hits": {
+    "measureWindow": 8,
+    "calibrate": true,
+    "maxStun": 2.3,
+    "softCap": 0.6,
+    "protectByClass": { "relaxed": 1.8, "casual": 1.4, "standard": 1, "expert": 0.9 },
+    "tiers": {
+      "nudge": { "loss": 0.8, "stun": 0.8, "frac": 0.45, "protect": 2, "coins": 1, "kind": "spinout", "stripsTrail": false },
+      "spin":  { "loss": 1.3, "stun": 1.0, "frac": 0.3, "protect": 2.5, "coins": 2, "kind": "spinout", "stripsTrail": false },
+      "crash": { "loss": 2.0, "stun": 1.4, "frac": 0.12, "protect": 2.5, "coins": 3, "kind": "tumble", "stripsTrail": true },
+      "slam":  { "loss": 2.6, "stun": 1.8, "frac": 0.05, "protect": 2.5, "coins": 3, "kind": "tumble", "stripsTrail": true }
+    }
+  },
+  "shove": {
+    "speed": { "nudge": 1.5, "spin": 2.2, "crash": 5.3, "slam": 6.6 },
+    "fullAt": 0.25, "least": 0.4,
+    "margin": 2, "dropMargin": 3.5, "clearance": 0.5, "maxStep": 0.4,
+    "recoverReach": 8, "maxReach": 60, "featurePad": 3, "rampLead": 12
+  },
+  "boost": { "mult": 1.25, "duration": 1.5 },
+  "economy": { "coins": 2, "kind": "spinout", "mult": 1.08, "duration": 0.4 },
+  "shot": {
+    "forward": 1.7, "back": 0.8, "radius": 0.6, "forgive": 0.5, "height": 0.45, "offset": 1.8,
+    "maxBounces": 3, "life": 6, "backLife": 1.5, "ownerGrace": 0.5,
+    "range": 60, "assistDeg": 2, "assistRange": 30, "scatterDeg": 3
+  },
+  "seeker": {
+    "track": 1.9, "chase": 1.5, "minClosing": 0.4, "chaseRange": 36, "forceChase": 14, "chaseAlignDeg": 55, "minGap": 8, "missAfter": 0.5, "closeRange": 20, "dive": 0.5, "diveNear": 8, "closeTurn": 2, "sharpCurv": 0.035,
+    "turnDeg": 75, "breakDeg": 30, "radius": 0.7, "lunge": 0.37, "lungeTurnDeg": 14, "height": 1.0, "life": 12, "straightLife": 3,
+    "ownerGrace": 0.5, "lateral": 7, "climb": 1.8, "groundFollow": 10, "missDeg": 100
+  },
+  "trap": {
+    "radius": 0.8, "forgive": 0.85, "scatter": 2.0, "arm": 0.6, "height": 0.45, "behind": 2.5, "dropTime": 0.2, "lobSpeed": 0.34, "lobGrace": 3,
+    "lobTime": 0.8, "lobApex": 4, "life": 30, "ownerGrace": 1
+  },
+  "hunter": {
+    "boostMult": 1.15, "boostTime": 1.5,
+    "speed": 2.5, "travelMax": 6, "height": 7, "lockRange": 40, "windup": 2.0, "commit": 0.45, "hover": 6,
+    "strike": 0.4, "fade": 1.0, "radius": 1.25, "openRadius": 3, "splash": 4, "life": 20
+  },
+  "invincible": { "duration": 7, "mult": 1.15, "warn": 1.5, "kick": 0.5, "rehit": 3, "reach": 0.5, "push": 6 },
+  "guard": {
+    "duration": 4, "halfWidth": 2.25, "ahead": 4, "behind": 6, "height": 3, "charges": 3, "warn": 1,
+    "push": 3.5
+  },
+  "blast": {
+    "lobSpeed": 0.4, "lobGrace": 3.2, "lobTime": 0.9, "lobApex": 5, "behind": 2.5, "dropTime": 0.2,
+    "fuse": 2, "arm": 0.5, "radius": 0.8, "height": 0.5, "inner": 3.5, "outer": 6, "hitHeight": 4, "burst": 0.6, "ownerGrace": 1
+  },
+  "tether": {
+    "range": 60, "flySpeed": 2.5, "mult": 1.3, "duration": 3, "arrive": 4.5,
+    "slingshot": 1.0, "release": 0.6, "plainBoost": 1.0, "steerGain": 2.5, "steerAssist": 0.7, "fade": 0.35, "height": 0.8, "radius": 0.4,
+    "maxStretch": 1.5
+  },
+  "threats": {
+    "everyTicks": 4,
+    "max": 3, "shot": 1.6, "shotPad": 2.5, "trapPad": 1.5, "seeker": 3.5, "trap": 2.6, "blast": 2.5, "kart": 2.5, "kartRange": 40, "tether": 2,
+    "hunter": 8, "keep": 1.3
+  }
+}

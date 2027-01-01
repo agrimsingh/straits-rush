@@ -1,0 +1,186 @@
+{
+ "id": "skyline-glide",
+ "identityId": "skyline_leap",
+ "name": "Skyline Leap",
+ "area": "Raffles Place to Marina Bay",
+ "tagline": "One shot across downtown, with a leap over the bay.",
+ "order": 5,
+ "version": 1,
+ "closed": false,
+ "laps": 1,
+ "inCity": true,
+ "timeOfDay": 16.25,
+ "weather": "clear",
+ "accent": "#3D6FE0",
+ "difficulty": 3,
+ "baseY": 4,
+ "waterY": 1,
+ "rebase": false,
+ "start": 55,
+ "finish": "finish",
+ "sectors": [
+  {"at":"launcher","plus":-40},
+  {"at":"touchdown","plus":70}
+ ],
+ "defaults": {"width":18,"shoulder":0,"walls":true,"kind":"road","style":"street"},
+ "smooth": {"mode":"fillet","radius":40,"minRadius":30,"autoBank":0,"maxDeviation":0.5,"verticalSmooth":30},
+ "main": {"points": [
+  {"id":"grid","x":-537.16,"z":774.6,"width":20,"lift":0},
+  {"id":"shenton","x":-438.46,"z":612.24,"radius":200,"width":19,"lift":0},
+  {"id":"shenton-turn","x":-386.45,"z":515.13,"radius":33,"width":17,"lift":0},
+  {"id":"park","x":-261.06,"z":589.74,"radius":200,"width":17,"lift":0},
+  {"id":"straits-turn","x":-137.15,"z":666.96,"radius":36,"width":18,"lift":0},
+  {"id":"straits","x":-83.71,"z":578.3,"radius":200,"width":17,"lift":0},
+  {"id":"commerce-turn","x":-27.74,"z":491.27,"radius":38,"width":19,"lift":0},
+  {"id":"field-in","x":150.79,"z":607.43,"radius":40,"width":19,"lift":0},
+  {"id":"hair-a","x":122.91,"z":718.13,"radius":40,"width":21,"lift":0},
+  {"id":"hair-b","x":196.0,"z":756.15,"radius":40,"width":21,"lift":0},
+  {"id":"cross-a","x":317.23,"z":584.49,"radius":42,"width":20,"lift":0},
+  {"id":"cross-b","x":278.51,"z":469.81,"radius":42,"width":20,"lift":0},
+  {"id":"cross-c","x":460.45,"z":457.53,"radius":48,"width":19,"lift":0},
+  {"id":"ramp-foot","x":536.51,"z":340.0,"width":16,"lift":0},
+  {"id":"launcher","x":577.26,"z":277.03,"width":14,"lift":5},
+  {"id":"deck-land","x":788.39,"z":55.71,"width":12,"lift":191.0},
+  {"x":801.85,"z":36.21,"radius":300,"width":12,"lift":191.0},
+  {"x":812.42,"z":20.61,"radius":300,"width":12,"lift":191.0},
+  {"x":822.59,"z":4.77,"radius":300,"width":12,"lift":191.0},
+  {"id":"deck-a","x":832.22,"z":-11.39,"radius":300,"width":12,"lift":191.0},
+  {"x":841.5,"z":-27.73,"radius":300,"width":12,"lift":191.0},
+  {"x":850.29,"z":-44.34,"radius":300,"width":12,"lift":191.0},
+  {"x":858.59,"z":-61.2,"radius":300,"width":12,"lift":191.0},
+  {"id":"deck-mid","x":866.29,"z":-78.35,"radius":300,"width":12,"lift":191.0},
+  {"x":873.63,"z":-95.66,"radius":300,"width":12,"lift":191.0},
+  {"x":880.33,"z":-113.25,"radius":300,"width":12,"lift":191.0},
+  {"x":886.14,"z":-131.15,"radius":300,"width":12,"lift":191.0},
+  {"id":"deck-north","x":891.33,"z":-149.24,"radius":300,"width":12,"lift":191.0},
+  {"x":895.62,"z":-167.56,"radius":300,"width":12,"lift":191.0},
+  {"x":899.07,"z":-186.04,"radius":300,"width":11,"lift":191.0},
+  {"id":"deck-pad","x":901.91,"z":-204.62,"radius":300,"width":11,"lift":191.0},
+  {"id":"leap","x":904.91,"z":-230.44,"width":10,"lift":191.0},
+  {"id":"glide-bend","x":927.1,"z":-425.24,"radius":160,"width":14},
+  {"id":"touchdown","x":483.86,"z":-413.63,"width":36,"lift":-3},
+  {"id":"splash-run","x":398.89,"z":-411.4,"width":34,"lift":-3},
+  {"id":"bay-west","x":323.92,"z":-409.44,"radius":50,"width":30,"lift":-3},
+  {"id":"bay-a","x":205,"z":-185,"radius":60,"width":30,"lift":-3},
+  {"id":"bay-b","x":339.57,"z":-80.18,"radius":52,"width":28,"lift":-3},
+  {"id":"shore-out","x":217.01,"z":109.7,"width":26,"lift":-3},
+  {"x":200.74,"z":134.9,"width":24,"lift":0.25},
+  {"id":"shore-in","x":184.47,"z":160.11,"width":21,"lift":0.15},
+  {"id":"plaza","x":123.89,"z":253.96,"width":18,"lift":0},
+  {"id":"straits-mid","x":75.04,"z":317.65,"width":17,"lift":0,"radius":200},
+  {"id":"central-west","x":10.76,"z":417.24,"radius":32,"width":17,"lift":0},
+  {"id":"cb-a","x":-117,"z":333,"radius":150,"width":18,"lift":0},
+  {"id":"cb-b","x":-166,"z":295,"radius":150,"width":18,"lift":0},
+  {"id":"quay-turn","x":-215.98,"z":248.14,"radius":34,"width":18,"lift":0},
+  {"id":"finish","x":-278.83,"z":350.37,"width":20,"lift":0},
+  {"id":"end","x":-328.59,"z":431.3,"width":21,"lift":0}
+ ]},
+ "grid": {"slots":12,"columns":2,"rowGap":7,"colGap":7,"setback":6},
+ "transfers": [
+  {"id":"sky-launch","kind":"launcher","from":"launcher","to":"deck-land","duration":3.5,"via":[[590.96,14.88,257.05],[604.96,26.73,238.76],[619.26,43.32,221.89],[633.81,63.43,206.18],[648.61,85.85,191.38],[663.61,109.34,177.22],[678.81,132.68,163.43],[694.17,154.65,149.77],[709.66,174.03,135.97],[725.28,189.6,121.77],[740.98,200.12,106.9],[756.75,203.71,91.11],[772.56,198.78,74.14]],"exitSpeed":28,"exitBoost":0.8}
+ ],
+ "glides": [
+  {"id":"bay-glide","from":"leap","to":"touchdown","halfWidth":34,"above":16,"below":18,"ratio":7.5,"landing":60,"pad":{"launch":6,"height":0.8,"length":10},"rings":[{"id":"gateway","at":{"at":"leap","plus":76.3},"offset":5,"dy":0,"radius":7.5,"duration":1.2},{"id":"low-1","at":{"at":"leap","plus":196.2},"offset":13,"dy":-3,"radius":6.5,"duration":0.9},{"id":"low-2","at":{"at":"leap","plus":283.4},"offset":18,"dy":-3,"radius":6.5,"duration":0.9},{"id":"low-3","at":{"at":"leap","plus":370.6},"offset":15,"dy":-2,"radius":6.5,"duration":0.9},{"id":"high-1","at":{"at":"leap","plus":218.0},"offset":-11,"dy":0,"radius":5.8,"duration":2.2},{"id":"high-2","at":{"at":"leap","plus":294.3},"offset":-15,"dy":4,"radius":5.8,"duration":2.2},{"id":"high-3","at":{"at":"leap","plus":381.5},"offset":-11,"dy":2,"radius":5.8,"duration":2.2},{"id":"rejoin","at":{"at":"leap","plus":463.2},"offset":0,"dy":0,"radius":8,"duration":0.8}],"updrafts":[{"id":"thermal","at":{"at":"leap","plus":256.1},"offset":-13,"radius":9,"lift":7}]}
+ ],
+ "water": [
+  {"id":"bay","from":"touchdown","to":"shore-out","y":1,"marker":"buoy"}
+ ],
+ "ranges": [
+  {"from":0,"to":{"at":"shenton-turn","plus":-45},"style":"canyon"},
+  {"from":{"at":"shenton-turn","plus":-45},"to":{"at":"field-in","plus":10},"style":"canyon"},
+  {"from":{"at":"field-in","plus":10},"to":{"at":"cross-a","plus":-20},"kind":"road","style":"meadow"},
+  {"from":{"at":"cross-a","plus":-20},"to":{"at":"cross-c","plus":-30},"kind":"road","style":"meadow"},
+  {"from":"ramp-foot","to":"launcher","kind":"deck","style":"launchpad","blend":10},
+  {"from":"launcher","to":"leap","kind":"deck","style":"skypark","bank":0},
+  {"from":"shore-out","to":{"at":"plaza","plus":-35},"kind":"deck","style":"slipway"},
+  {"from":{"at":"central-west","plus":-40},"to":"end","style":"canyon"}
+ ],
+ "description": "Race out of the Shenton Way towers, get fired onto the roof of Marina Bay Sands and glide the width of the bay. Then skim the water home for a finish in the financial district.",
+ "meta": {"skyRoutes":[{"id":"low","name":"Low Line","color":"#19E3C1","line":[[0.24,5,0],[0.36,13,-3],[0.52,18,-3],[0.68,15,-2],[0.84,0,0]],"share":0.6},{"id":"high","name":"Thermal Line","color":"#FF7A45","line":[[0.24,5,0],[0.4,-11,0],[0.54,-15,4],[0.7,-11,2],[0.84,0,0]],"share":0.4}],"skyFork":[0.24,0.84],"skyPick":0.5,"dressing":{"theme":"skyline","seed":5,"auto":{"closures":false,"props":false},"styles":{"street":{"lights":"pole","suppress":["stands","props"]},"canyon":{"lights":"pole","density":0.7,"suppress":["stands","props","fence"]},"meadow":{"surface":"asphalt","structure":"none","barrier":"wall","lights":"pole","impact":"foam"},"meadow-line":{"surface":"steel","structure":"none","barrier":"wall","lights":"bollard","suppress":["stands","props","gantries","flags"],"impact":"wall","hidePaint":true},"lawn":{"surface":"worn","structure":"none","barrier":"balustrade","lights":"none","suppress":["stands","props","gantries","flags","fence"]},"launchpad":{"surface":"steel","structure":"scaffold","barrier":"wall","lights":"bollard","suppress":["stands","props","gantries"]},"skypark":{"surface":"markings","structure":"none","barrier":"glass","lights":"none","suppress":["stands","crowd","props","flags","gantries","fence","signs"]},"slipway":{"surface":"paving","structure":"solid","barrier":"balustrade","lights":"lowbollard","suppress":["stands","props"],"lift":-0.03}},"stands":[{"at":{"at":"hair-b","plus":75},"side":"right","length":40,"rows":8,"roof":true}],"spans":[{"from":"touchdown","to":"shore-out","suppress":["stands","crowd","props","flags","lights"]},{"from":{"at":"hair-a","plus":-30},"to":{"at":"hair-b","plus":30},"barrier":"foam","side":"right"},{"from":{"at":"hair-b","plus":55},"to":{"at":"hair-b","plus":75},"barrier":"hoarding","side":"right"},{"from":{"at":"cross-b","plus":-150},"to":1310,"barrier":"foam","side":"right"},{"from":1312,"to":{"at":"ramp-foot","plus":-1},"impact":"wall"},{"from":1312,"to":{"at":"cross-c","plus":-30},"hidePaint":true},{"from":{"at":"cross-b","plus":-80},"to":{"at":"cross-b","plus":-44},"side":"left","barrier":"fence"},{"from":{"at":"cross-b","plus":26},"to":{"at":"cross-b","plus":110},"side":"left","barrier":"fence"},{"from":{"at":"cross-a","plus":-22},"to":{"at":"cross-a","plus":33},"side":"right","barrier":"wall"},{"from":{"at":"cross-b","plus":-40},"to":{"at":"cross-b","plus":22},"side":"left","barrier":"wall"},{"from":{"at":"cross-c","plus":-29},"to":{"at":"cross-c","plus":13},"side":"right","barrier":"wall"}],"suppress":[{"from":{"at":"launcher","plus":-40},"to":{"at":"touchdown","plus":80},"layers":["gantries"]},{"from":"field-in","to":"ramp-foot","layers":["gantries"]},{"from":{"at":"hair-b","plus":30},"to":{"at":"cross-a","plus":-30},"side":"left","layers":["flags","crowd"]}],"accent":"#55667f","palette":{"kerb":["#a8483f","#d2cfc8"],"foam":["#b39a5c","#aa9257"],"cloth":["#56667f","#3a3f44","#c9c5bb","#9a6a58"],"surfaces":{"paving":"#a8a49c"}},"sponsors":[{"name":"KOPI CORNER","bg":"#5a4034","fg":"#d8cfc0","tag":"ROASTED SINCE DAWN"},{"name":"SQUALL TYRES","bg":"#2e3033","fg":"#b9a678","tag":"WET SEASON GRIP"},{"name":"TIDEWELL","bg":"#3f4c60","fg":"#d2d0ca","tag":"MARINE SUPPLY"},{"name":"BANDEKO","bg":"#cfcbc2","fg":"#7d4a42","tag":"MOTORWORKS"},{"name":"NINEKNOT","bg":"#85574c","fg":"#d9d2c6","tag":"ROPE AND RIGGING"},{"name":"TEKTALA","bg":"#c8c8c4","fg":"#3f5558","tag":"TIMING"}]},"foamRuns":[{"from":{"at":"cross-a","plus":-22},"to":{"at":"cross-a","plus":33},"side":"right"},{"from":{"at":"cross-b","plus":-40},"to":{"at":"cross-b","plus":22},"side":"left"},{"from":{"at":"cross-c","plus":-29},"to":{"at":"cross-c","plus":13},"side":"right"}]},
+ "clearance": {"barrierMargin":1.5,"dressingMargin":6,"intents":{"deck":{"extraTargets":["walks"]},"road":{"extraTargets":["walks"]}},"overrides":[{"id":"sheds","action":"suppress","ids":["w1537893682","w1537893683"],"layers":["buildings"],"reason":"small site sheds inside the event loop"},{"id":"kiosk","action":"suppress","ids":["w1035318640"],"layers":["buildings"],"reason":"low utility block across the lawn cut"}]},
+ "branches": [
+  {"id":"meadow-cut","kind":"skill","name":"Meadow Line","from":{"at":"cross-b","plus":-110},"to":{"at":"cross-b","plus":125},"points":[{"x":313.8,"z":513.9,"lift":0.4},{"x":336.8,"z":485.3,"lift":0.4}],"defaults":{"width":10,"kind":"road","style":"meadow-line"},"smooth":{"mode":"spline","minRadius":28},"ai":{"timeGain":0.8,"risk":0.3,"capacity":2,"failCost":1}},
+  {"id":"wake-cut","kind":"skill","name":"Wake Cut","from":{"at":"bay-b","plus":-125},"to":{"at":"bay-b","plus":120},"points":[[258.1,-100.0],[268.9,-37.8]],"defaults":{"width":13,"kind":"water"},"smooth":{"mode":"spline","minRadius":40},"ai":{"timeGain":0.6,"risk":0.25,"capacity":3,"traversal":"water"}},
+  {"id":"lawn-cut","kind":"boost","name":"Downtown Lawn Cut","from":{"at":"central-west","plus":-110},"to":{"at":"central-west","plus":100},"points":[[16.1,361.0],[-9.8,372.5]],"defaults":{"width":8,"kind":"deck","style":"lawn"},"smooth":{"mode":"spline","minRadius":30},"ranges":[{"from":18,"to":56,"surface":"grass"}],"ai":{"timeGain":1.4,"risk":0.2,"needsBoost":1,"failCost":1.5,"capacity":3}}
+ ],
+ "itemRows": [
+  {"id":"row1","group":"row1","at":{"at":"shenton","plus":60},"count":5,"spacing":3},
+  {"id":"row2","group":"row2","at":{"at":"commerce-turn","plus":-80},"count":5,"spacing":3,"double":0},
+  {"id":"row3","group":"row3","at":{"at":"hair-b","plus":85},"count":6,"spacing":3,"double":5},
+  {"id":"row4","group":"row4","at":{"at":"cross-c","plus":65},"count":6,"spacing":3,"double":0},
+  {"id":"row5","group":"row5","at":"deck-mid","count":4,"spacing":2.7,"double":3},
+  {"id":"row6","group":"row6","at":{"at":"touchdown","plus":125},"count":7,"spacing":3,"double":6},
+  {"id":"row7","group":"row7","at":{"at":"bay-b","plus":-20},"count":7,"spacing":3,"double":1},
+  {"id":"row8","group":"row8","at":{"at":"central-west","plus":-175},"count":5,"spacing":3,"double":4},
+  {"id":"row7-wake","group":"row7","path":"wake-cut","at":85,"count":3,"spacing":3,"double":0}
+ ],
+ "boostPads": [
+  {"at":{"at":"shenton-turn","plus":60},"offset":3,"width":4.5,"length":7},
+  {"at":{"at":"straits-turn","plus":-85},"offset":-3,"width":4.5,"length":7},
+  {"at":{"at":"commerce-turn","plus":65},"offset":3.5,"width":4.5,"length":7},
+  {"at":{"at":"commerce-turn","plus":120},"offset":-3,"width":4.5,"length":7},
+  {"at":{"at":"cross-a","plus":-75},"offset":-4,"width":4.5,"length":7},
+  {"at":{"at":"deck-a","plus":-10},"offset":-2.5,"width":4,"length":7},
+  {"at":{"at":"deck-north","plus":-30},"offset":-2.5,"width":4,"length":7},
+  {"at":{"at":"bay-west","plus":70},"offset":5,"width":6,"length":7},
+  {"at":{"at":"bay-west","plus":120},"offset":-4,"width":6,"length":7},
+  {"at":{"at":"plaza","plus":-40},"offset":3,"width":4.5,"length":7},
+  {"at":{"at":"cb-a","plus":-50},"offset":-3.5,"width":4.5,"length":7},
+  {"path":"wake-cut","at":100,"offset":0,"width":6,"length":7}
+ ],
+ "boostStrips": [
+  {"id":"launch-run","from":{"at":"ramp-foot","plus":-20},"to":{"at":"launcher","plus":-28},"mult":1.35,"guide":0.5,"duration":0.5}
+ ],
+ "ramps": [
+  {"id":"meadow-hop","at":{"at":"hair-b","plus":150},"width":10,"offset":3,"length":9,"height":1.0,"launch":7},
+  {"id":"deck-hop","at":{"at":"deck-a","plus":45},"width":5,"offset":2.5,"length":8,"height":0.7,"launch":6},
+  {"id":"wake-a","at":{"at":"bay-west","plus":175},"width":10,"offset":5,"length":9,"height":0.9,"launch":7.5},
+  {"id":"wake-b","at":{"at":"bay-a","plus":80},"width":9,"offset":-5,"length":9,"height":0.9,"launch":7},
+  {"id":"plaza-hop","at":{"at":"shore-in","plus":15},"width":14,"length":9,"height":0.8,"launch":6.5}
+ ],
+ "rails": [
+  {"id":"park-rail","from":{"at":"shenton-turn","plus":100},"to":{"at":"straits-turn","plus":-95},"offset":-6,"height":0.4},
+  {"id":"pool-rail","from":{"at":"deck-mid","plus":20},"to":{"at":"deck-mid","plus":110},"offset":4,"height":0.4}
+ ],
+ "wallRides": [
+  {"id":"plaza-wall","side":"right","from":{"at":"plaza","plus":-15},"to":{"at":"plaza","plus":50},"height":7}
+ ],
+ "hazards": [
+  {"id":"tender-a","kind":"boat","at":{"at":"bay-a","plus":-130},"offset":0,"radius":2.2,"motion":{"sweep":6,"period":9},"stun":0.8}
+ ],
+ "extra": {"coins":[{"at":90,"line":"fast","count":5},{"at":{"at":"deck-a","plus":15},"count":4,"offset":-2}]},
+ "sections": [
+  {"name":"Shenton Way","from":0,"to":"shenton-turn","tag":"opening"},
+  {"name":"Park Street","from":"shenton-turn","to":"straits-turn"},
+  {"name":"Straits View","from":"straits-turn","to":"commerce-turn"},
+  {"name":"Commerce Street","from":"commerce-turn","to":"field-in"},
+  {"name":"Marina Meadows","from":"field-in","to":"cross-c"},
+  {"name":"Bayfront Approach","from":"cross-c","to":"launcher"},
+  {"name":"Sky Launch","from":"launcher","to":"deck-land"},
+  {"name":"SkyPark Deck","from":"deck-land","to":"leap"},
+  {"name":"Skyline Leap","from":"leap","to":"touchdown","tag":"signature"},
+  {"name":"Marina Bay","from":"touchdown","to":"shore-out"},
+  {"name":"Downtown Waterfront","from":"shore-out","to":"plaza"},
+  {"name":"Central Boulevard","from":"plaza","to":"quay-turn"},
+  {"name":"Raffles Quay","from":"quay-turn","to":"end","tag":"finish"}
+ ],
+ "markers": [
+  {"id":"sky-low","kind":"sky-route","label":"Low Line","at":{"at":"leap","plus":294.3},"offset":18,"radius":10},
+  {"id":"sky-high","kind":"sky-route","label":"Thermal Line","at":{"at":"leap","plus":294.3},"offset":-15,"radius":10}
+ ],
+ "spectators": [
+  {"id":"grid","from":50,"to":150,"side":"both"},
+  {"id":"hairpin","from":{"at":"hair-a","plus":-10},"to":{"at":"hair-b","plus":10},"side":"right","gap":4},
+  {"id":"launch","from":{"at":"ramp-foot","plus":-60},"to":"ramp-foot","side":"left"},
+  {"id":"cantilever","from":{"at":"deck-north","plus":18},"to":{"at":"deck-north","plus":40},"side":"left","gap":3},
+  {"id":"quay","from":{"at":"plaza","plus":50},"to":{"at":"plaza","plus":110},"side":"left"},
+  {"id":"finish","from":{"at":"finish","plus":-50},"to":{"at":"finish","plus":30},"side":"both"}
+ ],
+ "shots": [
+  {"id":"hero","label":"Skyline Leap","at":{"at":"leap","plus":299.8},"offset":-6,"height":14,"target":[-60,90,-120],"fov":60,"duration":4},
+  {"id":"launch","label":"Up to the SkyPark","pos":[560,120,60],"target":[760,110,110],"fov":60,"duration":3.5},
+  {"id":"deck","label":"Along the SkyPark","at":"deck-a","offset":3,"height":5,"lookAt":"deck-north","fov":60},
+  {"id":"grid","label":"Shenton Way","at":40,"offset":5,"height":6,"lookAt":160,"fov":55}
+ ],
+ "checkpoints": [165,275,385,495,605,715,825,935,1045,1155,1265,1591,1701,2151,2261,2371,3008,3118,3228,3338,3682,3792,3902,4242,4352]
+}

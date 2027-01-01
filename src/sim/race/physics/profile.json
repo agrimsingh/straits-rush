@@ -1,0 +1,159 @@
+{
+  "speed": {
+    "topSpeed": 28,
+    "accelRate": 0.8,
+    "accelMaxRate": 0.66,
+    "accelMin": 1.2,
+    "coastDecel": 5.6,
+    "brakeDecel": 20,
+    "reverseSpeed": 7,
+    "reverseAccel": 8,
+    "overspeedDecel": 7,
+    "overspeedDecelAir": 2.5,
+    "slopeInfluence": 0.3,
+    "turnSpeedLoss": 0.03
+  },
+  "steer": {
+    "yawRateDeg": 46,
+    "lowSpeedYawRateDeg": 62,
+    "minRadius": 3,
+    "responseTime": 0.07,
+    "reverseFactor": 0.8,
+    "boostSteerFactor": 1.1,
+    "leanDeg": 5
+  },
+  "hop": {
+    "velocity": 4.8,
+    "gravity": 32,
+    "minDriftSpeedFrac": 0.55,
+    "intentThreshold": 0.25,
+    "sideHop": 1.2,
+    "hopSteerFactor": 0.9
+  },
+  "drift": {
+    "yawNeutralDeg": 34,
+    "yawTightDeg": 72,
+    "yawWideDeg": 14,
+    "biasResponse": 10,
+    "settleTime": 0.2,
+    "entryKickDeg": 4,
+    "minSpeedFrac": 0.46,
+    "slipNeutralDeg": 25,
+    "slipTightDeg": 35,
+    "slipWideDeg": 12,
+    "slipResponse": 12,
+    "exitResponse": 10,
+    "speedFactor": 1.0,
+    "tightSpeedLoss": 0.03,
+    "chargeThresholds": [
+      0.85,
+      1.8,
+      2.75
+    ],
+    "chargeSlowRate": 0.4,
+    "tightChargeThreshold": 0.68,
+    "offroadChargeRate": 0.5,
+    "airGrace": 0.45,
+    "assistMaxLevel": 3,
+    "brakeDecel": 12,
+    "brakeYawBonus": 0.15,
+    "boostDurations": [
+      0.62,
+      1.67,
+      2.63
+    ]
+  },
+  "boost": {
+    "driftMult": 1.15,
+    "launchMult": 1.18,
+    "trickMult": 1.22,
+    "coinMult": 1.03,
+    "padMult": 1.28,
+    "itemMult": 1.28,
+    "otherMult": 1.15,
+    "accel": 30,
+    "launchAccel": 45,
+    "coinDuration": 0.3,
+    "itemDuration": 1.5,
+    "padDuration": 1.0,
+    "keepOffroadSpeed": 1
+  },
+  "launch": {
+    "countdown": 3,
+    "earliest": 2.0,
+    "ideal": 1.75,
+    "latest": 1.0,
+    "maxDuration": 1.2,
+    "minDuration": 0.4,
+    "stallStart": 2.0,
+    "stallDuration": 1.4
+  },
+  "air": {
+    "gravity": 22,
+    "maxFall": 45,
+    "yawRateDeg": 26,
+    "snapDown": 0.35,
+    "drag": 0.2,
+    "minLaunchSpeed": 8,
+    "landImpactRef": 16,
+    "hardLandSpeedLoss": 0.0
+  },
+  "trick": {
+    "window": 0.3,
+    "earlyWindow": 0.12,
+    "hopBoost": 2.0,
+    "animDuration": 0.55,
+    "boostDuration": 0.6,
+    "minAirTime": 0.3
+  },
+  "coins": {
+    "max": 10,
+    "speedPerCoin": 0.006,
+    "radius": 1.6,
+    "respawn": 6,
+    "wallLoss": 1,
+    "recoverLoss": 3
+  },
+  "offroad": {
+    "dirtSpeed": 0.7,
+    "grassSpeed": 0.52,
+    "sandSpeed": 0.35,
+    "kerbSpeed": 0.98,
+    "decel": 20,
+    "steerFactor": 0.92
+  },
+  "wall": {
+    "radius": 0.9,
+    "glanceLoss": 0.04,
+    "headOnLoss": 0.75,
+    "lossPower": 2.0,
+    "alignDegPerSec": 240,
+    "alignMaxAngleDeg": 65,
+    "bounce": 0.18,
+    "maxBounce": 4,
+    "eventSpeed": 4,
+    "driftCancelSpeed": 12,
+    "coinLossSpeed": 16,
+    "scrapeDecel": 2.0
+  },
+  "bump": {
+    "radius": 0.95,
+    "restitution": 0.6,
+    "minPush": 3.0,
+    "maxPush": 8,
+    "decay": 5,
+    "boostMassBonus": 1.6,
+    "cooldown": 0.25,
+    "rearSpeedTransfer": 0.3,
+    "knockDuration": 1.1
+  },
+  "recovery": {
+    "fallBelowSafe": 14,
+    "stuckSeconds": 3.0,
+    "stuckSpeed": 1.5,
+    "duration": 2.3,
+    "carryHeight": 2.5,
+    "ghostSeconds": 1.5,
+    "safeInterval": 0.25
+  }
+}

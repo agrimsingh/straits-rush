@@ -1,0 +1,299 @@
+{
+ "office": {
+  "contrast": 0.266,
+  "low": 0.099,
+  "high": 0.871,
+  "local": 0.113,
+  "sat": 0.121,
+  "cast": 0.345,
+  "n": 6,
+  "each": [
+   {
+    "contrast": 0.264,
+    "sat": 0.083
+   },
+   {
+    "contrast": 0.275,
+    "sat": 0.146
+   },
+   {
+    "contrast": 0.253,
+    "sat": 0.042
+   },
+   {
+    "contrast": 0.267,
+    "sat": 0.198
+   }
+  ]
+ },
+ "office-open": {
+  "contrast": 0.203,
+  "low": 0.151,
+  "high": 0.851,
+  "local": 0.115,
+  "sat": 0.06,
+  "cast": 0.193,
+  "n": 7,
+  "each": [
+   {
+    "contrast": 0.203,
+    "sat": 0.021
+   },
+   {
+    "contrast": 0.199,
+    "sat": 0.111
+   },
+   {
+    "contrast": 0.157,
+    "sat": 0.06
+   },
+   {
+    "contrast": 0.262,
+    "sat": 0.058
+   }
+  ]
+ },
+ "meeting": {
+  "contrast": 0.232,
+  "low": 0.099,
+  "high": 0.837,
+  "local": 0.099,
+  "sat": 0.115,
+  "cast": 0.153,
+  "n": 7,
+  "each": [
+   {
+    "contrast": 0.183,
+    "sat": 0.079
+   },
+   {
+    "contrast": 0.245,
+    "sat": 0.063
+   },
+   {
+    "contrast": 0.232,
+    "sat": 0.136
+   },
+   {
+    "contrast": 0.256,
+    "sat": 0.07
+   }
+  ]
+ },
+ "lobby": {
+  "contrast": 0.171,
+  "low": 0.189,
+  "high": 0.821,
+  "local": 0.079,
+  "sat": 0.075,
+  "cast": 0.213,
+  "n": 8,
+  "each": [
+   {
+    "contrast": 0.151,
+    "sat": 0.074
+   },
+   {
+    "contrast": 0.159,
+    "sat": 0.051
+   },
+   {
+    "contrast": 0.234,
+    "sat": 0.12
+   },
+   {
+    "contrast": 0.132,
+    "sat": 0.062
+   }
+  ]
+ },
+ "shop": {
+  "contrast": 0.239,
+  "low": 0.142,
+  "high": 0.924,
+  "local": 0.133,
+  "sat": 0.145,
+  "cast": 0.533,
+  "n": 8,
+  "each": [
+   {
+    "contrast": 0.15,
+    "sat": 0.036
+   },
+   {
+    "contrast": 0.263,
+    "sat": 0.111
+   },
+   {
+    "contrast": 0.215,
+    "sat": 0.137
+   },
+   {
+    "contrast": 0.24,
+    "sat": 0.152
+   }
+  ]
+ },
+ "cafe": {
+  "contrast": 0.249,
+  "low": 0.127,
+  "high": 0.955,
+  "local": 0.112,
+  "sat": 0.108,
+  "cast": 0.723,
+  "n": 6,
+  "each": [
+   {
+    "contrast": 0.232,
+    "sat": 0.101
+   },
+   {
+    "contrast": 0.245,
+    "sat": 0.161
+   },
+   {
+    "contrast": 0.253,
+    "sat": 0.099
+   },
+   {
+    "contrast": 0.32,
+    "sat": 0.116
+   }
+  ]
+ },
+ "restaurant": {
+  "contrast": 0.266,
+  "low": 0.113,
+  "high": 0.945,
+  "local": 0.134,
+  "sat": 0.131,
+  "cast": 0.44,
+  "n": 7,
+  "each": [
+   {
+    "contrast": 0.296,
+    "sat": 0.136
+   },
+   {
+    "contrast": 0.23,
+    "sat": 0.145
+   },
+   {
+    "contrast": 0.266,
+    "sat": 0.124
+   },
+   {
+    "contrast": 0.305,
+    "sat": 0.131
+   }
+  ]
+ },
+ "hotel": {
+  "contrast": 0.231,
+  "low": 0.142,
+  "high": 0.935,
+  "local": 0.098,
+  "sat": 0.112,
+  "cast": 0.31,
+  "n": 6,
+  "each": [
+   {
+    "contrast": 0.231,
+    "sat": 0.104
+   },
+   {
+    "contrast": 0.23,
+    "sat": 0.109
+   },
+   {
+    "contrast": 0.188,
+    "sat": 0.049
+   },
+   {
+    "contrast": 0.219,
+    "sat": 0.125
+   }
+  ]
+ },
+ "plant": {
+  "contrast": 0.228,
+  "low": 0.113,
+  "high": 0.864,
+  "local": 0.131,
+  "sat": 0.046,
+  "cast": 0.111,
+  "n": 7,
+  "each": [
+   {
+    "contrast": 0.211,
+    "sat": 0.044
+   },
+   {
+    "contrast": 0.228,
+    "sat": 0.044
+   },
+   {
+    "contrast": 0.306,
+    "sat": 0.079
+   },
+   {
+    "contrast": 0.245,
+    "sat": 0.066
+   }
+  ]
+ },
+ "home": {
+  "contrast": 0.278,
+  "low": 0.12,
+  "high": 0.97,
+  "local": 0.132,
+  "sat": 0.112,
+  "cast": 0.391,
+  "n": 7,
+  "each": [
+   {
+    "contrast": 0.253,
+    "sat": 0.134
+   },
+   {
+    "contrast": 0.231,
+    "sat": 0.043
+   },
+   {
+    "contrast": 0.278,
+    "sat": 0.083
+   },
+   {
+    "contrast": 0.225,
+    "sat": 0.112
+   }
+  ]
+ },
+ "kopitiam": {
+  "contrast": 0.253,
+  "low": 0.104,
+  "high": 0.937,
+  "local": 0.144,
+  "sat": 0.104,
+  "cast": 0.294,
+  "n": 9,
+  "each": [
+   {
+    "contrast": 0.243,
+    "sat": 0.061
+   },
+   {
+    "contrast": 0.252,
+    "sat": 0.104
+   },
+   {
+    "contrast": 0.297,
+    "sat": 0.137
+   },
+   {
+    "contrast": 0.248,
+    "sat": 0.095
+   }
+  ]
+ }
+}

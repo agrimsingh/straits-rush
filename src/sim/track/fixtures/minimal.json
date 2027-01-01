@@ -1,0 +1,27 @@
+{
+  "id": "minimal",
+  "name": "Minimal Loop",
+  "laps": 3,
+  "closed": true,
+  "timeOfDay": 17.5,
+  "weather": "clear",
+  "accent": "#ff7a1a",
+  "defaults": { "width": 18, "shoulder": 2, "walls": true },
+  "main": {
+    "points": [
+      [0, 4, 0],
+      { "id": "ramp", "x": 0, "y": 6, "z": -150 },
+      [0, 10, -300],
+      { "id": "c1", "x": 150, "y": 10, "z": -380, "radius": 45 },
+      [320, 6, -250],
+      [280, 4, 60],
+      [100, 4, 140]
+    ]
+  },
+  "branches": [
+    { "id": "cut", "kind": "boost", "from": { "at": "c1", "plus": 20 }, "to": [315, -220], "points": [[260, -300]], "defaults": { "width": 8, "surface": "grass" } }
+  ],
+  "ranges": [{ "from": 60, "to": 200, "kind": "deck", "style": "event-deck" }],
+  "ramps": [{ "at": "ramp" }],
+  "sections": [{ "name": "Opening straight", "from": 0, "to": 200 }]
+}

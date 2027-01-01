@@ -1,0 +1,180 @@
+<!doctype html><meta charset="utf-8"><body><script>
+// Paints the signage and print atlas used by src/world/lookdev/stretch/dress.
+const W = 4096, H = 4096;
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+const x = cv.getContext('2d');
+const rects = {};
+let seed = 11; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pick = (a) => a[Math.floor(R() * a.length)];
+const ZH = '"Songti SC","STSong","Kaiti SC","PingFang SC",serif', ZHS = '"PingFang SC","Heiti SC",sans-serif';
+const SERIF = 'Georgia,"Times New Roman",serif', SANS = '"Avenir Next","Helvetica Neue",Arial,sans-serif', COND = '"DIN Condensed","Avenir Next Condensed",Impact,sans-serif', DIDOT = 'Didot,"Bodoni 72",Georgia,serif';
+
+let cx = 0, cy = 0, rowH = 0; const PAD = 8;
+function cell(group, w, h, draw) {
+  if (cx + w + PAD > W) { cx = 0; cy += rowH + PAD; rowH = 0; }
+  if (cy + h > H) throw new Error('atlas full at ' + group);
+  x.save(); x.translate(cx, cy); x.beginPath(); x.rect(0, 0, w, h); x.clip(); draw(w, h); x.restore();
+  const e = 2;
+  (rects[group] ||= []).push([(cx + e) / W, 1 - (cy + h - e) / H, (cx + w - e) / W, 1 - (cy + e) / H]);
+  cx += w + PAD; rowH = Math.max(rowH, h);
+}
+function text(t, px, py, size, font, col, maxW, o = {}) {
+  x.font = `${o.weight ?? 700} ${size}px ${font}`; x.fillStyle = col; x.textAlign = o.align ?? 'center'; x.textBaseline = 'middle';
+  if ('letterSpacing' in x) x.letterSpacing = (o.sp ?? 0) + 'px';
+  if (o.shadow) { x.shadowColor = o.shadow; x.shadowBlur = o.blur ?? 0; x.shadowOffsetX = o.off ?? 0; x.shadowOffsetY = o.off ?? 0; }
+  x.fillText(t, px, py, maxW);
+  x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetX = x.shadowOffsetY = 0;
+  if ('letterSpacing' in x) x.letterSpacing = '0px';
+}
+function grain(w, h, k = 0.06) {
+  for (let i = 0; i < (w * h) / 900; i++) { x.fillStyle = R() < 0.5 ? `rgba(0,0,0,${k})` : `rgba(255,255,255,${k * 0.6})`; x.fillRect(R() * w, R() * h, 2 + R() * 30, 1 + R() * 3); }
+}
+function wood(w, h, c) { x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(0,0,0,${R() * 0.12})`; x.fillRect(0, R() * h, w, 1 + R() * 2); } }
+function frame(w, h, c, i = 10, lw = 4) { x.strokeStyle = c; x.lineWidth = lw; x.strokeRect(i, i, w - 2 * i, h - 2 * i); }
+function corners(w, h, c) { x.strokeStyle = c; x.lineWidth = 3; for (const [a, b, sx, sy] of [[18, 18, 1, 1], [w - 18, 18, -1, 1], [18, h - 18, 1, -1], [w - 18, h - 18, -1, -1]]) { x.beginPath(); x.moveTo(a, b + sy * 22); x.lineTo(a, b); x.lineTo(a + sx * 22, b); x.moveTo(a + sx * 8, b + sy * 14); x.lineTo(a + sx * 8, b + sy * 8); x.lineTo(a + sx * 14, b + sy * 8); x.stroke(); } }
+function dish(i, dx, dy, dw, dh) { const im = window.dishes; if (!im) { x.fillStyle = '#b5651d'; x.fillRect(dx, dy, dw, dh); return; } const cw = im.width / 8, ch = im.height / 4; i = i % 32; x.drawImage(im, (i % 8) * cw, Math.floor(i / 8) * ch, cw, ch, dx, dy, dw, dh); }
+
+window.paint = async (dishUrl, tenants) => {
+  if (dishUrl) { window.dishes = new Image(); window.dishes.src = dishUrl; await window.dishes.decode().catch(() => (window.dishes = null)); }
+  x.fillStyle = '#555'; x.fillRect(0, 0, W, H);
+  const latin = (t) => /^[\x00-\x7f]+$/.test(t);
+  const vert = (t, w, h, fg, top = 0, bot = h) => {
+    const H2 = bot - top;
+    if (latin(t)) { x.save(); x.translate(w / 2, top + H2 / 2); x.rotate(Math.PI / 2); text(t, 0, 4, w * 0.52, SANS, fg, H2 - 50, { weight: 800, sp: 6 }); x.restore(); return; }
+    const cs = [...t], st = Math.min((H2 - 30) / cs.length, w * 1.05), y0 = top + (H2 - st * cs.length) / 2 + st / 2;
+    cs.forEach((c, i) => text(c, w / 2, y0 + i * st, Math.min(st * 0.86, w * 0.74), ZH, fg, w * 0.8, { weight: 900, shadow: 'rgba(0,0,0,.35)', off: 3 }));
+  };
+  // One fascia per address, in tenant order.
+  for (const t of tenants) cell('sign', 640, 128, (w, h) => {
+    if (!t.sign) return;
+    const [zh, en, bg, fg, k] = t.sign;
+    if (k === 'wood') { wood(w, h, bg); frame(w, h, fg, 7, 3); } else { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+    if (k === 'en') text(en, w / 2, h / 2 + 3, 62, en.length > 14 ? COND : SANS, fg, w - 70, { weight: 800, sp: 3 });
+    else if (k === 'wood') { if (en) { text(zh, w / 2, h * 0.4, 66, ZH, fg, w - 120, { weight: 900, sp: 14 }); text(en, w / 2, h * 0.8, 20, SERIF, fg, w - 120, { sp: 4 }); } else text(zh, w / 2, h / 2, 88, ZH, fg, w - 160, { weight: 900, sp: 30 }); }
+    else if (zh.length <= 3) { text(zh, 150, h / 2 + 2, 96, ZHS, fg, 250, { weight: 800 }); x.fillStyle = fg; x.fillRect(290, 24, 4, h - 48); text(en, 460, h / 2 + 3, 54, COND, fg, 310, { sp: 1 }); }
+    else { text(zh, w / 2, h * 0.38, 64, ZHS, fg, w - 60, { weight: 800, sp: 8 }); text(en, w / 2, h * 0.8, 32, COND, fg, w - 60, { sp: 2 }); }
+    grain(w, h, 0.04);
+  });
+  for (const t of tenants) if (t.blade) cell('blade-' + t.a, 128, 384, (w, h) => {
+    const [s2, bg, fg] = t.blade; x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    if (latin(s2)) vert(s2, w, h, fg);
+    else if (s2.length <= 3) { vert(s2, w, h, fg, 20, 300); x.fillStyle = fg; for (let i = 0; i < 3; i++) x.fillRect(24 + i * 4, 318 + i * 14, w - 48 - i * 8, 6); }
+    else { frame(w, h, fg, 7, 3); vert(s2, w, h, fg); }
+    grain(w, h, 0.04);
+  });
+  for (const t of tenants) if (t.round) cell('round-' + t.a, 160, 160, (w, h) => {
+    const [s2, bg, fg] = t.round; x.fillStyle = bg; x.fillRect(0, 0, w, h); x.strokeStyle = fg; x.lineWidth = 6; x.beginPath(); x.arc(80, 80, 66, 0, 7); x.stroke();
+    if (s2) text(s2, 80, 82, latin(s2) ? 44 : 40, latin(s2) ? COND : ZH, fg, 110, { weight: 800 });
+    else { x.fillStyle = fg; x.beginPath(); x.arc(80, 80, 30, 0, 7); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(80, 80, 18, 0, 7); x.fill(); }
+  });
+  // Printed menu hoardings and roll-up banners.
+  const HD = [['#cfe6a0', '#2a5a1a', '椰子鸡', 'COCONUT CHICKEN', 4], ['#e8d8a0', '#6a3a10', '串串香', 'SKEWERS', 24], ['#c8e0a0', '#2a5a1a', '椰子鸡', 'COCONUT CHICKEN', 13], ['#1c1c1c', '#f0e0c0', '老成都', 'CHENGDU', 14], ['#7a1410', '#ffe0a0', '老火锅', 'HOTPOT', 8], ['#f6f2ea', '#b81c1c', '鸡饭', 'CHICKEN RICE', 0], ['#e8e0b0', '#3a6a2a', '20%', 'LUNCH SET', 10], ['#f4f4f0', '#1a3a7a', 'MENU', 'TODAY', 2]];
+  for (const [bg, fg, zh, en, d] of HD) cell('hoard', 200, 400, (w, h) => {
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    text(zh, w / 2, 52, 58, ZHS, fg, w - 24, { weight: 900 }); text(en, w / 2, 104, 28, COND, fg, w - 24);
+    x.save(); x.beginPath(); x.ellipse(w / 2, 210, 88, 80, 0, 0, 7); x.clip(); dish(d, 0, 125, w, 170); x.restore();
+    dish(d + 1, 12, 305, 84, 70); dish(d + 5, 104, 305, 84, 70);
+  });
+  // Landmark lettering.
+  const gold = (zh, en, w0 = 800, h0 = 160) => cell('place', w0, h0, (w, h) => {
+    x.fillStyle = '#141414'; x.fillRect(0, 0, w, h);
+    text(zh, w / 2, h * 0.42, h * 0.56, ZH, '#d8b060', w - 80, { weight: 900, sp: 20, shadow: '#000', off: 3 }); text(en, w / 2, h * 0.82, h * 0.17, SANS, '#d8b060', w - 120, { sp: 4 });
+  });
+  gold('牛车水大厦', 'CHINATOWN COMPLEX'); gold('牛车水广场', 'Kreta Ayer Square');
+  cell('place', 800, 160, (w, h) => { x.fillStyle = '#a88a6a'; x.fillRect(0, 0, w, h); text('CHINATOWN', w / 2 - 60, 62, 76, SANS, '#f4f0e8', 560, { weight: 600 }); text('VISITOR CENTRE', w / 2 - 60, 122, 36, SANS, '#f4f0e8', 500, { sp: 6 }); x.fillStyle = '#d02a20'; x.beginPath(); x.arc(710, 80, 50, 0, 7); x.fill(); text('i', 710, 82, 80, SERIF, '#fff', 60); });
+  cell('place', 800, 160, (w, h) => { x.fillStyle = '#f0f0ec'; x.fillRect(0, 0, w, h); text('K88 COFFEE HOUSE', w / 2, 82, 76, SANS, '#b02020', w - 80, { weight: 800 }); });
+  for (const c of '牛车水大厦') cell('coin', 160, 160, () => { x.clearRect(0, 0, 160, 160); x.strokeStyle = '#d8b060'; x.lineWidth = 12; x.beginPath(); x.arc(80, 80, 70, 0, 7); x.stroke(); text(c, 80, 84, 96, ZH, '#d8b060', 110, { weight: 900 }); });
+  for (const t of ['牛车水亘古吾庐情系大家园', '新加坡此中暂聚群英会']) cell('pillar', 80, 640, (w, h) => { x.fillStyle = '#141414'; x.fillRect(0, 0, w, h); vert(t, w, h, '#d8b060'); });
+  cell('medal', 200, 200, () => { x.fillStyle = '#f4f4f0'; x.fillRect(0, 0, 200, 200); x.strokeStyle = '#c8a060'; x.lineWidth = 10; x.beginPath(); x.arc(100, 100, 92, 0, 7); x.stroke(); [...'牛车水'].forEach((c, i) => text(c, 120, 52 + i * 48, 50, ZH, '#1a1a1a', 60, { weight: 900 })); text('CHINATOWN', 62, 130, 14, SANS, '#333', 70); x.fillStyle = '#d8b060'; x.fillRect(40, 70, 44, 30); });
+  for (const [t, bg, fg] of [['谢谢光临', '#e8b830', '#a01c18'], ['欢迎', '#c8302a', '#ffe0a0'], ['CHINATOWN', '#f0ece0', '#8a1c18']]) cell('tag', 200, 80, (w, h) => { x.fillStyle = bg; x.fillRect(0, 0, w, h); frame(w, h, fg, 5, 3); text(t, w / 2, 42, 40, ZHS, fg, w - 24); });
+  cell('led', 200, 400, (w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#7a1414'); g.addColorStop(1, '#c8501a'); x.fillStyle = g; x.fillRect(0, 0, w, h); text('喜', w / 2, 150, 150, ZH, '#ffd890', 170, { weight: 900 }); text('SMITH STREET', w / 2, 290, 30, COND, '#fff0d0', 170); text('CHINATOWN', w / 2, 330, 22, SANS, '#ffd890', 170); });
+  cell('cards', 240, 360, (w, h) => { x.fillStyle = '#333'; x.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) { x.fillStyle = pick(['#c8302a', '#2a6ab0', '#e8b020', '#3a9a5a', '#f0f0f0', '#e07a2a', '#8a3a8a']); x.fillRect(4 + i * 47, 4 + j * 59, 42, 54); x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.arc(25 + i * 47, 30 + j * 59, 10, 0, 7); x.fill(); } });
+  cell('mosaic', 400, 300, (w, h) => { x.fillStyle = '#e8e4dc'; x.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) for (let j = 0; j < 30; j++) { const n = Math.sin(i * 0.25) + Math.cos(j * 0.3 + i * 0.1); if (n > -0.6) { x.fillStyle = pick(['#c84a3a', '#e0a040', '#3a7ab0', '#5aa060', '#e8d8c0', '#a04a80']); x.fillRect(i * 10, j * 10, 9, 9); } } });
+  // Race banners
+  const RACE = [['STRAITS RUSH', '#0f2a4a', '#ffffff', '#ff6a2a'], ['KOPI O ENERGY', '#3a1f12', '#f6d9a0', '#e08a2a'], ['MERLION MOTORS', '#f2f2f2', '#c8102e', '#c8102e'], ['PANDAN TYRES', '#1d6a3a', '#ffffff', '#f2d23a'], ['HARBOUR TELECOM', '#0b6fb8', '#ffffff', '#ffffff'], ['SATAY GRIP', '#f2b01e', '#2a1a10', '#c8102e'], ['LION CITY AIR', '#14213d', '#f2c14e', '#f2c14e'], ['DURIAN DYNAMICS', '#222222', '#b5d334', '#b5d334']];
+  for (const [t, bg, fg, ac] of RACE) cell('race', 500, 120, (w, h) => {
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    x.fillStyle = ac; x.beginPath(); x.moveTo(0, 0); x.lineTo(70, 0); x.lineTo(40, h); x.lineTo(0, h); x.fill();
+    x.fillRect(0, h - 10, w, 10);
+    text(t, w / 2 + 20, h / 2, 64, `italic 900 10px ${SANS}`.split('px ')[1], fg, w - 130, { weight: 'italic 900' });
+    grain(w, h, 0.05);
+  });
+  for (const d of [1, -1]) cell(d > 0 ? 'chevL' : 'chevR', 500, 160, (w, h) => {
+    x.fillStyle = '#f2b705'; x.fillRect(0, 0, w, h); x.fillStyle = '#141414';
+    for (let i = 0; i < 3; i++) { x.save(); x.translate(95 + i * 155, 80); x.scale(d, 1); x.beginPath(); x.moveTo(40, -62); x.lineTo(-10, -62); x.lineTo(-55, 0); x.lineTo(-10, 62); x.lineTo(40, 62); x.lineTo(-5, 0); x.fill(); x.restore(); }
+    frame(w, h, '#141414', 5, 8); grain(w, h, 0.08);
+  });
+  for (const t of ['Smith St', 'Trengganu St', 'Sago St', 'Banda St']) cell('street', 240, 70, (w, h) => { x.fillStyle = '#0f6a3c'; x.fillRect(0, 0, w, h); frame(w, h, '#fff', 5, 3); text(t, w / 2, h / 2, 34, SANS, '#fff', w - 30, { weight: 600 }); });
+
+  for (const [t, bg, fg] of [['STRAITS RUSH', '#0f2a4a', '#fff'], ['KOPI O', '#3a1f12', '#f6d9a0'], ['PANDAN', '#1d6a3a', '#fff'], ['MARINA GP', '#c8102e', '#fff']]) cell('flag', 160, 480, (w, h) => {
+    x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.fillRect(0, 0, w, 18); x.fillRect(0, h - 18, w, 18);
+    x.save(); x.translate(w / 2, h / 2); x.rotate(-Math.PI / 2); text(t, 0, 0, 80, SANS, fg, h - 90, { weight: 'italic 900' }); x.restore();
+  });
+  // Menus
+  const ITEMS = ['Laksa', 'Char Kway Teow', 'Chicken Rice', 'Satay 10pc', 'Hokkien Mee', 'Bak Kut Teh', 'Chilli Crab', 'Carrot Cake', 'Popiah', 'Mee Siam', 'Oyster Omelette', 'Kopi Peng'];
+  for (let k = 0; k < 6; k++) cell('menu', 240, 360, (w, h) => {
+    if (k < 3) {
+      x.fillStyle = ['#fff8e8', '#1a1a1a', '#f6d23a'][k]; x.fillRect(0, 0, w, h);
+      const fg = k === 1 ? '#fff' : '#a3140e';
+      text(['MENU', '今日推荐', 'SPECIALS'][k], w / 2, 28, 30, ZHS, fg, w - 20);
+      for (let i = 0; i < 6; i++) { const px = 14 + (i % 2) * 110, py = 54 + Math.floor(i / 2) * 100; dish(k * 6 + i * 1 + (k === 2 ? 6 : 0), px, py, 102, 70); text(ITEMS[(k * 3 + i) % 12], px + 51, py + 84, 14, SANS, k === 1 ? '#ffd76a' : '#222', 100, { weight: 600 }); }
+    } else {
+      x.fillStyle = '#23282a'; x.fillRect(0, 0, w, h); frame(w, h, '#8a5a30', 6, 12);
+      text(['Today', 'Specials', 'Kopi & Teh'][k - 3], w / 2, 48, 34, DIDOT, '#f2e6c0', w - 40, { weight: 'italic 500' });
+      for (let i = 0; i < 7; i++) { text(ITEMS[(k * 2 + i) % 12], 28, 100 + i * 34, 18, SERIF, '#e8e8e0', 130, { align: 'left', weight: 'italic 400' }); text('$' + (4 + Math.floor(R() * 12)), w - 28, 100 + i * 34, 18, SERIF, '#f0b0a0', 50, { align: 'right', weight: 400 }); }
+      grain(w, h, 0.1);
+    }
+  });
+  // Hanging garments
+  const GC = ['#b3202a', '#1f4f8a', '#e0a020', '#2a7a5a', '#f0ece0', '#7a2a6a', '#e0602a', '#202020'];
+  for (let k = 0; k < 8; k++) cell('garment', 160, 240, (w, h) => {
+    x.fillStyle = GC[k]; x.fillRect(0, 0, w, h);
+    const c2 = ['#f0c860', '#f0f0f0', '#8a1c14', '#f0d080'][k % 4]; x.fillStyle = c2; x.strokeStyle = c2;
+    if (k % 3 === 0) for (let i = 0; i < 40; i++) { x.beginPath(); x.arc(R() * w, R() * h, 4 + R() * 8, 0, 7); x.fill(); }
+    else if (k % 3 === 1) { x.lineWidth = 3; for (let i = -h; i < h; i += 24) { x.beginPath(); x.moveTo(0, i); x.lineTo(w, i + 80); x.moveTo(w, i); x.lineTo(0, i + 80); x.stroke(); } }
+    else { text('SG', w / 2, 90, 60, COND, c2, 120); x.fillRect(30, 130, 100, 6); }
+    const g = x.createLinearGradient(0, 0, w, 0); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, `rgba(0,0,0,${i % 2 ? 0.22 : 0})`); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  });
+  // Goods on shelves
+  for (let k = 0; k < 8; k++) cell('goods', 480, 120, (w, h) => {
+    x.fillStyle = '#2a2018'; x.fillRect(0, 0, w, h);
+    const pal = [['#b3202a', '#e0a020', '#f0e0c0', '#7a1a14'], ['#2a6a8a', '#e8e8e8', '#d04030', '#f0c030', '#3a8a4a'], ['#6a4a2a', '#a08050', '#3a5a3a', '#c8b080'], ['#e05080', '#50a0e0', '#f0d040', '#60c080', '#f08040'], ['#f4f4f0', '#2a4a9a', '#c8d8e8'], ['#d8a830', '#8a1010', '#f0d070'], ['#30402a', '#6a1a1a', '#c8a060', '#e8e0d0'], ['#c84a2a', '#e8c8a0', '#4a6a8a']][k];
+    let px = 2;
+    while (px < w - 10) {
+      const c = pick(pal), n = 1 + Math.floor(R() * 4), iw = 18 + R() * 34, ih = 55 + R() * 55;
+      for (let i = 0; i < n && px < w - 10; i++) {
+        x.fillStyle = c;
+        if (k === 6 || k === 4) { x.fillRect(px + iw * 0.1, h - ih * 0.7, iw * 0.8, ih * 0.7); x.fillRect(px + iw * 0.35, h - ih, iw * 0.3, ih * 0.35); }
+        else x.fillRect(px, h - ih, iw - 3, ih);
+        x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(px + iw * 0.2, h - ih * 0.6, iw * 0.55, ih * 0.25);
+        x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(px + iw * 0.7, h - ih, iw * 0.25, ih);
+        px += iw;
+      }
+      px += R() * 6;
+    }
+  });
+  // Herbal drawers, fridge, art
+  cell('fridge', 240, 400, (w, h) => { x.fillStyle = '#dfe8ee'; x.fillRect(0, 0, w, h); for (let j = 0; j < 5; j++) { for (let i = 0; i < 9; i++) { x.fillStyle = pick(GC); x.fillRect(10 + i * 25, 30 + j * 75, 18, 55); x.fillStyle = '#fff'; x.fillRect(10 + i * 25, 50 + j * 75, 18, 14); } x.fillStyle = '#889'; x.fillRect(0, 86 + j * 75, w, 6); } frame(w, h, '#b3160f', 4, 10); });
+  for (let k = 0; k < 3; k++) cell('art', 300, 200, (w, h) => { x.fillStyle = ['#e6dcc4', '#d8c8a8', '#efe8d8'][k]; x.fillRect(0, 0, w, h); for (let l = 0; l < 4; l++) { x.fillStyle = `rgba(40,50,50,${0.15 + l * 0.15})`; x.beginPath(); x.moveTo(0, h); for (let i = 0; i <= 10; i++) x.lineTo(i * 30, 60 + l * 30 + R() * 60); x.lineTo(w, h); x.fill(); } x.fillStyle = '#b3160f'; x.beginPath(); x.arc(220, 50, 16, 0, 7); x.fill(); frame(w, h, '#3a2414', 5, 10); });
+  for (const d of [0, 4, 8, 10, 13, 14, 24, 27]) cell('dish', 200, 150, (w, h) => dish(d, 0, 0, w, h));
+  cell('ac', 200, 140, (w, h) => { x.fillStyle = '#d8d6cc'; x.fillRect(0, 0, w, h); x.fillStyle = '#333'; x.beginPath(); x.arc(75, 70, 52, 0, 7); x.fill(); x.strokeStyle = '#bbb'; x.lineWidth = 2; for (let r = 10; r < 52; r += 9) { x.beginPath(); x.arc(75, 70, r, 0, 7); x.stroke(); } x.fillStyle = '#999'; for (let i = 0; i < 8; i++) x.fillRect(145, 25 + i * 12, 40, 4); });
+  cell('cardboard', 200, 160, (w, h) => { x.fillStyle = '#a8835a'; x.fillRect(0, 0, w, h); x.fillStyle = '#c8a878'; x.fillRect(85, 0, 30, h); x.fillStyle = '#f0f0f0'; x.fillRect(20, 90, 50, 36); text('↑↑', 155, 110, 40, SANS, '#3a2a1a', 60); grain(w, h, 0.1); });
+  cell('crate', 200, 140, (w, h) => { x.fillStyle = '#b08a58'; x.fillRect(0, 0, w, h); x.fillStyle = '#3a2a18'; for (let i = 1; i < 4; i++) x.fillRect(0, i * 35 - 3, w, 6); x.fillStyle = '#8a6a40'; x.fillRect(0, 0, 18, h); x.fillRect(w - 18, 0, 18, h); grain(w, h, 0.15); });
+  cell('meter', 160, 200, (w, h) => { x.fillStyle = '#9a9c98'; x.fillRect(0, 0, w, h); frame(w, h, '#555', 8, 3); x.fillStyle = '#e8c020'; x.beginPath(); x.moveTo(80, 50); x.lineTo(120, 120); x.lineTo(40, 120); x.fill(); text('!', 80, 98, 44, SANS, '#111', 40); });
+  cell('gantry', 1000, 160, (w, h) => { x.fillStyle = '#0f2a4a'; x.fillRect(0, 0, w, h); x.fillStyle = '#ff6a2a'; x.fillRect(0, h - 18, w, 18); text('STRAITS RUSH', w / 2, 74, 100, SANS, '#fff', w - 100, { weight: 'italic 900', sp: 6 }); });
+
+  // Foliage cards with alpha
+  const leafCell = (k) => cell('leaf', 256, 256, (w, h) => {
+    x.clearRect(0, 0, w, h);
+    const leaf = (px, py, a, l, wd, c) => { x.save(); x.translate(px, py); x.rotate(a); x.fillStyle = c; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * 0.5, -wd, l, 0); x.quadraticCurveTo(l * 0.5, wd, 0, 0); x.fill(); x.strokeStyle = 'rgba(200,230,150,.35)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(0, 0); x.lineTo(l, 0); x.stroke(); x.restore(); };
+    const g = () => `hsl(${85 + R() * 30},${35 + R() * 25}%,${16 + R() * 20}%)`;
+    if (k === 0) for (let i = 0; i < 150; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * 95; leaf(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, R() * 6.28, 26 + R() * 14, 11, g()); }
+    if (k === 1) for (let i = 0; i < 70; i++) { const a = -Math.PI / 2 + (R() - 0.5) * 2.6, r = 30 + R() * 150; leaf(128 + Math.cos(a) * r * 0.5, 240 + Math.sin(a) * r, a + (R() - 0.5), 40 + R() * 20, 18, g()); }
+    if (k === 2) { for (let i = 0; i < 110; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * 95; leaf(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, R() * 6.28, 26, 11, g()); } for (let i = 0; i < 60; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * 95; x.fillStyle = pick(['#d0287a', '#e8509a', '#c01860']); x.beginPath(); x.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 7 + R() * 5, 0, 7); x.fill(); } }
+    if (k === 3) for (let s = 0; s < 7; s++) { const sx = 30 + s * 32, L = 120 + R() * 120; for (let t = 0; t < L; t += 12) leaf(sx + Math.sin(t * 0.05 + s) * 8, t, R() * 3.14, 24, 10, g()); }
+  });
+  for (let k = 0; k < 4; k++) leafCell(k);
+  return { rects, used: cy + rowH };
+};
+window.encode = () => cv.toDataURL('image/webp', 0.9);
+</script>

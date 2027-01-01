@@ -1,0 +1,14 @@
+.ew { position: absolute; inset: 0; pointer-events: none; --ew-c: var(--sr-beacon, #FFB21E); }
+.ew.is-turning { --ew-c: var(--sr-loss, #FF6A4D); }
+.ew-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at var(--gx, 50%) var(--gy, 0%), color-mix(in srgb, var(--ew-c) 42%, transparent), transparent 70%); }
+.ew-pill { position: absolute; left: 50%; top: 9%; translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u, 1px) * 14); padding: calc(var(--u, 1px) * 10) calc(var(--u, 1px) * 24) calc(var(--u, 1px) * 10) calc(var(--u, 1px) * 12); border-radius: 999px; background: rgba(12, 27, 33, .78); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ew-c) 60%, transparent), 0 6px 20px rgba(0, 0, 0, .3); color: var(--sr-sail, #F3EDE1); font: 700 max(14px, calc(var(--u, 1px) * 24))/1.2 var(--font-ui, system-ui); white-space: nowrap; }
+.ew.is-race .ew-pill { top: 24%; }
+.ew-arrow { display: grid; place-items: center; width: 1.7em; height: 1.7em; color: var(--ew-c); }
+.ew-arrow svg { width: 100%; height: 100%; }
+.ew-text { display: grid; gap: .3em; }
+.ew-bar { height: .2em; border-radius: 1em; background: rgba(255, 255, 255, .15); overflow: hidden; }
+.ew-bar i { display: block; height: 100%; background: var(--ew-c); transform-origin: left; }
+.ew-pill span { font: 500 .85em var(--font-mono, monospace); color: var(--ew-c); }
+/* Clear of the minimap, which moves to the top right on narrow screens. */
+@media (max-width: 700px) { .ew-pill { top: max(24%, 200px); gap: 8px; padding: 6px 14px 6px 8px; max-width: 92vw; } }
+@media (max-aspect-ratio: 4/5) { .ew.is-race .ew-pill { top: max(34%, 290px); } }

@@ -1,0 +1,15 @@
+{
+  "mika-face": {"cam": [15, 5, 0.8, 0.98, 30, 0, 0.1], "ref": "smooth-coated-otter/commons-22480088", "crop": [0.3, 0.2, 0.7, 0.65], "refCrop": [0.15, 0.15, 0.9, 0.9]},
+  "mika-rear": {"cam": [150, 18, 2.3, 0.72, 30, 0, 0.35], "ref": "smooth-coated-otter/commons-195921856", "crop": [0.42, 0.18, 0.68, 0.6], "refCrop": [0.15, 0.3, 0.9, 0.75]},
+  "mika-tail": {"cam": [140, 35, 1.3, 0.57, 30, 0.04, 0.85], "ref": "smooth-coated-otter/commons-61737269", "crop": [0.45, 0.38, 0.65, 0.58], "refCrop": [0.2, 0.35, 0.5, 0.6]},
+  "mika-suit": {"cam": [60, 10, 1.3, 0.66, 30, 0.1, 0.1], "ref": "neoprene/commons-621334", "crop": [0.33, 0.25, 0.7, 0.8], "refCrop": [0.35, 0.2, 0.55, 0.95]},
+  "relief-head": {"cam": [55, 10, 0.85, 0.97, 30, 0.02, 0.1], "ref": "smooth-coated-otter/commons-195921858", "crop": [0.3, 0.25, 0.75, 0.7], "refCrop": [0.2, 0.1, 0.5, 0.9]},
+  "relief-kerchief": {"cam": [35, 12, 0.6, 0.85, 30, 0.04, 0.06], "ref": "neckwear/commons-76585577", "crop": [0.25, 0.3, 0.75, 0.9], "refCrop": [0.4, 0.1, 0.8, 0.9]},
+  "relief-cuff": {"cam": [75, 30, 0.55, 0.6, 30, 0.21, -0.14], "ref": "neoprene/commons-866990", "crop": [0.2, 0.3, 0.8, 0.8], "refCrop": [0.1, 0.1, 0.9, 0.9]},
+  "relief-back": {"cam": [145, 15, 1.05, 0.88, 30, 0.03, 0.22], "ref": "smooth-coated-otter/commons-61737269", "crop": [0.3, 0.15, 0.7, 0.95], "refCrop": [0.2, 0.35, 0.5, 0.6]},
+  "tail-side": {"cam": [100, 18, 1.6, 0.55, 30, 0, 0.8], "ref": "smooth-coated-otter/commons-195922435", "crop": [0.3, 0.35, 0.8, 0.6], "refCrop": [0.3, 0.5, 0.75, 0.8]},
+  "mika-back": {"cam": [180, 16, 2.0, 0.8, 30, 0, 0.3], "ref": "smooth-coated-otter/commons-150966403", "crop": [0.38, 0.2, 0.62, 0.8], "refCrop": [0.4, 0.1, 0.7, 0.9]},
+  "win": {"cam": [30, 10, 2.0, 0.85, 30, 0, 0.1], "scenario": "win", "time": 1.5, "ref": "smooth-coated-otter/commons-150966403", "crop": [0.3, 0.15, 0.7, 0.85], "refCrop": [0.05, 0.1, 0.4, 0.9]},
+  "fit-louvre": {"cam": [150, 22, 2.6, 0.65, 30, 0, 0.35], "kart": "louvre", "ref": "smooth-coated-otter/commons-195921856", "crop": [0.35, 0.2, 0.65, 0.7], "refCrop": [0.15, 0.3, 0.9, 0.75]},
+  "fit-hauler": {"cam": [120, 20, 2.6, 0.65, 30, 0, 0.35], "kart": "hauler", "ref": "smooth-coated-otter/commons-195922435", "crop": [0.3, 0.2, 0.7, 0.7], "refCrop": [0.3, 0.5, 0.75, 0.8]}
+}

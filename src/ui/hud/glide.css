@@ -1,0 +1,32 @@
+/* Glide reserve meter of the classic HUD. */
+.hd-glide { --c: var(--hd-info); min-width: calc(var(--u) * 320); display: flex; flex-direction: column; gap: calc(var(--u) * 8); padding: calc(var(--u) * 11) calc(var(--u) * 24) calc(var(--u) * 15) calc(var(--u) * 18); border-left: calc(var(--u) * 6) solid var(--c); }
+.fh-on .hd-glide { display: none !important; }
+.hd-glide[data-g='drain'] { --c: #FF8A3D; }
+.hd-glide:is([data-g='fill'], [data-g='empty']) { --c: var(--sr-gain); }
+.hd-glide[data-g='full'] { --c: var(--sr-sail); }
+.hd-glide[data-g='spent'] { --c: var(--sr-loss); }
+.color-safe .hd-glide[data-g='drain'] { --c: var(--sr-sail); }
+.hd-glide-l { display: flex; align-items: center; color: var(--c); font-size: calc(var(--u) * 26); letter-spacing: 0.1em; line-height: 1.1; white-space: nowrap; }
+.hd-glide-h { margin-left: auto; padding-left: 0.7em; color: var(--hd-soft); font-size: 0.75em; letter-spacing: 0.06em; }
+.hd-glide-h:empty { display: none; }
+.hd-glide.is-locked .hd-glide-h { margin-left: auto; padding: 0 0.3em; color: var(--sr-loss); }
+.hd-glide.is-locked .hd-glide-l > span:first-of-type { margin-right: 0.5em; }
+.hd-glide.is-alert .hd-glide-h { background: var(--sr-loss); color: var(--sr-ink); }
+.hd-glide-l .hd-tri { display: none; margin-right: 0.4em; border-width: 0 0.36em 0.56em; }
+.hd-glide:is([data-g='drain'], [data-g='fill'], [data-g='empty']) .hd-tri { display: inline-block; }
+.hd-glide[data-g='drain'] .hd-tri { transform: rotate(180deg); }
+.hd-glide[data-g='spent'] .hd-glide-l::before { content: '✕'; margin-right: 0.4em; }
+.hd-glide-bar { position: relative; display: block; height: calc(var(--u) * 20); background: var(--sr-line); overflow: hidden; }
+.hd-glide-bar i { position: absolute; inset: 0; background: var(--c); transform-origin: left; transform: scaleX(0); }
+.hd-glide[data-g='empty'] .hd-glide-bar { box-shadow: inset 0 0 0 1px var(--c); }
+.hd-glide.is-locked .hd-glide-bar { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--sr-loss) 50%, transparent) 0 calc(var(--u) * 5), var(--sr-line) calc(var(--u) * 5) calc(var(--u) * 11)); }
+.hd-glide[data-g='spent'] .hd-glide-bar { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--sr-loss) 16%, transparent) 0 calc(var(--u) * 5), transparent calc(var(--u) * 5) calc(var(--u) * 11)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sr-loss) 50%, transparent); }
+.high-contrast .hd-glide-bar { outline: 1px solid var(--sr-sail); }
+
+@media (max-aspect-ratio: 4/5) {
+  .hd-br > .hd-glide { right: auto; bottom: auto; left: var(--safe); top: calc(var(--safe) + var(--u) * 240); min-width: calc(var(--u) * 340); }
+  .hd-br > .hd-speed:not([style*='none']) ~ .hd-glide { top: calc(var(--safe) + var(--u) * 322); }
+  .hd:not([data-mode='timetrial']):has(.hd-speed:not([style*='none']) ~ .hd-glide:not([style*='none'])) .hd-top { top: calc(var(--safe) + var(--u) * 430); }
+  .hd-glide-l { font-size: calc(var(--u) * 27); }
+  .hd-glide-bar { height: calc(var(--u) * 20); }
+}

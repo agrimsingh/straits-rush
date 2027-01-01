@@ -1,0 +1,361 @@
+[
+{
+"cells": [
+{
+"beat": "drift",
+"t": 2.2,
+"label": "drift"
+},
+{
+"beat": "brake",
+"t": 1.4,
+"label": "hard braking"
+},
+{
+"beat": "spin",
+"t": 1.3,
+"label": "spinout"
+},
+{
+"beat": "grass",
+"t": 2,
+"label": "grass"
+},
+{
+"beat": "sand",
+"t": 2,
+"label": "sand"
+},
+{
+"beat": "dirt",
+"t": 2,
+"label": "dirt"
+},
+{
+"beat": "land",
+"t": 1.65,
+"label": "landing"
+},
+{
+"beat": "wet",
+"t": 2,
+"label": "wet road"
+},
+{
+"beat": "water",
+"t": 0.8,
+"label": "water"
+},
+{
+"beat": "water",
+"t": 2.4,
+"label": "water slide"
+},
+{
+"beat": "splash",
+"t": 0.95,
+"label": "splash"
+},
+{
+"beat": "rail",
+"t": 1.0,
+"label": "rail grind"
+},
+{
+"beat": "wallride",
+"t": 1.5,
+"label": "wall ride"
+},
+{
+"beat": "scrape",
+"t": 1.8,
+"label": "wall scrape"
+},
+{
+"beat": "impact",
+"t": 0.7,
+"label": "wall hit"
+},
+{
+"beat": "bump",
+"t": 0.7,
+"label": "bump"
+},
+{
+"beat": "glide",
+"t": 2,
+"label": "glider trails"
+},
+{
+"beat": "downwash",
+"t": 2,
+"label": "downwash",
+"cam": [
+150,
+18,
+11,
+50,
+0
+]
+},
+{
+"beat": "downwashwater",
+"t": 2,
+"label": "downwash on water",
+"cam": [
+150,
+18,
+11,
+50,
+0
+]
+},
+{
+"beat": "drift",
+"t": 3.0,
+"cam": "top",
+"label": "skid marks"
+}
+],
+"light": "day",
+"cols": 4,
+"size": "640x360",
+"out": "out/fxsurface/cases-day.jpg"
+},
+{
+"q": "show=surfacefx&beat=splash&only=surface&light=day",
+"t": [
+0.75,
+0.9,
+1.1,
+1.4
+],
+"timed": true,
+"cols": 4,
+"out": "out/fxsurface/splash-day.jpg"
+},
+{
+"q": "show=surfacefx&beat=drift&only=surface&light=day",
+"t": [
+0.5,
+1.2,
+2.2,
+3.3
+],
+"timed": true,
+"cols": 4,
+"cam": [
+160,
+25,
+9,
+50,
+1.5
+],
+"out": "out/fxsurface/drift-day.jpg"
+},
+{
+"cells": [
+{
+"beat": "drift",
+"t": 2.2,
+"label": "drift"
+},
+{
+"beat": "brake",
+"t": 1.4,
+"label": "hard braking"
+},
+{
+"beat": "spin",
+"t": 1.3,
+"label": "spinout"
+},
+{
+"beat": "grass",
+"t": 2,
+"label": "grass"
+},
+{
+"beat": "sand",
+"t": 2,
+"label": "sand"
+},
+{
+"beat": "dirt",
+"t": 2,
+"label": "dirt"
+},
+{
+"beat": "land",
+"t": 1.65,
+"label": "landing"
+},
+{
+"beat": "wet",
+"t": 2,
+"label": "wet road"
+},
+{
+"beat": "water",
+"t": 0.8,
+"label": "water"
+},
+{
+"beat": "water",
+"t": 2.4,
+"label": "water slide"
+},
+{
+"beat": "splash",
+"t": 0.95,
+"label": "splash"
+},
+{
+"beat": "rail",
+"t": 1.0,
+"label": "rail grind"
+},
+{
+"beat": "wallride",
+"t": 1.5,
+"label": "wall ride"
+},
+{
+"beat": "scrape",
+"t": 1.8,
+"label": "wall scrape"
+},
+{
+"beat": "impact",
+"t": 0.7,
+"label": "wall hit"
+},
+{
+"beat": "bump",
+"t": 0.7,
+"label": "bump"
+},
+{
+"beat": "glide",
+"t": 2,
+"label": "glider trails"
+},
+{
+"beat": "downwash",
+"t": 2,
+"label": "downwash",
+"cam": [
+150,
+18,
+11,
+50,
+0
+]
+},
+{
+"beat": "downwashwater",
+"t": 2,
+"label": "downwash on water",
+"cam": [
+150,
+18,
+11,
+50,
+0
+]
+},
+{
+"beat": "drift",
+"t": 3.0,
+"cam": "top",
+"label": "skid marks"
+}
+],
+"light": "night",
+"cols": 4,
+"size": "640x360",
+"out": "out/fxsurface/cases-night.jpg"
+},
+{
+"q": "show=surfacefx&beat=splash&only=surface&light=night",
+"t": [
+0.75,
+0.9,
+1.1,
+1.4
+],
+"timed": true,
+"cols": 4,
+"out": "out/fxsurface/splash-night.jpg"
+},
+{
+"q": "show=surfacefx&beat=drift&only=surface&light=night",
+"t": [
+0.5,
+1.2,
+2.2,
+3.3
+],
+"timed": true,
+"cols": 4,
+"cam": [
+160,
+25,
+9,
+50,
+1.5
+],
+"out": "out/fxsurface/drift-night.jpg"
+},
+{
+"cells": [
+{
+"beat": "water",
+"t": 2.4,
+"cam": "rear34",
+"label": "water slide"
+},
+{
+"beat": "dirt",
+"t": 2,
+"cam": "rear34",
+"label": "dirt"
+},
+{
+"beat": "rail",
+"t": 1.8,
+"cam": "rear34",
+"label": "rail grind"
+},
+{
+"beat": "grass",
+"t": 2,
+"cam": [
+130,
+10,
+5,
+45
+],
+"label": "grass"
+}
+],
+"cols": 2,
+"size": "800x450",
+"out": "out/fxsurface/closeup.jpg"
+},
+{
+"q": "show=surfacefx&reel=short&only=surface",
+"video": 10,
+"fps": 30,
+"out": "out/fxsurface/reel-day.mp4"
+},
+{
+"q": "fx=drift3&only=surface&grid=12&quality=medium",
+"t": [
+1.5
+],
+"cam": "far",
+"perf": true,
+"out": "out/fxsurface/grid12.jpg"
+}
+]

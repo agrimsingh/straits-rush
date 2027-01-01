@@ -1,0 +1,15 @@
+[
+ {"id": "boat-quay", "title": "Boat Quay after work", "x": -405.3, "z": -533, "eye": 1.65, "bearing": 3.8, "pitch": 0, "hfov": 70, "time": 20.9, "track": "river-run"},
+ {"id": "boat-quay-north", "title": "Boat Quay from the north end", "x": -405, "z": -575, "eye": 1.65, "bearing": 178.4, "pitch": 0, "hfov": 70, "time": 20.9, "track": "river-run"},
+ {"id": "boat-quay-south", "title": "Boat Quay looking south", "x": -402.5, "z": -560, "eye": 1.65, "bearing": 185.7, "pitch": 0, "hfov": 70, "time": 20.9, "track": "river-run"},
+ {"id": "clarke-quay", "title": "Clarke Quay riverside", "x": -764, "z": -781, "eye": 1.65, "bearing": 67.7, "pitch": 0, "hfov": 70, "time": 20.9, "track": "river-run"},
+ {"id": "clarke-quay-west", "title": "Clarke Quay west promenade", "x": -790, "z": -759, "eye": 1.65, "bearing": 49.4, "pitch": 0, "hfov": 70, "time": 20.9, "track": "river-run"},
+ {"id": "clarke-quay-east", "title": "Clarke Quay terraces", "x": -722, "z": -795, "eye": 1.65, "bearing": 258.1, "pitch": 0, "hfov": 70, "time": 20.9, "track": "river-run"},
+ {"id": "pagoda-street", "title": "Pagoda Street, Chinatown", "x": -1010, "z": -72, "eye": 1.65, "bearing": 119.9, "pitch": 0, "hfov": 70, "time": 20.9, "track": "chinatown-sprint"},
+ {"id": "pagoda-east", "title": "Pagoda Street looking west", "x": -945, "z": -35, "eye": 1.65, "bearing": 299.1, "pitch": 0, "hfov": 70, "time": 20.9, "track": "chinatown-sprint"},
+ {"id": "trengganu-street", "title": "Trengganu Street, Chinatown", "x": -958, "z": -38, "eye": 1.65, "bearing": 210.4, "pitch": 0, "hfov": 70, "time": 20.9, "track": "chinatown-sprint"},
+ {"id": "supertree-grove", "title": "Supertree Grove lawn", "x": 1245, "z": 190, "eye": 1.65, "bearing": 330.1, "pitch": 7, "hfov": 70, "time": 20.9, "track": "supertree-loop"},
+ {"id": "grove-south", "title": "Supertree Grove from the south", "x": 1217, "z": 200, "eye": 1.65, "bearing": 3.4, "pitch": 7, "hfov": 70, "time": 20.9, "track": "supertree-loop"},
+ {"id": "grove-path", "title": "Path through Supertree Grove", "x": 1200, "z": 142, "eye": 1.65, "bearing": 60.8, "pitch": 8, "hfov": 70, "time": 20.9, "track": "supertree-loop"},
+ {"id": "quay-groups", "title": "Groups chatting on Boat Quay", "x": -403.5, "z": -538.0, "eye": 1.65, "bearing": 347.4, "pitch": -3, "hfov": 50, "time": 20.9, "track": "river-run"}
+]

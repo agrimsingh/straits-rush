@@ -1,0 +1,109 @@
+{
+ "time": 10,
+ "views": [
+  {
+   "id": "park-fort-canning-picnic",
+   "title": "Picnic on the lawn at Fort Canning Park",
+   "cam": [
+    -664.89,
+    48.78,
+    -1170.32,
+    -657.9,
+    48.13,
+    -1163.17
+   ],
+   "fov": 55
+  },
+  {
+   "id": "park-promontory-taichi",
+   "title": "Morning tai chi group on the lawn at The Promontory",
+   "cam": [
+    105.97,
+    5.65,
+    184.03,
+    104.74,
+    5,
+    174.1
+   ],
+   "fov": 55
+  },
+  {
+   "id": "park-gardens-jog",
+   "title": "Jogger on a path in Gardens by the Bay",
+   "cam": [
+    1117.34,
+    5.65,
+    -165.2,
+    1123.83,
+    5,
+    -157.59
+   ],
+   "fov": 55
+  },
+  {
+   "id": "park-esplanade-seat",
+   "title": "People resting on a bench in shade at Esplanade Park",
+   "cam": [
+    92.25,
+    5.65,
+    -834.5,
+    97.6,
+    4.93,
+    -835.78
+   ],
+   "fov": 55
+  },
+  {
+   "id": "new-dhoby-picnic",
+   "title": "Picnic on Dhoby Ghaut Green",
+   "cam": [
+    -726.32,
+    6.08,
+    -1690.77,
+    -723.62,
+    5.43,
+    -1681.14
+   ],
+   "fov": 55
+  },
+  {
+   "id": "new-gardens-picnic",
+   "title": "Picnic under trees in Gardens by the Bay",
+   "cam": [
+    1298.81,
+    5.65,
+    182.82,
+    1289.23,
+    5,
+    185.7
+   ],
+   "fov": 55
+  },
+  {
+   "id": "new-hong-lim-taichi",
+   "title": "Tai chi group in Hong Lim Park",
+   "cam": [
+    -740.89,
+    5.65,
+    -402.96,
+    -750.52,
+    5,
+    -400.26
+   ],
+   "fov": 55
+  },
+  {
+   "id": "new-gardens-seat2",
+   "title": "Bench beside a path in Gardens by the Bay",
+   "cam": [
+    1139.43,
+    5.65,
+    -210.8,
+    1134.45,
+    4.93,
+    -213.15
+   ],
+   "fov": 55
+  }
+ ]
+}

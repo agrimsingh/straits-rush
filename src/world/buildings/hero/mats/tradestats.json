@@ -1,0 +1,394 @@
+{
+ "shop": {
+  "contrast": 0.242,
+  "low": 0.124,
+  "high": 0.899,
+  "local": 0.137,
+  "sat": 0.121,
+  "cast": 0.411
+ },
+ "office": {
+  "contrast": 0.239,
+  "low": 0.132,
+  "high": 0.938,
+  "local": 0.119,
+  "sat": 0.089,
+  "cast": 0.289
+ },
+ "cafe": {
+  "contrast": 0.258,
+  "low": 0.127,
+  "high": 0.95,
+  "local": 0.144,
+  "sat": 0.138,
+  "cast": 0.5
+ },
+ "lobby": {
+  "contrast": 0.221,
+  "low": 0.153,
+  "high": 0.899,
+  "local": 0.111,
+  "sat": 0.112,
+  "cast": 0.528
+ },
+ "goldsmith": {
+  "contrast": 0.238,
+  "low": 0.117,
+  "high": 0.855,
+  "local": 0.125,
+  "sat": 0.101,
+  "cast": 0.701
+ },
+ "jeweller-modern": {
+  "contrast": 0.272,
+  "low": 0.139,
+  "high": 0.959,
+  "local": 0.152,
+  "sat": 0.095,
+  "cast": 0.454
+ },
+ "florist": {
+  "contrast": 0.301,
+  "low": 0.034,
+  "high": 0.941,
+  "local": 0.194,
+  "sat": 0.236,
+  "cast": 0.482
+ },
+ "tcm-hall": {
+  "contrast": 0.249,
+  "low": 0.13,
+  "high": 0.902,
+  "local": 0.136,
+  "sat": 0.15,
+  "cast": 0.588
+ },
+ "tailor": {
+  "contrast": 0.321,
+  "low": 0.059,
+  "high": 0.97,
+  "local": 0.166,
+  "sat": 0.064,
+  "cast": 0.026
+ },
+ "salon": {
+  "contrast": 0.169,
+  "low": 0.276,
+  "high": 0.832,
+  "local": 0.111,
+  "sat": 0.062,
+  "cast": 0.578
+ },
+ "clinic": {
+  "contrast": 0.28,
+  "low": 0.085,
+  "high": 0.982,
+  "local": 0.145,
+  "sat": 0.1,
+  "cast": 0.237
+ },
+ "minimart": {
+  "contrast": 0.234,
+  "low": 0.144,
+  "high": 0.901,
+  "local": 0.147,
+  "sat": 0.1,
+  "cast": 0.186
+ },
+ "pharmacy": {
+  "contrast": 0.263,
+  "low": 0.094,
+  "high": 0.883,
+  "local": 0.134,
+  "sat": 0.162,
+  "cast": 0.051
+ },
+ "bar": {
+  "contrast": 0.289,
+  "low": 0.094,
+  "high": 0.976,
+  "local": 0.196,
+  "sat": 0.097,
+  "cast": 0.482
+ },
+ "bakery": {
+  "contrast": 0.278,
+  "low": 0.114,
+  "high": 0.971,
+  "local": 0.157,
+  "sat": 0.132,
+  "cast": 0.492
+ },
+ "fast-food": {
+  "contrast": 0.262,
+  "low": 0.101,
+  "high": 0.935,
+  "local": 0.145,
+  "sat": 0.115,
+  "cast": 0.436
+ },
+ "drinks-kiosk": {
+  "contrast": 0.232,
+  "low": 0.174,
+  "high": 0.928,
+  "local": 0.136,
+  "sat": 0.133,
+  "cast": 0.345
+ },
+ "zichar": {
+  "contrast": 0.243,
+  "low": 0.084,
+  "high": 0.872,
+  "local": 0.138,
+  "sat": 0.105,
+  "cast": 0.434
+ },
+ "indian-eatery": {
+  "contrast": 0.286,
+  "low": 0.076,
+  "high": 0.968,
+  "local": 0.156,
+  "sat": 0.085,
+  "cast": 0.083
+ },
+ "fashion-store": {
+  "contrast": 0.236,
+  "low": 0.111,
+  "high": 0.925,
+  "local": 0.143,
+  "sat": 0.122,
+  "cast": 0.627
+ },
+ "optician": {
+  "contrast": 0.15,
+  "low": 0.306,
+  "high": 0.788,
+  "local": 0.096,
+  "sat": 0.14,
+  "cast": 0.341
+ },
+ "bookshop": {
+  "contrast": 0.267,
+  "low": 0.091,
+  "high": 0.904,
+  "local": 0.147,
+  "sat": 0.103,
+  "cast": 0.329
+ },
+ "gift-shop": {
+  "contrast": 0.219,
+  "low": 0.165,
+  "high": 0.886,
+  "local": 0.144,
+  "sat": 0.153,
+  "cast": 0.174
+ },
+ "homeware": {
+  "contrast": 0.258,
+  "low": 0.101,
+  "high": 0.926,
+  "local": 0.127,
+  "sat": 0.133,
+  "cast": 1.177
+ },
+ "gallery": {
+  "contrast": 0.207,
+  "low": 0.203,
+  "high": 0.854,
+  "local": 0.085,
+  "sat": 0.097,
+  "cast": 0.692
+ },
+ "bank-branch": {
+  "contrast": 0.225,
+  "low": 0.213,
+  "high": 0.945,
+  "local": 0.106,
+  "sat": 0.2,
+  "cast": 0.225
+ },
+ "money-changer": {
+  "contrast": 0.24,
+  "low": 0.133,
+  "high": 0.895,
+  "local": 0.14,
+  "sat": 0.088,
+  "cast": 0.11
+ },
+ "gym": {
+  "contrast": 0.318,
+  "low": 0.026,
+  "high": 0.997,
+  "local": 0.137,
+  "sat": 0.08,
+  "cast": 0.036
+ },
+ "laundry": {
+  "contrast": 0.245,
+  "low": 0.094,
+  "high": 0.896,
+  "local": 0.144,
+  "sat": 0.259,
+  "cast": 0.331
+ },
+ "provisions": {
+  "contrast": 0.222,
+  "low": 0.199,
+  "high": 0.929,
+  "local": 0.103,
+  "sat": 0.115,
+  "cast": 0.082
+ },
+ "studio-office": {
+  "contrast": 0.254,
+  "low": 0.129,
+  "high": 0.93,
+  "local": 0.092,
+  "sat": 0.066,
+  "cast": 0.342
+ },
+ "vacant-unit": {
+  "contrast": 0.222,
+  "low": 0.135,
+  "high": 0.888,
+  "local": 0.133,
+  "sat": 0.078,
+  "cast": 0.345
+ },
+ "hotel-lobby-grand": {
+  "contrast": 0.212,
+  "low": 0.189,
+  "high": 0.911,
+  "local": 0.114,
+  "sat": 0.152,
+  "cast": 1.021
+ },
+ "hotel-lobby-boutique": {
+  "contrast": 0.23,
+  "low": 0.123,
+  "high": 0.888,
+  "local": 0.119,
+  "sat": 0.189,
+  "cast": 0.534
+ },
+ "condo-lobby": {
+  "contrast": 0.222,
+  "low": 0.184,
+  "high": 0.938,
+  "local": 0.106,
+  "sat": 0.061,
+  "cast": 0.463
+ },
+ "condo-lobby-small": {
+  "contrast": 0.219,
+  "low": 0.119,
+  "high": 0.868,
+  "local": 0.107,
+  "sat": 0.072,
+  "cast": 0.523
+ },
+ "korean-grill": {
+  "contrast": 0.265,
+  "low": 0.088,
+  "high": 0.961,
+  "local": 0.139,
+  "sat": 0.085,
+  "cast": 0.351
+ },
+ "reflexology": {
+  "contrast": 0.234,
+  "low": 0.144,
+  "high": 0.92,
+  "local": 0.126,
+  "sat": 0.121,
+  "cast": 0.056
+ },
+ "clan-hall": {
+  "contrast": 0.246,
+  "low": 0.154,
+  "high": 0.91,
+  "local": 0.11,
+  "sat": 0.101,
+  "cast": 0.266
+ },
+ "craft-shop": {
+  "contrast": 0.244,
+  "low": 0.111,
+  "high": 0.895,
+  "local": 0.138,
+  "sat": 0.119,
+  "cast": 0.828
+ },
+ "tcm-modern": {
+  "contrast": 0.199,
+  "low": 0.203,
+  "high": 0.824,
+  "local": 0.111,
+  "sat": 0.146,
+  "cast": 0.395
+ },
+ "goldsmith-white": {
+  "contrast": 0.227,
+  "low": 0.143,
+  "high": 0.863,
+  "local": 0.122,
+  "sat": 0.14,
+  "cast": 0.54
+ },
+ "bakery-cafe": {
+  "contrast": 0.291,
+  "low": 0.139,
+  "high": 0.985,
+  "local": 0.135,
+  "sat": 0.164,
+  "cast": 0.72
+ },
+ "barber": {
+  "contrast": 0.249,
+  "low": 0.118,
+  "high": 0.883,
+  "local": 0.137,
+  "sat": 0.229,
+  "cast": 0.832
+ },
+ "dried-goods": {
+  "contrast": 0.283,
+  "low": 0.088,
+  "high": 0.969,
+  "local": 0.155,
+  "sat": 0.127,
+  "cast": 0.428
+ },
+ "pub": {
+  "contrast": 0.225,
+  "low": 0.153,
+  "high": 0.893,
+  "local": 0.152,
+  "sat": 0.19,
+  "cast": 1.564
+ },
+ "noodle-house": {
+  "contrast": 0.308,
+  "low": 0.045,
+  "high": 0.996,
+  "local": 0.167,
+  "sat": 0.189,
+  "cast": 0.379
+ },
+ "dessert-cafe": {
+  "contrast": 0.237,
+  "low": 0.097,
+  "high": 0.897,
+  "local": 0.125,
+  "sat": 0.142,
+  "cast": 0.508
+ },
+ "bak-kwa": {
+  "contrast": 0.238,
+  "low": 0.117,
+  "high": 0.855,
+  "local": 0.125,
+  "sat": 0.101,
+  "cast": 0.701
+ }
+}

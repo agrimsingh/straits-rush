@@ -1,0 +1,1693 @@
+[
+ {
+  "id": "american_walnut_veneer",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/american_walnut_veneer",
+  "author": "Jenelle van Heerden",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.0,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "antique_ceramic_vase_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/antique_ceramic_vase_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.255,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "autumn_forest_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/autumn_forest_01",
+  "author": "Andreas Mischok",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "blue_plaster_weathered",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/blue_plaster_weathered",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "high facade"
+ },
+ {
+  "id": "boiler_room",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/boiler_room",
+  "author": "Oliksiy Yakovlyev",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior photo"
+ },
+ {
+  "id": "book_encyclopedia_set_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+  "author": "John Malcolm",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.551,
+  "use": "high interior"
+ },
+ {
+  "id": "brass_vase_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/brass_vase_01",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.227,
+  "use": "high interior"
+ },
+ {
+  "id": "brass_vase_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/brass_vase_03",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.083,
+  "use": "high interior"
+ },
+ {
+  "id": "Bricks059",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Bricks059",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 1.05,
+  "use": "interior"
+ },
+ {
+  "id": "brown_floor_tiles",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/brown_floor_tiles",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.7,
+  "use": "high interior"
+ },
+ {
+  "id": "brown_planks_05",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/brown_planks_05",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "calathea_orbifolia_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 2.492,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "cardboard_box_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/cardboard_box_01",
+  "author": "Rahul Chaudhary",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.387,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Carpet012",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Carpet012",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Carpet016",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Carpet016",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 1.7,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "carrot_cake",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/carrot_cake",
+  "author": "Greg Zaal, James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.225,
+  "use": "high interior"
+ },
+ {
+  "id": "ceiling_fan",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceiling_fan",
+  "author": "Ulan Cabanilla",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.463,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "ceramic_vase_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceramic_vase_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.205,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "ceramic_vase_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceramic_vase_02",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.22,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "ceramic_vase_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceramic_vase_03",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.112,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "ceramic_vase_04",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/ceramic_vase_04",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.183,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_armchair",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_armchair",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.848,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_cabinet",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_cabinet",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.262,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_chandelier",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_chandelier",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.878,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_console_table",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_console_table",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.72,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_screen_panels",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_screen_panels",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.294,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_sofa",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_sofa",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 2.285,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_stool",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_stool",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.599,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "chinese_tea_table",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/chinese_tea_table",
+  "author": "Kirill Sannikov",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.841,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "clay_roof_tiles_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/clay_roof_tiles_03",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.6,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "clipboard",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/clipboard",
+  "author": "ProgrammerOnCoffee",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.229,
+  "use": "high interior"
+ },
+ {
+  "id": "coffee_table_round_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/coffee_table_round_01",
+  "author": "Ulan Cabanilla",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.301,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Concrete035",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Concrete035",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high interior"
+ },
+ {
+  "id": "Concrete036",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Concrete036",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "concrete_floor_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_floor_02",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "high facade"
+ },
+ {
+  "id": "concrete_floor_worn_001",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 3.0,
+  "use": "interior, high facade, high interior"
+ },
+ {
+  "id": "concrete_moss",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_moss",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 3.0,
+  "use": "high facade"
+ },
+ {
+  "id": "concrete_wall_006",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_wall_006",
+  "author": "Dario Barresi, Charlotte Baglioni",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "high facade"
+ },
+ {
+  "id": "concrete_wall_008",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_wall_008",
+  "author": "Dario Barresi, Charlotte Baglioni",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.71,
+  "use": "facade, interior, high facade, high interior"
+ },
+ {
+  "id": "corrugated_iron_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/corrugated_iron_02",
+  "author": "Jenelle van Heerden, Sergej Majboroda",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.7,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "croissant",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/croissant",
+  "author": "Greg Zaal, Dario Barresi",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.2,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "desk_lamp_arm_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+  "author": "Yann Kervran, Kuutti Siitonen",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.617,
+  "use": "high interior"
+ },
+ {
+  "id": "dining_chair_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/dining_chair_02",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.434,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "dirty_concrete",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/dirty_concrete",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 3.0,
+  "use": "high facade"
+ },
+ {
+  "id": "Fabric030",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Fabric030",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior"
+ },
+ {
+  "id": "fabric_leather_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/fabric_leather_02",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.5,
+  "use": "high interior"
+ },
+ {
+  "id": "fancy_picture_frame_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/fancy_picture_frame_01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.603,
+  "use": "high interior"
+ },
+ {
+  "id": "farm_soil",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/farm_soil",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "floral_jacquard",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/floral_jacquard",
+  "author": "colormass, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.253,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "gallinera_chair",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/gallinera_chair",
+  "author": "Ulan Cabanilla",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.581,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "gingham_check",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/gingham_check",
+  "author": "colormass, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.284,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Granite002A",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Granite002A",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "granite_tile",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/granite_tile",
+  "author": "Charlotte Baglioni",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.3,
+  "use": "high interior"
+ },
+ {
+  "id": "granite_tile_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/granite_tile_03",
+  "author": "Charlotte Baglioni",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.802,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "granite_tile_04",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/granite_tile_04",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "gravel_floor_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/gravel_floor_02",
+  "author": "Jenelle van Heerden, Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "gravel_floor_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/gravel_floor_03",
+  "author": "Charlotte Baglioni",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.5,
+  "use": "high facade"
+ },
+ {
+  "id": "green_metal_rust",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/green_metal_rust",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.0,
+  "use": "high facade"
+ },
+ {
+  "id": "herringbone_parquet",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/herringbone_parquet",
+  "author": "Jenelle van Heerden, Sergej Majboroda",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 3.4,
+  "use": "high interior"
+ },
+ {
+  "id": "industrial_pipe_and_valve_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/industrial_pipe_and_valve_01",
+  "author": "Philip Modin",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior photo"
+ },
+ {
+  "id": "kiara_1_dawn",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/kiara_1_dawn",
+  "author": "Greg Zaal",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "korean_fire_extinguisher_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+  "author": "UM JOORIN",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.28,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "lakeside_sunrise",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/lakeside_sunrise",
+  "author": "Greg Zaal, Jarod Guest",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "laminate_floor_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/laminate_floor_02",
+  "author": "Dario Barresi, Charlotte Baglioni",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.7,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "large_floor_tiles_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/large_floor_tiles_02",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 3.0,
+  "use": "high interior"
+ },
+ {
+  "id": "LeafSet023",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=LeafSet023",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "LeafSet024",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=LeafSet024",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 0.4,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "Leaking006",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Leaking006",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "Leather026",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Leather026",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior"
+ },
+ {
+  "id": "long_white_tiles",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/long_white_tiles",
+  "author": "Jenelle van Heerden, Sergej Majboroda",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.27,
+  "use": "facade, high facade, high interior"
+ },
+ {
+  "id": "mantel_clock_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/mantel_clock_01",
+  "author": "Yann Kervran, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.484,
+  "use": "high interior"
+ },
+ {
+  "id": "Marble012",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Marble012",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade, high facade, high interior"
+ },
+ {
+  "id": "Marble016",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Marble016",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Marble021",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Marble021",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior"
+ },
+ {
+  "id": "Marble026",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Marble026",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "marble_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/marble_01",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.5,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "marble_bust_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/marble_bust_01",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.272,
+  "use": "high interior"
+ },
+ {
+  "id": "Metal008",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal008",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade"
+ },
+ {
+  "id": "Metal009",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal009",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade, interior, high facade"
+ },
+ {
+  "id": "Metal011",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal011",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "Metal046B",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal046B",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade"
+ },
+ {
+  "id": "Metal049A",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal049A",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade"
+ },
+ {
+  "id": "Metal063",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal063",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade, high interior"
+ },
+ {
+  "id": "metal_jug",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/metal_jug",
+  "author": "Anzor Lezhava",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.197,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "mid_century_lounge_chair",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+  "author": "Kuutti Siitonen",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.009,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "modern_arm_chair_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/modern_arm_chair_01",
+  "author": "Vibrant Nordic",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.82,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "modern_wooden_cabinet",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/modern_wooden_cabinet",
+  "author": "Patrik Pangerl",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 2.44,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Moss001",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Moss001",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 0.45,
+  "use": "high interior"
+ },
+ {
+  "id": "Moss002",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Moss002",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior"
+ },
+ {
+  "id": "mossy_forest",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/mossy_forest",
+  "author": "Greg Zaal",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "oak_veneer_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/oak_veneer_01",
+  "author": "Jenelle van Heerden",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.83,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "OfficeCeiling001",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=OfficeCeiling001",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 3.85,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Onyx006",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Onyx006",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "ornate_mirror_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/ornate_mirror_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.486,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "pachira_aquatica_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/pachira_aquatica_01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 6.869,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "painted_concrete_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/painted_concrete_02",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 4.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "painted_plaster_wall",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/painted_plaster_wall",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "facade, high facade, high interior"
+ },
+ {
+  "id": "peeling_painted_wall",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/peeling_painted_wall",
+  "author": "Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.8,
+  "use": "high facade"
+ },
+ {
+  "id": "plastered_wall_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/plastered_wall_03",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 4.0,
+  "use": "facade, interior, high facade, high interior"
+ },
+ {
+  "id": "plastered_wall_04",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/plastered_wall_04",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 3.2,
+  "use": "facade, interior, high facade"
+ },
+ {
+  "id": "plastic_crate_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/plastic_crate_02",
+  "author": "Fabi_G",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.506,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "plastic_crate_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/plastic_crate_03",
+  "author": "Pacific Penguin",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.481,
+  "use": "high interior"
+ },
+ {
+  "id": "plastic_thermos",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/plastic_thermos",
+  "author": "PierreB3D",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.141,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "poly_wool_herringbone",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/poly_wool_herringbone",
+  "author": "colormass, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.27,
+  "use": "high interior"
+ },
+ {
+  "id": "pot_enamel_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/pot_enamel_01",
+  "author": "Kuutti Siitonen",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.263,
+  "use": "high interior"
+ },
+ {
+  "id": "potted_plant_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/potted_plant_01",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.589,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "potted_plant_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/potted_plant_02",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.701,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "potted_plant_04",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/potted_plant_04",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.17,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "power_box_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/power_box_01",
+  "author": "Rico Cilliers, Yann Kervran",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.377,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "quatrefoil_jacquard_fabric",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+  "author": "colormass, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.28,
+  "use": "high interior"
+ },
+ {
+  "id": "red_brick",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/red_brick",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.4,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "red_brick_03",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/red_brick_03",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.0,
+  "use": "high interior"
+ },
+ {
+  "id": "red_plaster_weathered",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/red_plaster_weathered",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "high facade"
+ },
+ {
+  "id": "rough_linen",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/rough_linen",
+  "author": "colormass, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.271,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "rust_coarse_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/rust_coarse_01",
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.2,
+  "use": "high facade"
+ },
+ {
+  "id": "rusty_metal_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/rusty_metal_02",
+  "author": "Rob Tuytel",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.0,
+  "use": "high facade"
+ },
+ {
+  "id": "scuffed_cement",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/scuffed_cement",
+  "author": "Dario Barresi, Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.62,
+  "use": "high facade, high interior"
+ },
+ {
+  "id": "seaside_rock",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/seaside_rock",
+  "author": "Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "high facade"
+ },
+ {
+  "id": "SheetMetal002",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=SheetMetal002",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "Smear003",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Smear003",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "Smear004",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Smear004",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "stationery_supplies",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/stationery_supplies",
+  "author": "Mateusz Sadek",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.302,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "strawberry_chocolate_cake",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/strawberry_chocolate_cake",
+  "author": "Kuutti Siitonen",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.244,
+  "use": "high interior"
+ },
+ {
+  "id": "SurfaceImperfections008",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=SurfaceImperfections008",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "SurfaceImperfections013",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=SurfaceImperfections013",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high facade"
+ },
+ {
+  "id": "SurfaceImperfections017",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=SurfaceImperfections017",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 0.4,
+  "use": "high facade"
+ },
+ {
+  "id": "table_mountain_1",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/table_mountain_1",
+  "author": "Greg Zaal, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "tea_set_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/tea_set_01",
+  "author": "James Ray Cock, Rico Cilliers, Jurita Burger",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.918,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "teak_veneer",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/teak_veneer",
+  "author": "Jenelle van Heerden",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "terracotta_floor_tiles",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/terracotta_floor_tiles",
+  "author": "Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.08,
+  "use": "facade, interior, high facade, high interior"
+ },
+ {
+  "id": "Terrazzo013",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Terrazzo013",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Tiles039",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Tiles039",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": null,
+  "use": "high interior"
+ },
+ {
+  "id": "Tiles107",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Tiles107",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 1.0,
+  "use": "interior"
+ },
+ {
+  "id": "Tiles143",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Tiles143",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 2.0,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "Travertine009",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Travertine009",
+  "author": "ambientCG",
+  "license": "CC0-1.0",
+  "method": "Height field photogrammetry",
+  "size": 1.2,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "utility_box_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/utility_box_01",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.52,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "utility_box_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/utility_box_02",
+  "author": "James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.92,
+  "use": "high interior"
+ },
+ {
+  "id": "venice_dawn_1",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/venice_dawn_1",
+  "author": "Greg Zaal, Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "HDR capture",
+  "size": null,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "vintage_cabinet_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/vintage_cabinet_01",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 2.022,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "vintage_day_bed",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/vintage_day_bed",
+  "author": "Aron Łyczek",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 1.973,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "vintage_grandfather_clock_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/vintage_grandfather_clock_01",
+  "author": "Yann Kervran, James Ray Cock",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.997,
+  "use": "high interior"
+ },
+ {
+  "id": "wall_clock",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wall_clock",
+  "author": "PierreB3D",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.32,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "wicker_basket_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wicker_basket_01",
+  "author": "Kuutti Siitonen",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.383,
+  "use": "kit interior"
+ },
+ {
+  "id": "wicker_basket_02",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wicker_basket_02",
+  "author": "Kuutti Siitonen",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.375,
+  "use": "kit interior"
+ },
+ {
+  "id": "wine_bottles_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wine_bottles_01",
+  "author": "Rico Cilliers, Jurita Burger",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.676,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "wood_chips",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_chips",
+  "author": "eye-candy.xyz",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "wood_floor",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_floor",
+  "author": "Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.7,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "wood_floor_worn",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_floor_worn",
+  "author": "Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 2.0,
+  "use": "interior, high interior"
+ },
+ {
+  "id": "wood_peeling_paint_weathered",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+  "author": "Rob Tuytel, Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 0.762,
+  "use": "high facade"
+ },
+ {
+  "id": "wood_textured_concrete",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wood_textured_concrete",
+  "author": "Dimitrios Savva",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.8,
+  "use": "facade, high facade"
+ },
+ {
+  "id": "wooden_bowl_01",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/wooden_bowl_01",
+  "author": "Oliver Harries",
+  "license": "CC0-1.0",
+  "method": "model",
+  "size": 0.313,
+  "use": "high interior"
+ },
+ {
+  "id": "worn_mossy_plasterwall",
+  "source": "Poly Haven",
+  "url": "https://polyhaven.com/a/worn_mossy_plasterwall",
+  "author": "Amal Kumar",
+  "license": "CC0-1.0",
+  "method": "scan",
+  "size": 1.8,
+  "use": "high facade"
+ },
+ {
+  "id": "Apple_cake_with_vanilla_ice_cream_2.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg",
+  "author": "W.carter",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Beef_Belly_with_Noodles_Soup_-_Noodles_Soup_2023-10-24.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Beef_Belly_with_Noodles_Soup_-_Noodles_Soup_2023-10-24.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Braised_Pork_Rice_Bowl_-_Noodles_Street_2025-10-15.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Braised_Pork_Rice_Bowl_-_Noodles_Street_2025-10-15.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Chicken_wing_rice_rolls.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_wing_rice_rolls.jpg",
+  "author": "Fumikas Sagisavas",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Dumplings_3.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Dumplings_3.jpg",
+  "author": "Syced",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Handmade_Matcha_ice_cream_-_Rawlab.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Handmade_Matcha_ice_cream_-_Rawlab.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Mee_goreng_mamak_20231114_133123.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Mee_goreng_mamak_20231114_133123.jpg",
+  "author": "Wiki Farazi",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Mixed_Vegetables_with_Singapore_Laksa_Noodles_Soup_-_Noodles_Soup,_Brighton.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Mixed_Vegetables_with_Singapore_Laksa_Noodles_Soup_-_Noodles_Soup%2C_Brighton.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Nasi_Lemak_-_Roti_King_2025-09-19.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak_-_Roti_King_2025-09-19.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Noodle_soup_in_Asia_Bowl_2025-07-26.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Noodle_soup_in_Asia_Bowl_2025-07-26.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Pad_Thai_with_Pork_-_Unithai.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Pad_Thai_with_Pork_-_Unithai.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Rice_with_roasted_chicken_and_char_siu_in_Singapore_-_20131004.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Rice_with_roasted_chicken_and_char_siu_in_Singapore_-_20131004.jpg",
+  "author": "ProjectManhattan",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Salt_and_Pepper_Pork_Chop_with_Rice_-_CK_Bistro.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Salt_and_Pepper_Pork_Chop_with_Rice_-_CK_Bistro.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Singapore_Fried_Noodles_-_Unithai_2025-05-07.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Singapore_Fried_Noodles_-_Unithai_2025-05-07.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Spring_roll_001.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Spring_roll_001.jpg",
+  "author": "Ocdp",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Vegetable_Satay_-_Bali_2025-11-19.jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Vegetable_Satay_-_Bali_2025-11-19.jpg",
+  "author": "Andy Li",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "high interior menus"
+ },
+ {
+  "id": "Reading_glasses_(30992132360).jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Reading_glasses_%2830992132360%29.jpg",
+  "author": "freestocks.org",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "kit interior adverts"
+ },
+ {
+  "id": "Elegant_business_watch_(Unsplash).jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Elegant_business_watch_%28Unsplash%29.jpg",
+  "author": "rawpixel.com",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "kit interior adverts"
+ },
+ {
+  "id": "Green_latte_cup_and_sunglasses_(Unsplash).jpg",
+  "source": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_latte_cup_and_sunglasses_%28Unsplash%29.jpg",
+  "author": "Blubel",
+  "license": "CC0-1.0",
+  "method": "photograph",
+  "use": "kit interior adverts"
+ }
+]

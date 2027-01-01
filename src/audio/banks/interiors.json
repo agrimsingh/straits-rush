@@ -1,0 +1,279 @@
+{
+ "cues": {
+  "amb.mrt.cabin": {
+   "bus": "ambience",
+   "gain": -8,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/mrt/cabin.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 18.2,
+     "dur": 18.0
+    }
+   ],
+   "reverb": 0.05,
+   "maxVoices": 1
+  },
+  "amb.ride.flyer": {
+   "bus": "ambience",
+   "gain": -14,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/ride/flyer.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 14.2,
+     "dur": 14.0
+    }
+   ],
+   "reverb": 0,
+   "maxVoices": 1
+  },
+  "amb.room.arena": {
+   "bus": "ambience",
+   "gain": -7,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/room/arena.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 20.2,
+     "dur": 20.0
+    }
+   ],
+   "reverb": 0.1,
+   "maxVoices": 1
+  },
+  "amb.room.cafe": {
+   "bus": "ambience",
+   "gain": -8,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/room/cafe.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 22.2,
+     "dur": 22.0
+    }
+   ],
+   "reverb": 0.1,
+   "maxVoices": 1
+  },
+  "amb.room.mall": {
+   "bus": "ambience",
+   "gain": -7,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/room/mall.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 22.2,
+     "dur": 22.0
+    }
+   ],
+   "reverb": 0.1,
+   "maxVoices": 1
+  },
+  "amb.room.museum": {
+   "bus": "ambience",
+   "gain": -11,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/room/museum.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 20.2,
+     "dur": 20.0
+    }
+   ],
+   "reverb": 0.1,
+   "maxVoices": 1
+  },
+  "amb.room.waterfall": {
+   "bus": "ambience",
+   "gain": -8,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/room/waterfall.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 18.2,
+     "dur": 18.0
+    }
+   ],
+   "reverb": 0.1,
+   "maxVoices": 1
+  },
+  "amb.room.worship": {
+   "bus": "ambience",
+   "gain": -16,
+   "pri": 25,
+   "samples": [
+    {
+     "file": "amb2/room/worship.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 16.2,
+     "dur": 16.0
+    }
+   ],
+   "reverb": 0,
+   "maxVoices": 1
+  },
+  "step.grass": {
+   "bus": "ambience",
+   "gain": -12,
+   "pri": 30,
+   "samples": [
+    {
+     "file": "amb2/step/grass_1.mp3",
+     "dur": 0.4089
+    },
+    {
+     "file": "amb2/step/grass_2.mp3",
+     "dur": 0.4038
+    },
+    {
+     "file": "amb2/step/grass_3.mp3",
+     "dur": 0.4045
+    },
+    {
+     "file": "amb2/step/grass_4.mp3",
+     "dur": 0.3988
+    }
+   ],
+   "pitchVar": 0.7,
+   "gainVar": 2,
+   "cooldown": 0.1,
+   "maxVoices": 3,
+   "reverb": 0.05
+  },
+  "step.indoor": {
+   "bus": "ambience",
+   "gain": -12,
+   "pri": 30,
+   "samples": [
+    {
+     "file": "amb2/step/indoor_1.mp3",
+     "dur": 0.2806
+    },
+    {
+     "file": "amb2/step/indoor_2.mp3",
+     "dur": 0.2782
+    },
+    {
+     "file": "amb2/step/indoor_3.mp3",
+     "dur": 0.2859
+    },
+    {
+     "file": "amb2/step/indoor_4.mp3",
+     "dur": 0.2854
+    }
+   ],
+   "pitchVar": 0.7,
+   "gainVar": 2,
+   "cooldown": 0.1,
+   "maxVoices": 3,
+   "reverb": 0.2
+  },
+  "step.land": {
+   "bus": "ambience",
+   "gain": -9,
+   "pri": 35,
+   "samples": [
+    {
+     "file": "amb2/step/land_1.mp3",
+     "dur": 0.3068
+    },
+    {
+     "file": "amb2/step/land_2.mp3",
+     "dur": 0.3068
+    },
+    {
+     "file": "amb2/step/land_3.mp3",
+     "dur": 0.3068
+    }
+   ],
+   "pitchVar": 0.7,
+   "gainVar": 2,
+   "cooldown": 0.3,
+   "maxVoices": 1,
+   "reverb": 0.2
+  },
+  "step.metal": {
+   "bus": "ambience",
+   "gain": -13,
+   "pri": 30,
+   "samples": [
+    {
+     "file": "amb2/step/metal_1.mp3",
+     "dur": 0.3834
+    },
+    {
+     "file": "amb2/step/metal_2.mp3",
+     "dur": 0.3812
+    },
+    {
+     "file": "amb2/step/metal_3.mp3",
+     "dur": 0.3823
+    },
+    {
+     "file": "amb2/step/metal_4.mp3",
+     "dur": 0.3803
+    }
+   ],
+   "pitchVar": 0.7,
+   "gainVar": 2,
+   "cooldown": 0.1,
+   "maxVoices": 3,
+   "reverb": 0.2
+  },
+  "step.wood": {
+   "bus": "ambience",
+   "gain": -12,
+   "pri": 30,
+   "samples": [
+    {
+     "file": "amb2/step/wood_1.mp3",
+     "dur": 0.3236
+    },
+    {
+     "file": "amb2/step/wood_2.mp3",
+     "dur": 0.3235
+    },
+    {
+     "file": "amb2/step/wood_3.mp3",
+     "dur": 0.3286
+    },
+    {
+     "file": "amb2/step/wood_4.mp3",
+     "dur": 0.328
+    }
+   ],
+   "pitchVar": 0.7,
+   "gainVar": 2,
+   "cooldown": 0.1,
+   "maxVoices": 3,
+   "reverb": 0.2
+  },
+  "ui.interact": {
+   "bus": "ui",
+   "gain": -11,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "amb2/ui/interact_1.mp3",
+     "dur": 0.2996
+    },
+    {
+     "file": "amb2/ui/interact_2.mp3",
+     "dur": 0.2993
+    }
+   ],
+   "pitchVar": 0.3,
+   "cooldown": 0.2,
+   "maxVoices": 1,
+   "reverb": 0
+  }
+ }
+}

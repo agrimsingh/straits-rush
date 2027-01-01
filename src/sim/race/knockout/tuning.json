@@ -1,0 +1,28 @@
+{
+  "cuts": [0.75, 0.5, 0.25],
+  "minFinalists": 2,
+  "legSeconds": 67,
+  "minLegSeconds": 40,
+  "pace": 1.1,
+  "lapSnap": 0.3,
+  "maxLaps": 12,
+  "gateSearch": 0.12,
+  "gateClear": 25,
+  "warn": 10,
+  "lockLeaderAttack": 10,
+  "peel": 2.5,
+  "peelSteer": 0.35,
+  "outGrace": 2.5,
+  "ai": {
+    "window": 25,
+    "full": 8,
+    "danger": 2.5,
+    "push": 1.5,
+    "comfort": 5,
+    "ease": 0.8,
+    "slew": 0.6,
+    "spend": 1.5,
+    "riskUp": 0.3,
+    "riskDown": 0.2
+  }
+}

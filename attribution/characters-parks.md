@@ -1,0 +1,3 @@
+# People in parks
+
+The people at leisure in parks (`src/characters/it/parks/`, `tools/characters/it/parks/`) are closed 3D bodies fitted to AI-generated turnaround sheets of 40 invented adults, made from text-only prompts. Eighteen sheets were generated for this set and the rest come from the earlier generated pedestrian and promenade libraries. People on benches and in standing groups are drawn by the fitted pedestrians (`attribution/characters-it-pedfit.md`). The picnic blankets and food also use an AI-generated texture. Each image's prompt is recorded with its source. The meshes, poses, props and motion were built for this game.

@@ -1,0 +1,92 @@
+{
+ "track": "marina-night",
+ "defaultTime": 20,
+ "shots": [
+  {
+   "id": "marina-3950",
+   "title": "Raffles Boulevard before Republic Turn",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    1043.9,
+    -914.0
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881449241",
+   "routeS": 3950,
+   "quality": "high"
+  },
+  {
+   "id": "marina-4050",
+   "title": "Flyer loop",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    1107,
+    -861
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "mapillary-1796817847163012",
+   "routeS": 4050,
+   "quality": "high"
+  },
+  {
+   "id": "marina-4100",
+   "title": "Raffles Avenue beside the Flyer",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    1092.2,
+    -813.2
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881369577-f201",
+   "routeS": 4100,
+   "quality": "high"
+  },
+  {
+   "id": "marina-4160",
+   "title": "Approach to Flyer Turn",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    1073.9,
+    -756.1
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881369657-f198",
+   "routeS": 4160,
+   "quality": "high"
+  },
+  {
+   "id": "marina-4225",
+   "title": "Raffles Avenue after Flyer Turn (unseen)",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    1028.1,
+    -718.7
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "kartaview-1881528089-f275",
+   "routeS": 4225,
+   "quality": "high",
+   "unseen": true
+  }
+ ]
+}

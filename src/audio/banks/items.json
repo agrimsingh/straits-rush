@@ -1,0 +1,1283 @@
+{
+ "cues": {
+  "guli.get": {
+   "bus": "sfx",
+   "gain": -7.0,
+   "pri": 60,
+   "samples": [
+    {
+     "file": "item/guli/get_1.mp3",
+     "dur": 0.5544
+    },
+    {
+     "file": "item/guli/get_2.mp3",
+     "dur": 0.576
+    },
+    {
+     "file": "item/guli/get_3.mp3",
+     "dur": 0.5927
+    }
+   ],
+   "maxVoices": 4,
+   "cooldown": 0.04,
+   "reverb": 0.12,
+   "gainVar": 0.4,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "guli.full": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/guli/full.mp3",
+     "dur": 1.4478
+    }
+   ],
+   "reverb": 0.15,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "guli.lost": {
+   "bus": "sfx",
+   "gain": -7.0,
+   "pri": 60,
+   "samples": [
+    {
+     "file": "item/guli/lost_1.mp3",
+     "dur": 0.8816
+    },
+    {
+     "file": "item/guli/lost_2.mp3",
+     "dur": 0.9634
+    }
+   ],
+   "pitchVar": 0.7,
+   "cooldown": 0.3,
+   "maxVoices": 2
+  },
+  "pickup.get": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/pickup/get_1.mp3",
+     "dur": 0.5033
+    },
+    {
+     "file": "item/pickup/get_2.mp3",
+     "dur": 0.4981
+    },
+    {
+     "file": "item/pickup/get_3.mp3",
+     "dur": 0.4826
+    }
+   ],
+   "pitchVar": 0.4,
+   "reverb": 0.1
+  },
+  "pickup.double": {
+   "bus": "sfx",
+   "gain": -4.5,
+   "pri": 72,
+   "samples": [
+    {
+     "file": "item/pickup/double.mp3",
+     "dur": 0.6784
+    }
+   ],
+   "reverb": 0.12,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "pickup.roll": {
+   "bus": "sfx",
+   "gain": -7.0,
+   "pri": 65,
+   "samples": [
+    {
+     "file": "item/pickup/roll.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 1.8,
+     "dur": 1.6
+    }
+   ],
+   "reverb": 0.05
+  },
+  "pickup.granted": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/pickup/granted.mp3",
+     "dur": 1.082
+    }
+   ],
+   "reverb": 0.12,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "pickup.shift": {
+   "bus": "sfx",
+   "gain": -10.0,
+   "pri": 50,
+   "samples": [
+    {
+     "file": "item/pickup/shift.mp3",
+     "dur": 0.2521
+    }
+   ],
+   "pitchVar": 0.3
+  },
+  "threat.warn": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 90,
+   "samples": [
+    {
+     "file": "item/threat/warn.mp3",
+     "dur": 0.3418
+    }
+   ],
+   "duck": 3,
+   "cooldown": 0.5,
+   "maxVoices": 1,
+   "reverb": 0.05
+  },
+  "hit.light": {
+   "bus": "sfx",
+   "gain": -9.0,
+   "pri": 78,
+   "samples": [
+    {
+     "file": "item/hit/light_1.mp3",
+     "dur": 0.3268
+    },
+    {
+     "file": "item/hit/light_2.mp3",
+     "dur": 0.3137
+    }
+   ],
+   "pitchVar": 0.6,
+   "maxVoices": 2,
+   "cooldown": 0.15,
+   "reverb": 0.12
+  },
+  "hit.medium": {
+   "bus": "sfx",
+   "gain": -7.5,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/hit/medium_1.mp3",
+     "dur": 0.4587
+    },
+    {
+     "file": "item/hit/medium_2.mp3",
+     "dur": 0.4698
+    }
+   ],
+   "pitchVar": 0.6,
+   "maxVoices": 2,
+   "cooldown": 0.15,
+   "reverb": 0.12
+  },
+  "hit.heavy": {
+   "bus": "sfx",
+   "gain": -6.5,
+   "pri": 82,
+   "samples": [
+    {
+     "file": "item/hit/heavy_1.mp3",
+     "dur": 0.8455
+    },
+    {
+     "file": "item/hit/heavy_2.mp3",
+     "dur": 0.829
+    }
+   ],
+   "pitchVar": 0.6,
+   "maxVoices": 2,
+   "cooldown": 0.15,
+   "reverb": 0.12,
+   "duck": 3
+  },
+  "hit.severe": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 84,
+   "samples": [
+    {
+     "file": "item/hit/severe_1.mp3",
+     "dur": 1.0623
+    },
+    {
+     "file": "item/hit/severe_2.mp3",
+     "dur": 1.0539
+    }
+   ],
+   "pitchVar": 0.6,
+   "maxVoices": 2,
+   "cooldown": 0.15,
+   "reverb": 0.12,
+   "duck": 4
+  },
+  "item.lost": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 60,
+   "samples": [
+    {
+     "file": "item/item/lost_1.mp3",
+     "dur": 0.5246
+    },
+    {
+     "file": "item/item/lost_2.mp3",
+     "dur": 0.5178
+    }
+   ],
+   "pitchVar": 0.6,
+   "cooldown": 0.3
+  },
+  "item.poof": {
+   "bus": "sfx",
+   "gain": -10.0,
+   "pri": 35,
+   "samples": [
+    {
+     "file": "item/item/poof_1.mp3",
+     "dur": 0.3045
+    },
+    {
+     "file": "item/item/poof_2.mp3",
+     "dur": 0.3063
+    }
+   ],
+   "pitchVar": 1,
+   "range": 60,
+   "maxVoices": 3
+  },
+  "race.count": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 95,
+   "samples": [
+    {
+     "file": "item/race/count.mp3",
+     "dur": 0.5872
+    }
+   ],
+   "duck": 4,
+   "reverb": 0.1,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "race.go": {
+   "bus": "sfx",
+   "gain": -3.0,
+   "pri": 95,
+   "samples": [
+    {
+     "file": "item/race/go.mp3",
+     "dur": 1.1373
+    }
+   ],
+   "duck": 6,
+   "reverb": 0.1,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "race.lap": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 85,
+   "samples": [
+    {
+     "file": "item/race/lap.mp3",
+     "dur": 1.5864
+    }
+   ],
+   "duck": 3,
+   "reverb": 0.1,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "race.final": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 95,
+   "samples": [
+    {
+     "file": "item/race/final.mp3",
+     "dur": 2.7967
+    }
+   ],
+   "duck": 5,
+   "reverb": 0.1,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "race.wrongway": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 90,
+   "samples": [
+    {
+     "file": "item/race/wrongway.mp3",
+     "dur": 0.8956
+    }
+   ],
+   "duck": 4,
+   "cooldown": 1.8,
+   "reverb": 0.05
+  },
+  "race.overtake": {
+   "bus": "sfx",
+   "gain": -8.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/race/overtake_1.mp3",
+     "dur": 0.8043
+    },
+    {
+     "file": "item/race/overtake_2.mp3",
+     "dur": 0.8033
+    }
+   ],
+   "reverb": 0.1,
+   "cooldown": 0.8,
+   "maxVoices": 1,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "race.overtaken": {
+   "bus": "sfx",
+   "gain": -9.0,
+   "pri": 50,
+   "samples": [
+    {
+     "file": "item/race/overtaken_1.mp3",
+     "dur": 0.5704
+    },
+    {
+     "file": "item/race/overtaken_2.mp3",
+     "dur": 0.581
+    }
+   ],
+   "reverb": 0.1,
+   "cooldown": 1.2,
+   "maxVoices": 1,
+   "keyRoot": 60,
+   "pitchVar": 0
+  },
+  "ui.move": {
+   "bus": "ui",
+   "gain": -12.2,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/move_1.mp3",
+     "dur": 0.1177
+    },
+    {
+     "file": "item/ui/move_2.mp3",
+     "dur": 0.1166
+    },
+    {
+     "file": "item/ui/move_3.mp3",
+     "dur": 0.1177
+    }
+   ],
+   "pitchVar": 0.2,
+   "gainVar": 0.8,
+   "maxVoices": 2,
+   "cooldown": 0.04,
+   "reverb": 0
+  },
+  "ui.select": {
+   "bus": "ui",
+   "gain": -11.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/select.mp3",
+     "dur": 0.145
+    }
+   ],
+   "cooldown": 0.04,
+   "reverb": 0
+  },
+  "ui.back": {
+   "bus": "ui",
+   "gain": -12.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/back.mp3",
+     "dur": 0.145
+    }
+   ],
+   "cooldown": 0.04,
+   "reverb": 0
+  },
+  "ui.tab": {
+   "bus": "ui",
+   "gain": -12.4,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/tab_1.mp3",
+     "dur": 0.1364
+    },
+    {
+     "file": "item/ui/tab_2.mp3",
+     "dur": 0.1363
+    }
+   ],
+   "pitchVar": 0.2,
+   "cooldown": 0.04,
+   "reverb": 0
+  },
+  "ui.toggle": {
+   "bus": "ui",
+   "gain": -12.9,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/toggle.mp3",
+     "dur": 0.12
+    }
+   ],
+   "cooldown": 0.04,
+   "reverb": 0
+  },
+  "ui.slider": {
+   "bus": "ui",
+   "gain": -15.8,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/slider_1.mp3",
+     "dur": 0.06
+    },
+    {
+     "file": "item/ui/slider_2.mp3",
+     "dur": 0.06
+    },
+    {
+     "file": "item/ui/slider_3.mp3",
+     "dur": 0.06
+    }
+   ],
+   "pitchVar": 0.4,
+   "gainVar": 0.8,
+   "cooldown": 0.035,
+   "maxVoices": 2,
+   "reverb": 0
+  },
+  "ui.error": {
+   "bus": "ui",
+   "gain": -12.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/error.mp3",
+     "dur": 0.2928
+    }
+   ],
+   "cooldown": 0.25,
+   "reverb": 0
+  },
+  "ui.start": {
+   "bus": "ui",
+   "gain": -6.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/start.mp3",
+     "dur": 2.325
+    }
+   ],
+   "duck": 4,
+   "cooldown": 0.5,
+   "reverb": 0
+  },
+  "ui.pause": {
+   "bus": "ui",
+   "gain": -10.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/pause.mp3",
+     "dur": 0.6593
+    }
+   ],
+   "cooldown": 0.15,
+   "reverb": 0
+  },
+  "ui.resume": {
+   "bus": "ui",
+   "gain": -10.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/resume.mp3",
+     "dur": 0.618
+    }
+   ],
+   "cooldown": 0.15,
+   "reverb": 0
+  },
+  "ui.unlock": {
+   "bus": "ui",
+   "gain": -9.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/unlock.mp3",
+     "dur": 1.0963
+    }
+   ],
+   "duck": 2,
+   "cooldown": 0.3,
+   "reverb": 0
+  },
+  "ui.count": {
+   "bus": "ui",
+   "gain": -14.2,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/count_1.mp3",
+     "dur": 0.07
+    },
+    {
+     "file": "item/ui/count_2.mp3",
+     "dur": 0.0637
+    },
+    {
+     "file": "item/ui/count_3.mp3",
+     "dur": 0.0689
+    }
+   ],
+   "pitchVar": 0.3,
+   "gainVar": 0.8,
+   "cooldown": 0.04,
+   "maxVoices": 2,
+   "reverb": 0
+  },
+  "ui.points": {
+   "bus": "ui",
+   "gain": -13.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/ui/points_1.mp3",
+     "dur": 0.1727
+    },
+    {
+     "file": "item/ui/points_2.mp3",
+     "dur": 0.1755
+    }
+   ],
+   "cooldown": 0.1,
+   "maxVoices": 3,
+   "reverb": 0
+  },
+  "kopi_boost.use": {
+   "bus": "sfx",
+   "gain": -1.6,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/kopi_boost/use_1.mp3",
+     "dur": 1.4269
+    },
+    {
+     "file": "item/kopi_boost/use_2.mp3",
+     "dur": 1.4397
+    }
+   ],
+   "pitchVar": 0.5,
+   "range": 50,
+   "reverb": 0.08
+  },
+  "kopi_boost.loop": {
+   "bus": "sfx",
+   "gain": -8.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/kopi_boost/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 2.2,
+     "dur": 2.0
+    }
+   ],
+   "range": 70,
+   "maxVoices": 3
+  },
+  "kopi_boost.end": {
+   "bus": "sfx",
+   "gain": -11.0,
+   "pri": 45,
+   "samples": [
+    {
+     "file": "item/kopi_boost/end.mp3",
+     "dur": 0.4252
+    }
+   ],
+   "pitchVar": 0.5,
+   "range": 40
+  },
+  "takraw_ball.use": {
+   "bus": "sfx",
+   "gain": -3.1,
+   "pri": 72,
+   "samples": [
+    {
+     "file": "item/takraw_ball/use_1.mp3",
+     "dur": 0.3841
+    },
+    {
+     "file": "item/takraw_ball/use_2.mp3",
+     "dur": 0.3881
+    },
+    {
+     "file": "item/takraw_ball/use_3.mp3",
+     "dur": 0.3788
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 80
+  },
+  "takraw_ball.loop": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/takraw_ball/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 2.0,
+     "dur": 1.8
+    }
+   ],
+   "range": 70,
+   "maxVoices": 3
+  },
+  "takraw_ball.bounce": {
+   "bus": "sfx",
+   "gain": -4.5,
+   "pri": 60,
+   "samples": [
+    {
+     "file": "item/takraw_ball/bounce_1.mp3",
+     "dur": 0.1624
+    },
+    {
+     "file": "item/takraw_ball/bounce_2.mp3",
+     "dur": 0.147
+    },
+    {
+     "file": "item/takraw_ball/bounce_3.mp3",
+     "dur": 0.1474
+    }
+   ],
+   "pitchVar": 0.8,
+   "gainVar": 1.5,
+   "range": 80,
+   "cooldown": 0.06,
+   "reverb": 0.15
+  },
+  "takraw_ball.hit": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/takraw_ball/hit_1.mp3",
+     "dur": 0.764
+    },
+    {
+     "file": "item/takraw_ball/hit_2.mp3",
+     "dur": 0.6874
+    }
+   ],
+   "pitchVar": 0.6,
+   "reverb": 0.12,
+   "range": 90,
+   "maxVoices": 3
+  },
+  "takraw_ball.block": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 65,
+   "samples": [
+    {
+     "file": "item/takraw_ball/block.mp3",
+     "dur": 0.48
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 70
+  },
+  "homing_kite.use": {
+   "bus": "sfx",
+   "gain": -4.5,
+   "pri": 72,
+   "samples": [
+    {
+     "file": "item/homing_kite/use_1.mp3",
+     "dur": 0.6033
+    },
+    {
+     "file": "item/homing_kite/use_2.mp3",
+     "dur": 0.5905
+    }
+   ],
+   "pitchVar": 0.5,
+   "range": 80
+  },
+  "homing_kite.loop": {
+   "bus": "sfx",
+   "gain": -7.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/homing_kite/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 3.2,
+     "dur": 3.0
+    }
+   ],
+   "range": 70,
+   "maxVoices": 3
+  },
+  "homing_kite.warn": {
+   "bus": "sfx",
+   "gain": -3.0,
+   "pri": 92,
+   "samples": [
+    {
+     "file": "item/homing_kite/warn.mp3",
+     "dur": 0.6658
+    }
+   ],
+   "duck": 3,
+   "cooldown": 1.0,
+   "maxVoices": 1,
+   "reverb": 0.05
+  },
+  "homing_kite.hit": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/homing_kite/hit_1.mp3",
+     "dur": 0.5526
+    },
+    {
+     "file": "item/homing_kite/hit_2.mp3",
+     "dur": 0.5559
+    }
+   ],
+   "pitchVar": 0.6,
+   "reverb": 0.12,
+   "range": 90,
+   "maxVoices": 3
+  },
+  "homing_kite.block": {
+   "bus": "sfx",
+   "gain": -5.5,
+   "pri": 65,
+   "samples": [
+    {
+     "file": "item/homing_kite/block.mp3",
+     "dur": 0.3926
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 70
+  },
+  "durian_trap.use": {
+   "bus": "sfx",
+   "gain": -3.6,
+   "pri": 68,
+   "samples": [
+    {
+     "file": "item/durian_trap/use_1.mp3",
+     "dur": 0.2439
+    },
+    {
+     "file": "item/durian_trap/use_2.mp3",
+     "dur": 0.2577
+    },
+    {
+     "file": "item/durian_trap/use_3.mp3",
+     "dur": 0.2527
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 60
+  },
+  "durian_trap.hit": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/durian_trap/hit_1.mp3",
+     "dur": 0.95
+    },
+    {
+     "file": "item/durian_trap/hit_2.mp3",
+     "dur": 0.9492
+    }
+   ],
+   "pitchVar": 0.6,
+   "reverb": 0.12,
+   "range": 90,
+   "maxVoices": 3
+  },
+  "durian_trap.block": {
+   "bus": "sfx",
+   "gain": -5.9,
+   "pri": 65,
+   "samples": [
+    {
+     "file": "item/durian_trap/block.mp3",
+     "dur": 0.2906
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 70
+  },
+  "sky_toll.use": {
+   "bus": "sfx",
+   "gain": -3.0,
+   "pri": 90,
+   "samples": [
+    {
+     "file": "item/sky_toll/use.mp3",
+     "dur": 1.9804
+    }
+   ],
+   "duck": 5,
+   "range": 150
+  },
+  "sky_toll.loop": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/sky_toll/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 3.2,
+     "dur": 3.0
+    }
+   ],
+   "range": 200,
+   "maxVoices": 2
+  },
+  "sky_toll.warn": {
+   "bus": "sfx",
+   "gain": -2.5,
+   "pri": 96,
+   "samples": [
+    {
+     "file": "item/sky_toll/warn.mp3",
+     "dur": 0.508
+    }
+   ],
+   "duck": 3,
+   "cooldown": 1.0,
+   "maxVoices": 1,
+   "reverb": 0.05
+  },
+  "sky_toll.windup": {
+   "bus": "sfx",
+   "gain": -3.0,
+   "pri": 97,
+   "samples": [
+    {
+     "file": "item/sky_toll/windup.mp3",
+     "dur": 1.9709
+    }
+   ],
+   "duck": 6,
+   "reverb": 0.08
+  },
+  "sky_toll.burst": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 95,
+   "samples": [
+    {
+     "file": "item/sky_toll/burst.mp3",
+     "dur": 1.5655
+    }
+   ],
+   "duck": 6,
+   "maxVoices": 1,
+   "cooldown": 0.5,
+   "range": 150
+  },
+  "sky_toll.hit": {
+   "bus": "sfx",
+   "gain": -3.0,
+   "pri": 97,
+   "samples": [
+    {
+     "file": "item/sky_toll/hit.mp3",
+     "dur": 0.7376
+    }
+   ],
+   "maxVoices": 1,
+   "cooldown": 0.5,
+   "range": 120
+  },
+  "sky_toll.end": {
+   "bus": "sfx",
+   "gain": -9.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/sky_toll/end.mp3",
+     "dur": 1.4101
+    }
+   ],
+   "range": 150
+  },
+  "showtime.use": {
+   "bus": "sfx",
+   "gain": -3.5,
+   "pri": 90,
+   "samples": [
+    {
+     "file": "item/showtime/use.mp3",
+     "dur": 1.7979
+    }
+   ],
+   "duck": 4,
+   "range": 80
+  },
+  "showtime.loop": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 70,
+   "samples": [
+    {
+     "file": "item/showtime/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 3.678271,
+     "dur": 3.478271
+    }
+   ],
+   "range": 90,
+   "maxVoices": 2
+  },
+  "showtime.warn": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 92,
+   "samples": [
+    {
+     "file": "item/showtime/warn.mp3",
+     "dur": 0.7538
+    }
+   ],
+   "duck": 3,
+   "cooldown": 1.0,
+   "maxVoices": 1,
+   "reverb": 0.05
+  },
+  "showtime.end": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/showtime/end.mp3",
+     "dur": 1.5581
+    }
+   ]
+  },
+  "showtime.hit": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 78,
+   "samples": [
+    {
+     "file": "item/showtime/hit_1.mp3",
+     "dur": 0.7842
+    },
+    {
+     "file": "item/showtime/hit_2.mp3",
+     "dur": 0.7841
+    },
+    {
+     "file": "item/showtime/hit_3.mp3",
+     "dur": 0.7843
+    }
+   ],
+   "range": 90,
+   "maxVoices": 3,
+   "reverb": 0.15,
+   "keyRoot": 60
+  },
+  "chope_lane.use": {
+   "bus": "sfx",
+   "gain": -1.6,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/chope_lane/use.mp3",
+     "dur": 0.6725
+    }
+   ],
+   "range": 60
+  },
+  "chope_lane.loop": {
+   "bus": "sfx",
+   "gain": -9.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/chope_lane/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 4.2,
+     "dur": 4.0
+    }
+   ],
+   "range": 70,
+   "maxVoices": 3,
+   "keyRoot": 60
+  },
+  "chope_lane.block": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/chope_lane/block_1.mp3",
+     "dur": 0.3179
+    },
+    {
+     "file": "item/chope_lane/block_2.mp3",
+     "dur": 0.3265
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 80
+  },
+  "chope_lane.hit": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/chope_lane/block_1.mp3",
+     "dur": 0.3179
+    },
+    {
+     "file": "item/chope_lane/block_2.mp3",
+     "dur": 0.3265
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 80
+  },
+  "chope_lane.end": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 60,
+   "samples": [
+    {
+     "file": "item/chope_lane/end.mp3",
+     "dur": 1.1518
+    }
+   ]
+  },
+  "guli_tin.use": {
+   "bus": "sfx",
+   "gain": -4.5,
+   "pri": 75,
+   "samples": [
+    {
+     "file": "item/guli_tin/use.mp3",
+     "dur": 1.1238
+    }
+   ],
+   "range": 40,
+   "reverb": 0.1,
+   "keyRoot": 60
+  },
+  "ice_kacang.use": {
+   "bus": "sfx",
+   "gain": -3.2,
+   "pri": 72,
+   "samples": [
+    {
+     "file": "item/ice_kacang/use_1.mp3",
+     "dur": 0.83
+    },
+    {
+     "file": "item/ice_kacang/use_2.mp3",
+     "dur": 0.8259
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 80
+  },
+  "ice_kacang.loop": {
+   "bus": "sfx",
+   "gain": -9.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/ice_kacang/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 2.2,
+     "dur": 2.0
+    }
+   ],
+   "range": 70,
+   "maxVoices": 3
+  },
+  "ice_kacang.windup": {
+   "bus": "sfx",
+   "gain": -5.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/ice_kacang/windup.mp3",
+     "dur": 1.9681
+    }
+   ],
+   "range": 70,
+   "maxVoices": 2
+  },
+  "ice_kacang.warn": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 92,
+   "samples": [
+    {
+     "file": "item/ice_kacang/warn.mp3",
+     "dur": 0.6355
+    }
+   ],
+   "duck": 3,
+   "cooldown": 1.0,
+   "maxVoices": 1,
+   "reverb": 0.05
+  },
+  "ice_kacang.burst": {
+   "bus": "sfx",
+   "gain": -3.5,
+   "pri": 88,
+   "samples": [
+    {
+     "file": "item/ice_kacang/burst.mp3",
+     "dur": 1.1509
+    }
+   ],
+   "duck": 3,
+   "maxVoices": 2,
+   "cooldown": 0.15,
+   "range": 120
+  },
+  "ice_kacang.hit": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/ice_kacang/hit_1.mp3",
+     "dur": 0.9541
+    },
+    {
+     "file": "item/ice_kacang/hit_2.mp3",
+     "dur": 0.9459
+    }
+   ],
+   "pitchVar": 0.6,
+   "reverb": 0.12,
+   "range": 90,
+   "maxVoices": 2
+  },
+  "tow_line.use": {
+   "bus": "sfx",
+   "gain": -3.6,
+   "pri": 72,
+   "samples": [
+    {
+     "file": "item/tow_line/use_1.mp3",
+     "dur": 0.6725
+    },
+    {
+     "file": "item/tow_line/use_2.mp3",
+     "dur": 0.6507
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 90
+  },
+  "tow_line.loop": {
+   "bus": "sfx",
+   "gain": -6.0,
+   "pri": 55,
+   "samples": [
+    {
+     "file": "item/tow_line/loop.mp3",
+     "loopStart": 0.2,
+     "loopEnd": 3.2,
+     "dur": 3.0
+    }
+   ],
+   "range": 70,
+   "maxVoices": 3
+  },
+  "tow_line.hit": {
+   "bus": "sfx",
+   "gain": -4.0,
+   "pri": 80,
+   "samples": [
+    {
+     "file": "item/tow_line/hit_1.mp3",
+     "dur": 0.4666
+    },
+    {
+     "file": "item/tow_line/hit_2.mp3",
+     "dur": 0.4718
+    }
+   ],
+   "pitchVar": 0.6,
+   "reverb": 0.12,
+   "range": 90,
+   "maxVoices": 3
+  },
+  "tow_line.end": {
+   "bus": "sfx",
+   "gain": -10.0,
+   "pri": 50,
+   "samples": [
+    {
+     "file": "item/tow_line/end.mp3",
+     "dur": 0.5089
+    }
+   ],
+   "pitchVar": 0.6,
+   "range": 70,
+   "maxVoices": 1,
+   "cooldown": 0.6
+  }
+ }
+}

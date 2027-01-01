@@ -1,0 +1,31 @@
+{
+ "name": "bump",
+ "world": "flat",
+ "spawns": [
+  {
+   "x": -4,
+   "y": 0,
+   "z": 0,
+   "heading": -0.17
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "heading": 0
+  }
+ ],
+ "startSpeed": [
+  28,
+  28
+ ],
+ "karts": [
+  [
+   { "ticks": 180, "input": { "throttle": 1 } },
+   { "ticks": 300, "input": { "throttle": 1 } }
+  ],
+  [
+   { "ticks": 480, "input": { "throttle": 1 } }
+  ]
+ ]
+}

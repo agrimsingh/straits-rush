@@ -1,0 +1,100 @@
+{
+  "countdown": 3,
+  "settle": 1,
+  "restartSettle": 0.7,
+  "finishGrace": 3,
+  "stragglerLimit": 30,
+  "timeLimit": 600,
+  "sprintRunout": 5,
+  "points": [
+    15,
+    12,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "coins": {
+    "budget": 60,
+    "lineGap": 9
+  },
+  "assists": {
+    "wideScale": 2,
+    "delay": 1.5,
+    "repeat": 0.6,
+    "manualYield": 2,
+    "stale": 10,
+    "staleFull": 4,
+    "steer": 0.45,
+    "look": 40,
+    "bend": 0.012,
+    "closing": 80,
+    "reach": 0.8,
+    "trail": 25,
+    "threat": 1.5
+  },
+  "course": {
+    "spacing": 3,
+    "back": 18,
+    "ahead": 30,
+    "continuity": 0.15,
+    "hysteresis": 0.2,
+    "slack": 10,
+    "defaultRunoff": 8,
+    "airSlack": 60,
+    "ceiling": 30,
+    "floor": 12,
+    "airCeiling": 300,
+    "lose": 25,
+    "checkpointSpacing": 80,
+    "minCheckpoints": 4,
+    "junction": 60,
+    "skew": 45,
+    "overlap": 3
+  },
+  "progress": {
+    "jump": 8,
+    "external": 0.5,
+    "carryGrace": 1.5,
+    "keepNear": 120,
+    "gainSlack": 10,
+    "lateCredit": 20,
+    "earlyCredit": 40,
+    "missedRecover": 4,
+    "lostRecover": 6,
+    "lostCity": 60,
+    "handover": 50,
+    "loopAfter": 2,
+    "forgive": 80
+  },
+  "overtake": {
+    "debounce": 0.25,
+    "instantWithin": 3,
+    "quietStart": 1
+  },
+  "wrongWay": {
+    "angleDeg": 120,
+    "clearDeg": 90,
+    "minSpeed": 3,
+    "delay": 1.5,
+    "recover": 8
+  },
+  "respawn": {
+    "step": 3,
+    "behind": 4,
+    "ahead": 14,
+    "lane": 2,
+    "search": 800,
+    "retryBack": 25
+  },
+  "estimate": {
+    "minSpeedFrac": 0.4,
+    "spacing": 0.01
+  }
+}

@@ -1,0 +1,896 @@
+{
+ "defaults": {
+  "racer": "mika",
+  "kart": "quayside",
+  "speedClass": "casual"
+ },
+ "stats": [
+  {
+   "id": "speed",
+   "label": "Speed"
+  },
+  {
+   "id": "acceleration",
+   "label": "Acceleration"
+  },
+  {
+   "id": "weight",
+   "label": "Weight"
+  },
+  {
+   "id": "handling",
+   "label": "Handling"
+  },
+  {
+   "id": "driftCharge",
+   "label": "Drift Charge"
+  }
+ ],
+ "terms": {
+  "driftBoost": "Drift Boost",
+  "startBoost": "Jump Start",
+  "stall": "Flooded",
+  "slipstream": "Slipstream",
+  "trick": "Trick",
+  "boostPad": "Surge Strip",
+  "glider": "Swiftwing",
+  "ghost": "Echo",
+  "rating": "Crest"
+ },
+ "racers": [
+  {
+   "id": "mika",
+   "name": "Mika",
+   "number": 1,
+   "kind": "animal",
+   "role": "Smooth-coated otter",
+   "home": "Kallang Basin and the bay",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6,
+    "weight": 5,
+    "handling": 5,
+    "driftCharge": 6
+   },
+   "blurb": "Balanced and forgiving",
+   "tagline": "First in the water, last to leave.",
+   "bio": "The league's unofficial captain. Sociable, quick to laugh and steadier on the final lap than anyone expects. She checks that every rival made it home before she celebrates.",
+   "color": "#0F8C8A",
+   "palette": {
+    "body": "#5E4331",
+    "primary": "#0F8C8A",
+    "secondary": "#C9B99A",
+    "accent": "#F4F1E8"
+   },
+   "favoredKarts": [
+    "quayside",
+    "tongkang",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "vela",
+   "name": "Vela",
+   "number": 7,
+   "kind": "animal",
+   "role": "Oriental pied hornbill",
+   "home": "Changi and Pulau Ubin",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5,
+    "weight": 5,
+    "handling": 7,
+    "driftCharge": 6
+   },
+   "blurb": "Precise cornering",
+   "tagline": "Reads a corner the way others read the news.",
+   "bio": "A meticulous tactician who sketches racing lines in a notebook. Dry humour, impeccable posture, and a cackle she cannot hold in when a plan works.",
+   "color": "#2F5BD0",
+   "palette": {
+    "body": "#1C1D20",
+    "primary": "#2F5BD0",
+    "secondary": "#EADFC0",
+    "accent": "#F2C14E"
+   },
+   "favoredKarts": [
+    "louvre",
+    "quayside"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "nadia",
+   "name": "Nadia",
+   "number": 12,
+   "kind": "human",
+   "role": "Marine engineer",
+   "home": "Tanjong Pagar",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 7,
+    "acceleration": 4,
+    "weight": 6,
+    "handling": 6,
+    "driftCharge": 5
+   },
+   "blurb": "Quick through fast corners",
+   "tagline": "Measures twice. Overtakes once.",
+   "bio": "A marine engineer who used to certify ferry hulls. Calm on the radio, allergic to wasted motion, and secretly keeps a spreadsheet of everyone's excuses.",
+   "color": "#1E9E5A",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#1E9E5A",
+    "secondary": "#E6E4DC",
+    "accent": "#2A2F33"
+   },
+   "favoredKarts": [
+    "channel-gt",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "dev",
+   "name": "Dev",
+   "number": 28,
+   "kind": "human",
+   "role": "Radio restorer",
+   "home": "Joo Chiat",
+   "weightClass": "light",
+   "stats": {
+    "speed": 3,
+    "acceleration": 8,
+    "weight": 3,
+    "handling": 7,
+    "driftCharge": 7
+   },
+   "blurb": "Explosive off the line",
+   "tagline": "If nobody saw it, did the drift happen?",
+   "bio": "Restores vintage radios by day and hosts karaoke by night. Generous, theatrical and convinced that style points are real. Lends his tools to anyone on the grid.",
+   "color": "#C2307E",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#C2307E",
+    "secondary": "#EFE3CC",
+    "accent": "#D9A93A"
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "lumi",
+   "name": "Lumi",
+   "number": 3,
+   "kind": "animal",
+   "role": "Sunda colugo",
+   "home": "Bukit Timah",
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 8,
+    "weight": 2,
+    "handling": 6,
+    "driftCharge": 8
+   },
+   "blurb": "Featherweight drift specialist",
+   "tagline": "Has never once looked down.",
+   "bio": "A soft-spoken night owl of the canopy who spends her days napping in the pit garage. Utterly fearless in the air and mildly alarmed by small talk.",
+   "color": "#C4303A",
+   "palette": {
+    "body": "#8A8C78",
+    "primary": "#C4303A",
+    "secondary": "#C9C3B0",
+    "accent": "#E8A33A"
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "kip",
+   "name": "Kip",
+   "number": 5,
+   "kind": "animal",
+   "role": "Red junglefowl",
+   "home": "Sin Ming and Pasir Ris",
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 7,
+    "weight": 3,
+    "handling": 8,
+    "driftCharge": 6
+   },
+   "blurb": "Nimble and eager",
+   "tagline": "Awake since five. Racing since six.",
+   "bio": "The grid's alarm clock and self-appointed commentator. Proud, punctual and endlessly optimistic, even from twelfth place. Guards the breakfast queue with great seriousness.",
+   "color": "#E0662A",
+   "palette": {
+    "body": "#C98A2E",
+    "primary": "#E0662A",
+    "secondary": "#1F4A3A",
+    "accent": "#C8282E"
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "quayside"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "shufen",
+   "name": "Shu Fen",
+   "number": 9,
+   "kind": "human",
+   "role": "Cycling coach",
+   "home": "Toa Payoh",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 6,
+    "acceleration": 5,
+    "weight": 6,
+    "handling": 4,
+    "driftCharge": 7
+   },
+   "blurb": "Carver of long, fast drifts",
+   "tagline": "Coaches juniors by day. Schools the grid by night.",
+   "bio": "A former track sprinter who now coaches a junior cycling club in her estate. Encourages everyone, then beats them to the first corner. Always has spare snacks in the van.",
+   "color": "#D9A21B",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#D9A21B",
+    "secondary": "#33363B",
+    "accent": "#F2EFE6"
+   },
+   "favoredKarts": [
+    "louvre",
+    "quayside",
+    "tongkang"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "boro",
+   "name": "Boro",
+   "number": 16,
+   "kind": "animal",
+   "role": "Sunda pangolin",
+   "home": "Central Catchment",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 8,
+    "acceleration": 4,
+    "weight": 8,
+    "handling": 3,
+    "driftCharge": 5
+   },
+   "blurb": "Heavy, fast on straights",
+   "tagline": "Slow to start. Very hard to stop.",
+   "bio": "The gentle elder of the paddock and its best mechanic. Speaks rarely, apologises to anyone he bumps, and has quietly rebuilt half the engines on the grid.",
+   "color": "#4AA8DE",
+   "palette": {
+    "body": "#8C6E4E",
+    "primary": "#4AA8DE",
+    "secondary": "#6B4A32",
+    "accent": "#C9A24A"
+   },
+   "favoredKarts": [
+    "channel-gt",
+    "hauler"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "brine",
+   "name": "Brine",
+   "number": 22,
+   "kind": "animal",
+   "role": "Orange mud crab",
+   "home": "Sungei Buloh",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 7,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 5,
+    "driftCharge": 4
+   },
+   "blurb": "Unmovable in a crowd",
+   "tagline": "Goes sideways on purpose. Mostly.",
+   "bio": "Harbourmaster emeritus and collector of other people's lost sunglasses. Grumbles about the tide, the traffic and the youth, then tows stranded rookies home.",
+   "color": "#7A4FC4",
+   "palette": {
+    "body": "#4A4430",
+    "primary": "#7A4FC4",
+    "secondary": "#22304A",
+    "accent": "#A8613A"
+   },
+   "favoredKarts": [
+    "hauler",
+    "tongkang"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "kilo",
+   "name": "Kilo",
+   "number": 40,
+   "kind": "automaton",
+   "role": "Dockyard hauler",
+   "home": "Keppel Harbour",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 8,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 4,
+    "driftCharge": 4
+   },
+   "blurb": "Top-end bruiser",
+   "tagline": "Rated for forty tonnes. Prefers one kart.",
+   "bio": "A retired shipyard loader who signed up after watching races through the dock fence for years. Earnest, rule-abiding and delighted by everything. He flashes an indicator before every overtake.",
+   "color": "#A6CF3A",
+   "palette": {
+    "body": "#59606A",
+    "primary": "#A6CF3A",
+    "secondary": "#DADDD8",
+    "accent": "#2B2F35"
+   },
+   "favoredKarts": [
+    "hauler",
+    "channel-gt"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "reserve_a",
+   "name": "Rani",
+   "number": 51,
+   "kind": "human",
+   "role": "League reserve",
+   "home": "",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 7,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 5,
+    "driftCharge": 4
+   },
+   "blurb": "Unmovable in a crowd",
+   "tagline": "",
+   "bio": "",
+   "color": "#C9CDD0",
+   "palette": {
+    "body": "#59606A",
+    "primary": "#C9CDD0",
+    "secondary": "#20262B",
+    "accent": "#FFB21E"
+   },
+   "favoredKarts": [
+    "hauler",
+    "tongkang"
+   ],
+   "reserve": true
+  },
+  {
+   "id": "reserve_b",
+   "name": "Jun Hao",
+   "number": 52,
+   "kind": "human",
+   "role": "League reserve",
+   "home": "",
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 7,
+    "weight": 3,
+    "handling": 8,
+    "driftCharge": 6
+   },
+   "blurb": "Nimble and eager",
+   "tagline": "",
+   "bio": "",
+   "color": "#7D878F",
+   "palette": {
+    "body": "#59606A",
+    "primary": "#20262B",
+    "secondary": "#C9CDD0",
+    "accent": "#FFB21E"
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "quayside"
+   ],
+   "reserve": true
+  }
+ ],
+ "karts": [
+  {
+   "id": "quayside",
+   "name": "Quayside",
+   "role": "all-rounder",
+   "statMods": {
+    "speed": 0,
+    "acceleration": 0,
+    "weight": 0,
+    "handling": 0,
+    "driftCharge": 0
+   },
+   "blurb": "Balanced in everything. The default kart.",
+   "design": "A compact club roadster inspired by harbour tenders: bulbous front wings, twin round headlamps, a chrome waistline and a cream deck over a body-colour hull.",
+   "paint": {
+    "primary": "#17707A",
+    "secondary": "#E9E1CF",
+    "trim": "#B8BCC0"
+   }
+  },
+  {
+   "id": "breezeblock",
+   "name": "Breezeblock",
+   "role": "lightweight",
+   "statMods": {
+    "speed": -1,
+    "acceleration": 2,
+    "weight": -2,
+    "handling": 0,
+    "driftCharge": 1
+   },
+   "blurb": "Featherweight with instant pickup.",
+   "design": "An open-frame buggy whose side and nose panels copy the geometric ventilation blocks of 1960s Singapore estates.",
+   "paint": {
+    "primary": "#E4E0D6",
+    "secondary": "#9CC43A",
+    "trim": "#8E959C"
+   }
+  },
+  {
+   "id": "channel-gt",
+   "name": "Channel GT",
+   "role": "top speed",
+   "statMods": {
+    "speed": 2,
+    "acceleration": -2,
+    "weight": 1,
+    "handling": -1,
+    "driftCharge": 0
+   },
+   "blurb": "Highest top speed; needs room.",
+   "design": "A low, long wedge drawn from fast patrol launches: split needle nose, deeply cut side channels and twin tail fins joined by a light bar.",
+   "paint": {
+    "primary": "#3B4048",
+    "secondary": "#2E7BE0",
+    "trim": "#15171A"
+   }
+  },
+  {
+   "id": "tongkang",
+   "name": "Tongkang",
+   "role": "momentum",
+   "statMods": {
+    "speed": 1,
+    "acceleration": -1,
+    "weight": 1,
+    "handling": 0,
+    "driftCharge": -1
+   },
+   "blurb": "Carries speed well once moving.",
+   "design": "A stylised river lighter (tongkang) on wheels: clinker-planked hull, raised blunt bow, painted rubbing strake and a short canvas-topped stern locker.",
+   "paint": {
+    "primary": "#8A5530",
+    "secondary": "#24503F",
+    "trim": "#C29A4B"
+   }
+  },
+  {
+   "id": "louvre",
+   "name": "Louvre",
+   "role": "handling",
+   "statMods": {
+    "speed": -1,
+    "acceleration": 1,
+    "weight": -1,
+    "handling": 2,
+    "driftCharge": -1
+   },
+   "blurb": "Turns tightest; made for shophouse lanes.",
+   "design": "A narrow-bodied sprinter with louvred vents in each side pod taken from shophouse shutters, and an arched roll hoop echoing a five-foot-way arcade.",
+   "paint": {
+    "primary": "#C0644A",
+    "secondary": "#8CC7AE",
+    "trim": "#EADFC8"
+   }
+  },
+  {
+   "id": "hauler",
+   "name": "Container Hauler",
+   "role": "heavyweight",
+   "statMods": {
+    "speed": 1,
+    "acceleration": -1,
+    "weight": 2,
+    "handling": -1,
+    "driftCharge": -1
+   },
+   "blurb": "Shoves through traffic.",
+   "design": "A stubby port tractor scaled down: corrugated container-steel body panels, corner castings, a girder roll hoop behind the cockpit and chunky tyres.",
+   "paint": {
+    "primary": "#C9962E",
+    "secondary": "#3A3D41",
+    "trim": "#E8E4DA"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "kopi_boost",
+   "family": "kopi_boost",
+   "name": "Kopi Dabao",
+   "role": "boost",
+   "set": "core",
+   "description": "One quick burst of speed.",
+   "color": "#B9804A",
+   "charges": 1
+  },
+  {
+   "id": "kopi_x3",
+   "family": "kopi_boost",
+   "name": "Kopi Carrier",
+   "role": "boost",
+   "set": "core",
+   "description": "One quick burst of speed.",
+   "color": "#B9804A",
+   "charges": 3
+  },
+  {
+   "id": "takraw_ball",
+   "family": "takraw_ball",
+   "name": "Takraw Ball",
+   "role": "straight_projectile",
+   "set": "core",
+   "description": "Fires straight and bounces off walls.",
+   "color": "#E2A93B",
+   "charges": 1
+  },
+  {
+   "id": "takraw_x3",
+   "family": "takraw_ball",
+   "name": "Takraw Trio",
+   "role": "straight_projectile",
+   "set": "core",
+   "description": "Fires straight and bounces off walls.",
+   "color": "#E2A93B",
+   "charges": 3
+  },
+  {
+   "id": "homing_kite",
+   "family": "homing_kite",
+   "name": "Chaser Kite",
+   "role": "homing_projectile",
+   "set": "core",
+   "description": "Chases the racer ahead.",
+   "color": "#E8499A",
+   "charges": 1
+  },
+  {
+   "id": "kite_x3",
+   "family": "homing_kite",
+   "name": "Kite Trio",
+   "role": "homing_projectile",
+   "set": "core",
+   "description": "Chases the racer ahead.",
+   "color": "#E8499A",
+   "charges": 3
+  },
+  {
+   "id": "durian_trap",
+   "family": "durian_trap",
+   "name": "Durian Drop",
+   "role": "trap",
+   "set": "core",
+   "description": "Drop it behind you to spin out rivals.",
+   "color": "#9BA83A",
+   "charges": 1
+  },
+  {
+   "id": "durian_x3",
+   "family": "durian_trap",
+   "name": "Durian Trio",
+   "role": "trap",
+   "set": "core",
+   "description": "Drop it behind you to spin out rivals.",
+   "color": "#9BA83A",
+   "charges": 3
+  },
+  {
+   "id": "sky_toll",
+   "family": "sky_toll",
+   "name": "Sky Toll",
+   "role": "leader_attack",
+   "set": "core",
+   "description": "Hunts down the race leader.",
+   "color": "#FF3B3B",
+   "charges": 1
+  },
+  {
+   "id": "showtime",
+   "family": "showtime",
+   "name": "Showtime",
+   "role": "invincibility",
+   "set": "core",
+   "description": "Unstoppable and faster for a while.",
+   "color": "#FFD27A",
+   "charges": 1
+  },
+  {
+   "id": "chope_lane",
+   "family": "chope_lane",
+   "name": "Chope Packet",
+   "role": "defense",
+   "set": "core",
+   "description": "Reserves your lane and blocks attacks.",
+   "color": "#6EC3F0",
+   "charges": 1
+  },
+  {
+   "id": "guli_tin",
+   "family": "guli_tin",
+   "name": "Guli Tin",
+   "role": "economy",
+   "set": "extra",
+   "description": "Gives 2 guli.",
+   "color": "#A9B4BC",
+   "charges": 1
+  },
+  {
+   "id": "ice_kacang",
+   "family": "ice_kacang",
+   "name": "Ice Kacang",
+   "role": "area_blast",
+   "set": "extra",
+   "description": "Lob it for a freezing burst.",
+   "color": "#3CC46A",
+   "charges": 1
+  },
+  {
+   "id": "tow_line",
+   "family": "tow_line",
+   "name": "Tow Line",
+   "role": "tether",
+   "set": "extra",
+   "description": "Hook a racer ahead and reel yourself in.",
+   "color": "#3D5BFF",
+   "charges": 1
+  }
+ ],
+ "coinCap": 10,
+ "driftLevels": [
+  {
+   "level": 1,
+   "name": "Spark",
+   "color": "#FFC233"
+  },
+  {
+   "level": 2,
+   "name": "Flare",
+   "color": "#FF3D7F"
+  },
+  {
+   "level": 3,
+   "name": "Surge",
+   "color": "#19E3C1"
+  }
+ ],
+ "modes": [
+  {
+   "id": "open_heat",
+   "mode": "race",
+   "name": "Open Heat",
+   "kind": "Single race",
+   "tagline": "One race against the full grid.",
+   "description": "Pick any track, set the pace and take on eleven rivals."
+  },
+  {
+   "id": "island_series",
+   "mode": "gp",
+   "name": "Island Series",
+   "kind": "Cup championship",
+   "tagline": "Points across a whole cup.",
+   "description": "Race every track in a cup. Points add up, and the top three take a trophy."
+  },
+  {
+   "id": "clock_run",
+   "mode": "timetrial",
+   "name": "Clock Run",
+   "kind": "Time trial",
+   "tagline": "Chase your best time.",
+   "description": "A clear track, three boosts and your best run racing beside you as an Echo."
+  },
+  {
+   "id": "lepak_cruise",
+   "mode": "freeroam",
+   "name": "Lepak Cruise",
+   "kind": "Free roam",
+   "tagline": "Take the long way round.",
+   "description": "Cruise the real city by kart, on foot or by MRT. Find tracks and Errands as you go."
+  },
+  {
+   "id": "last_train",
+   "mode": "knockout",
+   "name": "Last Train",
+   "kind": "Elimination",
+   "tagline": "Stay ahead of the cut.",
+   "description": "The back of the pack is out at every gate. Be the last one aboard."
+  }
+ ],
+ "speedClasses": [
+  {
+   "id": "relaxed",
+   "name": "Breeze",
+   "pips": 1,
+   "scale": 0.8,
+   "description": "Easy pace for learning the roads."
+  },
+  {
+   "id": "casual",
+   "name": "Brisk",
+   "pips": 2,
+   "scale": 0.9,
+   "description": "Lively, with room to recover."
+  },
+  {
+   "id": "standard",
+   "name": "Rush",
+   "pips": 3,
+   "scale": 1,
+   "description": "Full league speed. Clock Runs use this."
+  },
+  {
+   "id": "expert",
+   "name": "Squall",
+   "pips": 4,
+   "scale": 1.25,
+   "description": "Flat out. Brake in your drifts."
+  }
+ ],
+ "cups": [
+  {
+   "id": "rain_tree",
+   "name": "Rain Tree Cup",
+   "color": "#4E9A51"
+  },
+  {
+   "id": "monsoon",
+   "name": "Monsoon Cup",
+   "color": "#3F7FD9"
+  },
+  {
+   "id": "firefly",
+   "name": "Firefly Cup",
+   "color": "#C8D94A"
+  },
+  {
+   "id": "anchor",
+   "name": "Anchor Cup",
+   "color": "#C99A3E"
+  },
+  {
+   "id": "kingfisher",
+   "name": "Kingfisher Cup",
+   "color": "#1FA6C9"
+  },
+  {
+   "id": "equator",
+   "name": "Equator Cup",
+   "color": "#F2683C"
+  }
+ ],
+ "cupPlans": [
+  {
+   "cupId": "rain_tree",
+   "trackIds": [
+    "flyer_lights",
+    "bumboat_bend",
+    "canopy_afterglow",
+    "five_foot_dash"
+   ]
+  },
+  {
+   "cupId": "rain_tree",
+   "trackIds": [
+    "bumboat_bend",
+    "canning_climb",
+    "five_foot_dash"
+   ]
+  },
+  {
+   "cupId": "monsoon",
+   "trackIds": [
+    "canopy_afterglow",
+    "flyer_lights",
+    "skyline_leap"
+   ]
+  }
+ ],
+ "trackOrder": [
+  "bumboat_bend",
+  "canning_climb",
+  "five_foot_dash",
+  "flyer_lights",
+  "canopy_afterglow",
+  "skyline_leap"
+ ],
+ "tracks": [
+  {
+   "id": "flyer_lights",
+   "aliases": [
+    "marina-night",
+    "floodlight_bay"
+   ],
+   "name": "Under the Lights",
+   "area": "Marina Centre",
+   "concept": "Fast night circuit by the Singapore Flyer that breaks out onto the water",
+   "tagline": "Full throttle under the floodlights."
+  },
+  {
+   "id": "canopy_afterglow",
+   "aliases": [
+    "supertree-loop",
+    "canopy_run"
+   ],
+   "name": "Canopy Afterglow",
+   "area": "Gardens by the Bay",
+   "concept": "Flowing park loop at dusk with rail grinding",
+   "tagline": "Ride the rails as the grove lights up."
+  },
+  {
+   "id": "bumboat_bend",
+   "aliases": [
+    "river-run",
+    "quay_run"
+   ],
+   "name": "Bumboat Bend",
+   "area": "Singapore River",
+   "concept": "Switches between quay roads and the river",
+   "tagline": "Half road, half river, all spray."
+  },
+  {
+   "id": "five_foot_dash",
+   "aliases": [
+    "chinatown-sprint"
+   ],
+   "name": "Five-Foot Dash",
+   "area": "Chinatown and Telok Ayer",
+   "concept": "Tight technical streets with covered-walkway shortcuts",
+   "tagline": "Thread the shophouse lanes at full tilt."
+  },
+  {
+   "id": "canning_climb",
+   "aliases": [
+    "canning-hill"
+   ],
+   "name": "Canning Climb",
+   "area": "Fort Canning",
+   "concept": "Morning climb and descent around the hill",
+   "tagline": "A long way up and a quick way down."
+  },
+  {
+   "id": "skyline_leap",
+   "aliases": [
+    "skyline-glide"
+   ],
+   "name": "Skyline Leap",
+   "area": "Tanjong Pagar to Marina Bay",
+   "concept": "One-way finale with a rooftop launch and a long glide",
+   "tagline": "One shot across downtown, with a leap over the bay."
+  }
+ ]
+}

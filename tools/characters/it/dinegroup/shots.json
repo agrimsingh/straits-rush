@@ -1,0 +1,479 @@
+{
+ "track": "chinatown-sprint",
+ "defaultTime": 12.5,
+ "shots": [
+  {
+   "id": "dine-boat-quay",
+   "title": "Boat Quay riverside terrace at lunch",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -398.6,
+    5.7,
+    -531.5
+   ],
+   "at": [
+    -394.5,
+    4.9,
+    -545
+   ],
+   "fov": 55,
+   "hfov": 85.6,
+   "inshade": true,
+   "ref": "commons-109954209",
+   "refs": [
+    "commons-109954209",
+    "commons-109954223"
+   ]
+  },
+  {
+   "id": "quay-north",
+   "title": "Boat Quay terrace from its north end",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -397.5,
+    5.7,
+    -572
+   ],
+   "at": [
+    -394.5,
+    4.9,
+    -560
+   ],
+   "fov": 55,
+   "inshade": true,
+   "ref": "commons-109954209",
+   "refs": [
+    "commons-109954209",
+    "commons-109954223"
+   ]
+  },
+  {
+   "id": "dine-lau-pa-sat",
+   "title": "Lau Pa Sat hall at lunch",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -278.99,
+    5.6,
+    259.33
+   ],
+   "at": [
+    -287.65,
+    4.8,
+    254.33
+   ],
+   "fov": 60,
+   "hfov": 91.5,
+   "inshade": true,
+   "ref": "commons-79025712",
+   "refs": [
+    "commons-182788639",
+    "commons-79025712"
+   ]
+  },
+  {
+   "id": "lps-south",
+   "title": "Lau Pa Sat tables facing the kiosk",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -293,
+    5.7,
+    280.36
+   ],
+   "at": [
+    -295.41,
+    4.9,
+    270.65
+   ],
+   "fov": 55,
+   "inshade": true,
+   "ref": "commons-183733728",
+   "refs": [
+    "commons-183733728",
+    "commons-79025712"
+   ]
+  },
+  {
+   "id": "lps-evening",
+   "title": "Lau Pa Sat tables in the evening",
+   "time": 20.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -295.5,
+    5.7,
+    253.64
+   ],
+   "at": [
+    -285.5,
+    4.9,
+    253.95
+   ],
+   "fov": 55,
+   "ref": "commons-156456006",
+   "refs": [
+    "commons-156456006",
+    "commons-172200857"
+   ]
+  },
+  {
+   "id": "dine-maxwell",
+   "title": "Maxwell Food Centre central aisle",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "indoor",
+   "eye": [
+    -941.71,
+    5.9,
+    268.8
+   ],
+   "at": [
+    -915.31,
+    5.6,
+    298.85
+   ],
+   "fov": 60,
+   "hfov": 91.5,
+   "place": "maxwell",
+   "inshade": true,
+   "ref": "commons-148539392",
+   "refs": [
+    "commons-148539392",
+    "commons-25583024"
+   ]
+  },
+  {
+   "id": "maxwell-return",
+   "title": "Maxwell tables looking back up the aisle",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "indoor",
+   "eye": [
+    -920.41,
+    5.9,
+    292.33
+   ],
+   "at": [
+    -929.3,
+    5.1,
+    287.76
+   ],
+   "fov": 55,
+   "place": "maxwell",
+   "inshade": true,
+   "ref": "commons-174896886",
+   "refs": [
+    "commons-174896886",
+    "commons-149332375"
+   ],
+   "wait": 6
+  },
+  {
+   "id": "dine-smith-street",
+   "title": "Smith Street five-foot way diners at dusk",
+   "track": "chinatown-sprint",
+   "time": 19.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -950.55,
+    5.6,
+    98.76
+   ],
+   "at": [
+    -955.11,
+    5.02,
+    101.01
+   ],
+   "fov": 55,
+   "hfov": 85.6,
+   "s": 714,
+   "teleport": 714,
+   "ref": "commons-45047773",
+   "refs": [
+    "commons-45047773",
+    "commons-54582949"
+   ]
+  },
+  {
+   "id": "lps-north",
+   "time": 12.5,
+   "eye": [
+    -282.31,
+    5.65,
+    264.51
+   ],
+   "at": [
+    -283.54,
+    4.7,
+    257.9
+   ],
+   "fov": 55,
+   "kind": "view",
+   "title": "Lau Pa Sat tables north of the kiosk",
+   "inshade": true,
+   "weather": "clear"
+  },
+  {
+   "id": "quay-mid",
+   "title": "Boat Quay tables along the river",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -396.5,
+    5.7,
+    -548
+   ],
+   "at": [
+    -393.5,
+    4.9,
+    -560
+   ],
+   "fov": 55,
+   "inshade": true,
+   "ref": "commons-109954223",
+   "refs": [
+    "commons-109954223",
+    "commons-109954209"
+   ]
+  },
+  {
+   "id": "lps-west",
+   "title": "Lau Pa Sat tables beside the kiosk",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -296.5,
+    5.7,
+    252.14
+   ],
+   "at": [
+    -282.07,
+    4.9,
+    258.34
+   ],
+   "fov": 55,
+   "inshade": true,
+   "ref": "commons-148503559",
+   "refs": [
+    "commons-148503559",
+    "commons-182788639"
+   ]
+  },
+  {
+   "id": "maxwell-near",
+   "title": "Close view of a Maxwell table",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "indoor",
+   "eye": [
+    -937.75,
+    5.9,
+    273.31
+   ],
+   "at": [
+    -928.72,
+    5.1,
+    276.01
+   ],
+   "fov": 55,
+   "place": "maxwell",
+   "inshade": true,
+   "ref": "commons-109954341",
+   "refs": [
+    "commons-109954341",
+    "commons-149332377"
+   ]
+  },
+  {
+   "id": "maxwell-mid",
+   "title": "Maxwell aisle at lunch",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "indoor",
+   "eye": [
+    -925.87,
+    5.9,
+    286.82
+   ],
+   "at": [
+    -916.84,
+    5.1,
+    289.53
+   ],
+   "fov": 55,
+   "place": "maxwell",
+   "inshade": true,
+   "ref": "commons-149332373",
+   "refs": [
+    "commons-149332373",
+    "commons-149332366"
+   ]
+  },
+  {
+   "id": "lps-inner",
+   "time": 12.5,
+   "eye": [
+    -304.58,
+    5.65,
+    270.22
+   ],
+   "at": [
+    -294.0,
+    4.9,
+    267.32
+   ],
+   "fov": 58,
+   "kind": "view",
+   "title": "Lau Pa Sat seating west of the kiosk",
+   "inshade": true,
+   "weather": "clear"
+  },
+  {
+   "id": "lps-ring",
+   "time": 12.5,
+   "eye": [
+    -287.29,
+    5.65,
+    246.8
+   ],
+   "at": [
+    -281.05,
+    4.9,
+    257.67
+   ],
+   "fov": 58,
+   "kind": "view",
+   "title": "Lau Pa Sat north seating from the west",
+   "inshade": true,
+   "weather": "clear"
+  },
+  {
+   "id": "mx-west2",
+   "time": 12.5,
+   "eye": [
+    -950.42,
+    5.9,
+    281.78
+   ],
+   "at": [
+    -940.72,
+    5.3,
+    291.9
+   ],
+   "fov": 58,
+   "kind": "indoor",
+   "place": "maxwell",
+   "title": "Maxwell west aisle at lunch",
+   "inshade": true,
+   "weather": "clear"
+  },
+  {
+   "id": "mx-long",
+   "time": 12.5,
+   "eye": [
+    -927.19,
+    5.9,
+    285.33
+   ],
+   "at": [
+    -936.81,
+    5.3,
+    275.14
+   ],
+   "fov": 58,
+   "kind": "indoor",
+   "place": "maxwell",
+   "title": "Maxwell central aisle looking north",
+   "inshade": true,
+   "weather": "clear"
+  },
+  {
+   "id": "lps-kiosk",
+   "title": "Lau Pa Sat tables facing the kiosk",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -303.5,
+    5.65,
+    257.5
+   ],
+   "at": [
+    -294.26,
+    4.9,
+    261.33
+   ],
+   "fov": 58,
+   "inshade": true
+  },
+  {
+   "id": "lps-corner",
+   "title": "Lau Pa Sat corner seating at lunch",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "view",
+   "eye": [
+    -289.5,
+    5.65,
+    256.5
+   ],
+   "at": [
+    -293.33,
+    4.9,
+    247.26
+   ],
+   "fov": 58,
+   "inshade": true
+  },
+  {
+   "id": "mx-counters",
+   "title": "Maxwell tables along the counters",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "indoor",
+   "eye": [
+    -931.66,
+    5.9,
+    256.18
+   ],
+   "at": [
+    -931.66,
+    5.15,
+    266.18
+   ],
+   "fov": 58,
+   "inshade": true,
+   "place": "maxwell"
+  },
+  {
+   "id": "mx-aisle",
+   "title": "Maxwell aisle at lunch",
+   "time": 12.5,
+   "weather": "clear",
+   "kind": "indoor",
+   "eye": [
+    -935.16,
+    5.9,
+    302.18
+   ],
+   "at": [
+    -935.16,
+    5.15,
+    292.18
+   ],
+   "fov": 58,
+   "inshade": true,
+   "place": "maxwell"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "id": "stingers",
+ "metrics": {
+  "music/stinger-intro.mp3": {
+   "dur": 3.078,
+   "lufs": -17.6,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -5.38,
+   "crest": 15.5,
+   "clipped": 0,
+   "dc": -9e-05,
+   "centroid": 625,
+   "flatness": 0.0717,
+   "corr": 0.74,
+   "bands": {
+    "sub": -9.3,
+    "low": -3.5,
+    "lowmid": -9.0,
+    "mid": -5.9,
+    "highmid": -13.7,
+    "high": -19.2
+   }
+  },
+  "music/stinger-finalLap.mp3": {
+   "dur": 3.498,
+   "lufs": -17.7,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -6.58,
+   "crest": 14.6,
+   "clipped": 0,
+   "dc": -4e-05,
+   "centroid": 648,
+   "flatness": 0.0877,
+   "corr": 0.69,
+   "bands": {
+    "sub": -6.2,
+    "low": -4.6,
+    "lowmid": -11.1,
+    "mid": -5.5,
+    "highmid": -14.2,
+    "high": -18.2
+   }
+  },
+  "music/stinger-finishWin.mp3": {
+   "dur": 6.702,
+   "lufs": -17.3,
+   "lufsMaxM": -16.0,
+   "lra": 1.4,
+   "truePeak": -6.13,
+   "crest": 13.9,
+   "clipped": 0,
+   "dc": -0.0,
+   "centroid": 769,
+   "flatness": 0.1106,
+   "corr": 0.73,
+   "bands": {
+    "sub": -7.7,
+    "low": -4.3,
+    "lowmid": -11.0,
+    "mid": -4.9,
+    "highmid": -14.3,
+    "high": -16.4
+   }
+  },
+  "music/stinger-finishMid.mp3": {
+   "dur": 5.826,
+   "lufs": -17.9,
+   "lufsMaxM": -16.0,
+   "lra": 0.9,
+   "truePeak": -5.88,
+   "crest": 14.7,
+   "clipped": 0,
+   "dc": -2e-05,
+   "centroid": 353,
+   "flatness": 0.0255,
+   "corr": 0.78,
+   "bands": {
+    "sub": -6.1,
+    "low": -4.8,
+    "lowmid": -5.9,
+    "mid": -8.3,
+    "highmid": -18.3,
+    "high": -27.7
+   }
+  },
+  "music/stinger-finishLow.mp3": {
+   "dur": 5.466,
+   "lufs": -17.8,
+   "lufsMaxM": -16.0,
+   "lra": 1.0,
+   "truePeak": -6.15,
+   "crest": 14.4,
+   "clipped": 0,
+   "dc": 2e-05,
+   "centroid": 399,
+   "flatness": 0.0126,
+   "corr": 0.74,
+   "bands": {
+    "sub": -8.0,
+    "low": -3.6,
+    "lowmid": -7.1,
+    "mid": -7.4,
+    "highmid": -16.1,
+    "high": -29.4
+   }
+  },
+  "music/stinger-record.mp3": {
+   "dur": 3.757,
+   "lufs": -17.9,
+   "lufsMaxM": -16.0,
+   "lra": 0.5,
+   "truePeak": -6.66,
+   "crest": 15.3,
+   "clipped": 0,
+   "dc": -3e-05,
+   "centroid": 727,
+   "flatness": 0.091,
+   "corr": 0.63,
+   "bands": {
+    "sub": -6.7,
+    "low": -5.2,
+    "lowmid": -10.1,
+    "mid": -4.8,
+    "highmid": -14.0,
+    "high": -17.6
+   }
+  },
+  "music/stinger-cupWin.mp3": {
+   "dur": 8.877,
+   "lufs": -17.5,
+   "lufsMaxM": -16.0,
+   "lra": 1.6,
+   "truePeak": -6.32,
+   "crest": 14.5,
+   "clipped": 0,
+   "dc": -3e-05,
+   "centroid": 760,
+   "flatness": 0.12,
+   "corr": 0.68,
+   "bands": {
+    "sub": -6.9,
+    "low": -4.5,
+    "lowmid": -10.6,
+    "mid": -5.3,
+    "highmid": -14.5,
+    "high": -15.9
+   }
+  }
+ },
+ "stingers": {
+  "intro": {
+   "file": "music/stinger-intro.mp3",
+   "dur": 3.0779
+  },
+  "finalLap": {
+   "file": "music/stinger-finalLap.mp3",
+   "dur": 3.4985
+  },
+  "finishWin": {
+   "file": "music/stinger-finishWin.mp3",
+   "dur": 6.7023
+  },
+  "finishMid": {
+   "file": "music/stinger-finishMid.mp3",
+   "dur": 5.8263
+  },
+  "finishLow": {
+   "file": "music/stinger-finishLow.mp3",
+   "dur": 5.4655
+  },
+  "record": {
+   "file": "music/stinger-record.mp3",
+   "dur": 3.7575
+  },
+  "cupWin": {
+   "file": "music/stinger-cupWin.mp3",
+   "dur": 8.8773
+  }
+ },
+ "sets": [
+  "agtr",
+  "bass",
+  "crash",
+  "crash2",
+  "flt_stac",
+  "flt_sus",
+  "fmpiano",
+  "frame_hi",
+  "frame_lo",
+  "gong_tuned",
+  "hat",
+  "kick",
+  "marimba",
+  "mute",
+  "snare",
+  "stick",
+  "tbn_stac",
+  "tbn_sus",
+  "timp",
+  "tom_mid",
+  "tpt_stac",
+  "tpt_sus",
+  "tsx_nv",
+  "tsx_stac",
+  "tsx_sus",
+  "vc_spic",
+  "vc_sus",
+  "vibes",
+  "vln_spic",
+  "vln_sus"
+ ]
+}

@@ -1,0 +1,3 @@
+# Night crowds outside Marina Bay
+
+The people out at night on Boat Quay and Clarke Quay, in Chinatown, around Lau Pa Sat and in Gardens by the Bay (`src/characters/it/nightwalk/`, `tools/characters/it/nightwalk/`) are fictional adults. Their textures come from AI-generated turnaround sheets made from text-only prompts, some with a close-up head sheet generated from the same person's turnaround. 26 were generated for this set and the rest are reused from the earlier generated promenade and trackside libraries. Each sheet's prompt is recorded with its source. The meshes are fitted to those sheets, and the poses, props and motion were built for this game.

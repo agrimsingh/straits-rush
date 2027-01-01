@@ -1,0 +1,2 @@
+# Keep game assets byte for byte on every platform.
+public/__cursor/assets/** -text

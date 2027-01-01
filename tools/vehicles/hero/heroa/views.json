@@ -1,0 +1,10 @@
+{
+  "kart-rear": {"query": "racer=none", "cam": [150, 20, 3.0, 0.35], "ref": "club-roadster/commons-28416822", "crop": [0.15, 0.3, 0.85, 0.85], "refCrop": [0.05, 0.05, 0.95, 0.85]},
+  "kart-front": {"query": "racer=none", "cam": [50, 18, 3.0, 0.4], "ref": "club-roadster/commons-152980320", "crop": [0.15, 0.3, 0.85, 0.85], "refCrop": [0.05, 0.15, 0.95, 0.95]},
+  "kart-tail": {"query": "racer=none", "cam": [170, 12, 1.8, 0.36, 32, 0, 0.9], "ref": "club-roadster/commons-12695703", "crop": [0.15, 0.25, 0.85, 0.8], "refCrop": [0.08, 0.02, 0.98, 0.87]},
+  "tyre": {"query": "racer=none", "cam": [150, 12, 1.4, 0.26, 32, 0.62, 0.62], "ref": "used-tyre/commons-95794732", "crop": [0.35, 0.15, 0.65, 0.85], "refCrop": [0.05, 0.1, 0.95, 0.9]},
+  "kart-night": {"query": "racer=none&light=night", "cam": [165, 16, 2.8, 0.4], "ref": "night-tail-lamp/commons-5468140", "crop": [0.15, 0.3, 0.85, 0.85], "refCrop": [0.1, 0.15, 0.9, 0.9]},
+  "filler": {"query": "racer=none", "cam": [140, 35, 1.3, 0.57, 30, 0.04, 0.85], "ref": "club-roadster/commons-12695703", "crop": [0.2, 0.2, 0.8, 0.8], "refCrop": [0.08, 0.02, 0.98, 0.87]},
+  "headlamp": {"query": "racer=none", "cam": [25, 10, 1.4, 0.42, 32, 0.25, -0.9], "ref": "club-roadster/commons-152980320", "crop": [0.2, 0.2, 0.8, 0.8], "refCrop": [0.05, 0.15, 0.95, 0.95]},
+  "unseen": {"query": "racer=mika", "cam": [215, 22, 3.4, 0.5], "ref": "club-roadster/commons-35674833", "crop": [0.15, 0.3, 0.85, 0.85], "refCrop": [0.1, 0.15, 0.95, 0.85]}
+}

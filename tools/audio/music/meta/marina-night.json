@@ -1,0 +1,194 @@
+{
+ "id": "marina-night",
+ "metrics": {
+  "music/marina-night.mp3": {
+   "dur": 83.878,
+   "lufs": -16.0,
+   "lufsMaxM": -11.9,
+   "lra": 4.2,
+   "truePeak": -2.26,
+   "crest": 15.8,
+   "clipped": 0,
+   "dc": -0.0,
+   "centroid": 723,
+   "flatness": 0.1618,
+   "corr": 0.74,
+   "bands": {
+    "sub": -7.3,
+    "low": -3.9,
+    "lowmid": -8.6,
+    "mid": -7.0,
+    "highmid": -14.0,
+    "high": -15.2
+   },
+   "seam": 0.19
+  },
+  "music/marina-night-final.mp3": {
+   "dur": 75.205,
+   "lufs": -16.0,
+   "lufsMaxM": -13.1,
+   "lra": 2.4,
+   "truePeak": -3.41,
+   "crest": 14.6,
+   "clipped": 0,
+   "dc": -1e-05,
+   "centroid": 805,
+   "flatness": 0.1949,
+   "corr": 0.78,
+   "bands": {
+    "sub": -6.3,
+    "low": -4.0,
+    "lowmid": -9.2,
+    "mid": -7.9,
+    "highmid": -14.2,
+    "high": -14.0
+   },
+   "seam": 0.85
+  },
+  "music/marina-night-overlay.mp3": {
+   "dur": 7.357,
+   "lufs": -22.9,
+   "lufsMaxM": -21.8,
+   "lra": 0.2,
+   "truePeak": -9.41,
+   "crest": 16.1,
+   "clipped": 0,
+   "dc": -0.0,
+   "centroid": 3013,
+   "flatness": 0.2911,
+   "corr": 0.76,
+   "bands": {
+    "sub": -50.8,
+    "low": -31.3,
+    "lowmid": -5.8,
+    "mid": -3.7,
+    "highmid": -9.3,
+    "high": -7.3
+   },
+   "seam": 0.3
+  },
+  "music/marina-night-intro.mp3": {
+   "dur": 3.073,
+   "lufs": -17.7,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -5.17,
+   "crest": 15.2,
+   "clipped": 0,
+   "dc": -6e-05,
+   "centroid": 583,
+   "flatness": 0.0681,
+   "corr": 0.63,
+   "bands": {
+    "sub": -8.5,
+    "low": -3.7,
+    "lowmid": -9.8,
+    "mid": -5.6,
+    "highmid": -13.7,
+    "high": -20.2
+   }
+  },
+  "music/marina-night-finalLap.mp3": {
+   "dur": 3.476,
+   "lufs": -17.5,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -6.21,
+   "crest": 15.7,
+   "clipped": 0,
+   "dc": -2e-05,
+   "centroid": 705,
+   "flatness": 0.0951,
+   "corr": 0.72,
+   "bands": {
+    "sub": -9.6,
+    "low": -3.5,
+    "lowmid": -10.2,
+    "mid": -5.4,
+    "highmid": -13.6,
+    "high": -17.5
+   }
+  }
+ },
+ "def": {
+  "main": {
+   "file": "music/marina-night.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 83.678271,
+   "dur": 83.478271
+  },
+  "final": {
+   "file": "music/marina-night-final.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 75.005188,
+   "dur": 74.805188
+  },
+  "overlay": {
+   "file": "music/marina-night-overlay.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 7.156521,
+   "dur": 6.956521
+  },
+  "bpm": 138,
+  "finalBpm": 154,
+  "beatsPerBar": 4,
+  "key": 62,
+  "finalKey": 64,
+  "scale": "dorian",
+  "gain": -4.0,
+  "mood": "night",
+  "stingers": {
+   "intro": {
+    "file": "music/marina-night-intro.mp3",
+    "dur": 3.0726
+   },
+   "finalLap": {
+    "file": "music/marina-night-finalLap.mp3",
+    "dur": 3.4762
+   }
+  }
+ },
+ "sets": [
+  "bass",
+  "clap",
+  "clave",
+  "crash",
+  "crash2",
+  "flt_stac",
+  "flt_sus",
+  "fmpiano",
+  "frame_hi",
+  "frame_lo",
+  "frame_mute",
+  "gong_tuned",
+  "gtr",
+  "hat",
+  "kick",
+  "marimba",
+  "mute",
+  "ohat",
+  "rimshot",
+  "shaker",
+  "snare",
+  "stick",
+  "tbn_stac",
+  "tbn_sus",
+  "tom_hi",
+  "tom_lo",
+  "tom_mid",
+  "tpt_stac",
+  "tpt_sus",
+  "tri",
+  "tsx_nv",
+  "tsx_stac",
+  "tsx_sus",
+  "vc_spic",
+  "vc_sus",
+  "vibes",
+  "vln_spic",
+  "vln_sus",
+  "wood",
+  "zither",
+  "zither_vib"
+ ]
+}

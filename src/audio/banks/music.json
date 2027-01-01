@@ -1,0 +1,276 @@
+{
+ "music": {
+  "chinatown-sprint": {
+   "main": {
+    "file": "music/chinatown-sprint.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 71.551354,
+    "dur": 71.351354
+   },
+   "final": {
+    "file": "music/chinatown-sprint-final.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 64.985271,
+    "dur": 64.785271
+   },
+   "overlay": {
+    "file": "music/chinatown-sprint-overlay.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 6.686479,
+    "dur": 6.486479
+   },
+   "bpm": 148,
+   "finalBpm": 163,
+   "beatsPerBar": 4,
+   "key": 66,
+   "finalKey": 67,
+   "scale": "minor",
+   "gain": -4.0,
+   "mood": "heritage",
+   "stingers": {
+    "intro": {
+     "file": "music/chinatown-sprint-intro.mp3",
+     "dur": 3.0771
+    },
+    "finalLap": {
+     "file": "music/chinatown-sprint-finalLap.mp3",
+     "dur": 3.4764
+    }
+   }
+  },
+  "greybox": {
+   "main": {
+    "file": "music/greybox.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 45.2,
+    "dur": 45.0
+   },
+   "bpm": 128,
+   "beatsPerBar": 4,
+   "key": 60,
+   "scale": "dorian",
+   "gain": -4.0
+  },
+  "marina-night": {
+   "main": {
+    "file": "music/marina-night.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 83.678271,
+    "dur": 83.478271
+   },
+   "final": {
+    "file": "music/marina-night-final.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 75.005188,
+    "dur": 74.805188
+   },
+   "overlay": {
+    "file": "music/marina-night-overlay.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 7.156521,
+    "dur": 6.956521
+   },
+   "bpm": 138,
+   "finalBpm": 154,
+   "beatsPerBar": 4,
+   "key": 62,
+   "finalKey": 64,
+   "scale": "dorian",
+   "gain": -4.0,
+   "mood": "night",
+   "stingers": {
+    "intro": {
+     "file": "music/marina-night-intro.mp3",
+     "dur": 3.0726
+    },
+    "finalLap": {
+     "file": "music/marina-night-finalLap.mp3",
+     "dur": 3.4762
+    }
+   }
+  },
+  "menu": {
+   "main": {
+    "file": "music/menu.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 70.443896,
+    "dur": 70.243896
+   },
+   "bpm": 123,
+   "beatsPerBar": 4,
+   "key": 57,
+   "scale": "major",
+   "gain": -4.0
+  },
+  "results": {
+   "main": {
+    "file": "music/results.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 53.533333,
+    "dur": 53.333333
+   },
+   "bpm": 108,
+   "beatsPerBar": 4,
+   "key": 57,
+   "scale": "major",
+   "gain": -4.0
+  },
+  "river-run": {
+   "main": {
+    "file": "music/river-run.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 71.185917,
+    "dur": 70.985917
+   },
+   "final": {
+    "file": "music/river-run-final.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 64.815375,
+    "dur": 64.615375
+   },
+   "overlay": {
+    "file": "music/river-run-overlay.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 6.960562,
+    "dur": 6.760562
+   },
+   "bpm": 142,
+   "finalBpm": 156,
+   "beatsPerBar": 4,
+   "key": 55,
+   "finalKey": 56,
+   "scale": "mixolydian",
+   "gain": -4.0,
+   "mood": "river",
+   "stingers": {
+    "intro": {
+     "file": "music/river-run-intro.mp3",
+     "dur": 3.0362
+    },
+    "finalLap": {
+     "file": "music/river-run-finalLap.mp3",
+     "dur": 3.5975
+    }
+   }
+  },
+  "roam": {
+   "main": {
+    "file": "music/roam.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 94.317646,
+    "dur": 94.117646
+   },
+   "bpm": 102,
+   "beatsPerBar": 4,
+   "key": 63,
+   "scale": "major",
+   "gain": -4.0
+  },
+  "skyline-glide": {
+   "main": {
+    "file": "music/skyline-glide.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 84.905875,
+    "dur": 84.705875
+   },
+   "final": {
+    "file": "music/skyline-glide-final.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 75.989479,
+    "dur": 75.789479
+   },
+   "overlay": {
+    "file": "music/skyline-glide-overlay.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 7.258833,
+    "dur": 7.058833
+   },
+   "bpm": 136,
+   "finalBpm": 152,
+   "beatsPerBar": 4,
+   "key": 59,
+   "finalKey": 61,
+   "scale": "major",
+   "gain": -4.0,
+   "mood": "skyline",
+   "stingers": {
+    "intro": {
+     "file": "music/skyline-glide-intro.mp3",
+     "dur": 3.0926
+    },
+    "finalLap": {
+     "file": "music/skyline-glide-finalLap.mp3",
+     "dur": 3.7434
+    }
+   }
+  },
+  "supertree-loop": {
+   "main": {
+    "file": "music/supertree-loop.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 81.430771,
+    "dur": 81.230771
+   },
+   "final": {
+    "file": "music/supertree-loop-final.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 74.046146,
+    "dur": 73.846146
+   },
+   "overlay": {
+    "file": "music/supertree-loop-overlay.mp3",
+    "loopStart": 0.2,
+    "loopEnd": 7.584625,
+    "dur": 7.384625
+   },
+   "bpm": 130,
+   "finalBpm": 143,
+   "beatsPerBar": 4,
+   "key": 58,
+   "finalKey": 60,
+   "scale": "major",
+   "gain": -4.0,
+   "mood": "garden",
+   "stingers": {
+    "intro": {
+     "file": "music/supertree-loop-intro.mp3",
+     "dur": 3.0799
+    },
+    "finalLap": {
+     "file": "music/supertree-loop-finalLap.mp3",
+     "dur": 3.7232
+    }
+   }
+  }
+ },
+ "stingers": {
+  "intro": {
+   "file": "music/stinger-intro.mp3",
+   "dur": 3.0779
+  },
+  "finalLap": {
+   "file": "music/stinger-finalLap.mp3",
+   "dur": 3.4985
+  },
+  "finishWin": {
+   "file": "music/stinger-finishWin.mp3",
+   "dur": 6.7023
+  },
+  "finishMid": {
+   "file": "music/stinger-finishMid.mp3",
+   "dur": 5.8263
+  },
+  "finishLow": {
+   "file": "music/stinger-finishLow.mp3",
+   "dur": 5.4655
+  },
+  "record": {
+   "file": "music/stinger-record.mp3",
+   "dur": 3.7575
+  },
+  "cupWin": {
+   "file": "music/stinger-cupWin.mp3",
+   "dur": 8.8773
+  }
+ }
+}

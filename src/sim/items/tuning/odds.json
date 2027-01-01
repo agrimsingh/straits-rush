@@ -1,0 +1,41 @@
+{
+  "core": {
+    "kopi_boost": [0, 28, 34, 32, 35, 40, 47, 52, 59, 58, 62, 60],
+    "durian_trap": [44, 12, 9, 8, 6, 4, 0, 0, 0, 0, 0, 0],
+    "takraw_ball": [38, 16, 16, 14, 11, 8, 6, 3, 0, 0, 0, 0],
+    "homing_kite": [0, 36, 30, 27, 24, 21, 17, 13, 9, 6, 0, 0],
+    "chope_lane": [18, 8, 8, 6, 5, 4, 3, 2, 0, 0, 0, 0],
+    "sky_toll": [0, 0, 3, 8, 10, 10, 9, 8, 6, 4, 0, 0],
+    "showtime": [0, 0, 0, 5, 9, 13, 18, 22, 26, 32, 38, 40]
+  },
+  "full": {
+    "guli_tin": [32, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "durian_trap": [22, 8, 6, 5, 4, 3, 2, 0, 0, 0, 0, 0],
+    "takraw_ball": [20, 12, 12, 11, 9, 8, 6, 4, 2, 0, 0, 0],
+    "chope_lane": [20, 8, 8, 8, 8, 7, 6, 5, 4, 3, 2, 0],
+    "homing_kite": [0, 35, 31, 32, 29, 26, 22, 18, 13, 10, 0, 0],
+    "kopi_boost": [6, 24, 21, 14, 12, 10, 8, 6, 5, 3, 6, 4],
+    "durian_x3": [0, 0, 2, 3, 2, 2, 1, 0, 0, 0, 0, 0],
+    "takraw_x3": [0, 0, 3, 4, 4, 4, 3, 2, 0, 0, 0, 0],
+    "ice_kacang": [0, 0, 5, 7, 7, 7, 6, 5, 3, 2, 0, 0],
+    "tow_line": [0, 4, 5, 6, 6, 6, 6, 6, 6, 5, 4, 3],
+    "kite_x3": [0, 0, 2, 4, 6, 7, 8, 8, 8, 7, 5, 4],
+    "kopi_x3": [0, 3, 0, 2, 8, 13, 22, 33, 42, 51, 61, 65],
+    "sky_toll": [0, 0, 2, 4, 5, 5, 5, 4, 3, 0, 0, 0],
+    "showtime": [0, 0, 0, 0, 0, 2, 5, 9, 14, 19, 22, 24]
+  },
+  "movement": {"kopi_boost": 55, "kopi_x3": 25, "guli_tin": 10, "showtime": 10},
+  "limits": {
+    "sky_toll": {"from": 22, "maxLive": 1, "cooldown": 45, "perRace": 3, "placeFrom": 3, "placeTo": 10},
+    "kite_x3": {"from": 15, "maxLive": 3},
+    "ice_kacang": {"from": 20, "maxLive": 3},
+    "showtime": {"from": 20, "maxLive": 2, "cooldown": 7, "coreMaxLive": 3},
+    "tow_line": {"from": 15, "maxLive": 3},
+    "takraw_x3": {"maxLive": 2},
+    "durian_x3": {"maxLive": 2}
+  },
+  "doubles": ["kopi_boost", "durian_trap", "takraw_ball", "homing_kite"],
+  "attackTrios": ["takraw_x3", "kite_x3", "durian_x3"],
+  "weak": ["guli_tin", "durian_trap"],
+  "defensive": ["durian_trap", "takraw_ball", "chope_lane"]
+}

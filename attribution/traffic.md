@@ -1,0 +1,146 @@
+# Traffic
+
+- Road network, bus route paths, water outlines, piers, bridges and jetties: © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright
+- Contains information from LTA DataMall transport and geospatial datasets (bus stops, routes, services, arrivals, passenger volumes, traffic flows, speed bands) accessed on 2026-12-29 from LTA DataMall (Land Transport Authority), made available under the terms of the Singapore Open Data Licence version 1.0, https://data.gov.sg/open-data-licence
+- Models are original geometry. Plate and hull numbers are invented.
+
+## Reference photographs studied (not shipped)
+### Boats and ships
+- RC229 Singapore River Cruise 09-11-2023.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC229_Singapore_River_Cruise_09-11-2023.jpg
+- RC253 Singapore River Cruise 12-05-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC253_Singapore_River_Cruise_12-05-2024.jpg
+- RC369 Singapore River Cruise 09-11-2023(2).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC369_Singapore_River_Cruise_09-11-2023(2).jpg
+- RC368 Singapore River Cruise 12-05-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC368_Singapore_River_Cruise_12-05-2024.jpg
+- RC319 Singapore River Cruise 12-05-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC319_Singapore_River_Cruise_12-05-2024.jpg
+- RC260 Singapore River Cruise 09-11-2023.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC260_Singapore_River_Cruise_09-11-2023.jpg
+- RC308 Singapore River Cruise 09-11-2023(2).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC308_Singapore_River_Cruise_09-11-2023(2).jpg
+- RC369 Singapore River Cruise 09-11-2023.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC369_Singapore_River_Cruise_09-11-2023.jpg
+- Bumboat at Clarke Quay, Singapore.jpg by PipeDr3am2000, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bumboat_at_Clarke_Quay,_Singapore.jpg
+- Boat on River - panoramio.jpg by Mezanur Rahman, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Boat_on_River_-_panoramio.jpg
+- Ships parked off Singapore (3776696269).jpg by DearEdward from New York, NY, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Ships_parked_off_Singapore_(3776696269).jpg
+- Container ships at anchor off Singapore. (8391622994).jpg by Andrew Thomas from Shrewsbury, UK, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Container_ships_at_anchor_off_Singapore._(8391622994).jpg
+- Cargo Ships, off Sentosa Island - Singapore.jpg by Amy Keus, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Cargo_Ships,_off_Sentosa_Island_-_Singapore.jpg
+- Singapore lights by Catriona Ward, CC BY-SA 2.0, https://www.flickr.com/photos/56890040@N05/38083626831
+- Singapore River cruise water bus by shankar s., CC BY 2.0, https://www.flickr.com/photos/77742560@N06/7395225856
+- Singapore River cruise water bus by shankar s., CC BY 2.0, https://www.flickr.com/photos/77742560@N06/7395227142
+### Road vehicles
+- (SGP-Singapore) Private Toyota Corolla SBB2335D 2024-09-12.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Toyota_Corolla_SBB2335D_2024-09-12.jpg
+- (SGP-Singapore) Private Toyota Corolla Cross SNJ16xxJ 2024-06-03.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Toyota_Corolla_Cross_SNJ16xxJ_2024-06-03.jpg
+- (SGP-Singapore) Private Toyota Wish SKK3899R 2024-08-28.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Toyota_Wish_SKK3899R_2024-08-28.jpg
+- (SGP-Singapore) ComfortDelgro Taxi SHC3225M 2024-03-26.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_ComfortDelgro_Taxi_SHC3225M_2024-03-26.jpg
+- (SGP-Singapore) Tower Transit SG5709U 969 2026-06-19.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Tower_Transit_SG5709U_969_2026-06-19.jpg
+- SG1841X Go-Ahead Singapore 354 11-08-2025.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SG1841X_Go-Ahead_Singapore_354_11-08-2025.jpg
+- Food delivery - Flickr - GeorgeTan ^2...thanks for millionth support.jpg by GeorgeTan # 2...thanks for millionth support from Singapore, Public domain, https://commons.wikimedia.org/wiki/File:Food_delivery_-_Flickr_-_GeorgeTan_%5E2...thanks_for_millionth_support.jpg
+- (SGP-Singapore) Singapore Police Force QX1824E 2024-02-14.jpg by S5A-0043, Attribution, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Police_Force_QX1824E_2024-02-14.jpg
+- A SCDF RTW QX2539Y PA113@1.jpg by 廣九直通車, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_SCDF_RTW_QX2539Y_PA113@1.jpg
+- Ayer Rajah Expressway heading 60° by OpenStreetView via KartaView (© Grab and KartaView Contributors), CC BY-SA 4.0, https://kartaview.org/details/8334441/5045
+- Keong Saik Road, Singapore, at night - 20150922.jpg by Jacklee, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Keong_Saik_Road,_Singapore,_at_night_-_20150922.jpg
+- CorollaAltisZRE210Elegance2177RR.jpg by Celica21gtfour, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:CorollaAltisZRE210Elegance2177RR.jpg
+- (SGP-Singapore) Private Honda HR-V SPB9991X 2025-11-29.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Honda_HR-V_SPB9991X_2025-11-29.jpg
+- Mosque Street, Singapore, 2025 (02).jpg by Bahnfrend, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mosque_Street,_Singapore,_2025_(02).jpg
+- (SGP-Singapore) Private BYD Sealion 6 DM-i SMM8586H rear 2025-08-24.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_BYD_Sealion_6_DM-i_SMM8586H_rear_2025-08-24.jpg
+- (SGP-Singapore) Private Tesla Model 3 SKP5278K 2024-08-23.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Tesla_Model_3_SKP5278K_2024-08-23.jpg
+- (SGP-Singapore) Private Toyota Raize SNS424S 2024-04-07.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Toyota_Raize_SNS424S_2024-04-07.jpg
+- (SGP-Singapore) ComfortDelgro Toyota Prius SH9179S rear 2024-05-03.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_ComfortDelgro_Toyota_Prius_SH9179S_rear_2024-05-03.jpg
+- Toyota Prius XW60 Singapore Taxi.jpg by ANCreviews95, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Prius_XW60_Singapore_Taxi.jpg
+- (SGP-Singapore) ComfortDelgro Toyota Prius SHB6245R 2025-07-18.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_ComfortDelgro_Toyota_Prius_SHB6245R_2025-07-18.jpg
+- (SGP-Singapore) Transcab Renault Latitude SHD5027A rear 2024-10-29.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Transcab_Renault_Latitude_SHD5027A_rear_2024-10-29.jpg
+- (SGP-Singapore) GrabCab Toyota Prius SHF2305G 2026-03-19.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_GrabCab_Toyota_Prius_SHF2305G_2026-03-19.jpg
+- (SGP-Singapore) Strides-Premier Taxi SHC6809J 2024-04-13.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Strides-Premier_Taxi_SHC6809J_2024-04-13.jpg
+- (SGP-Singapore) Strides-Premier Toyota Prius SHD6359K 2024-08-28.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Strides-Premier_Toyota_Prius_SHD6359K_2024-08-28.jpg
+- (SGP-Singapore) Prime Taxi Toyota Corolla SHD2134T 2024-11-06.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Prime_Taxi_Toyota_Corolla_SHD2134T_2024-11-06.jpg
+- SG6326J Go-Ahead Singapore 68 12-08-2025.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SG6326J_Go-Ahead_Singapore_68_12-08-2025.jpg
+- Tower Transit Singapore SG6288K on service 106.jpg by km30192002, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Tower_Transit_Singapore_SG6288K_on_service_106.jpg
+- SMB3507X Tower Transit Singapore 856A(Rear) 05-12-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SMB3507X_Tower_Transit_Singapore_856A(Rear)_05-12-2024.jpg
+- SG5130M on 807.jpg by Singapore Buses, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:SG5130M_on_807.jpg
+- (SGP-Singapore) Go-Ahead Singapore SBS3615H 19 2026-09-27.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Go-Ahead_Singapore_SBS3615H_19_2026-09-27.jpg
+- SG6195U SBS Transit 132 08-08-2025.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SG6195U_SBS_Transit_132_08-08-2025.jpg
+- SMRT MAN A95 Euro VI (Lion City Facelift Mk2) (SG6039M) on Service 960e.jpg by Jeriel Lim, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:SMRT_MAN_A95_Euro_VI_(Lion_City_Facelift_Mk2)_(SG6039M)_on_Service_960e.jpg
+- SG5858Y SBS Transit 182 17-05-2024(1).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SG5858Y_SBS_Transit_182_17-05-2024(1).jpg
+- SBS6358E Tower Transit Singapore 872 11-08-2025(2).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SBS6358E_Tower_Transit_Singapore_872_11-08-2025(2).jpg
+- SG1096E SBS Transit 24 12-08-2025.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SG1096E_SBS_Transit_24_12-08-2025.jpg
+- SMRT Buses SG - 2611 (1).jpg by Enthu2608, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:SMRT_Buses_SG_-_2611_(1).jpg
+- SMB3032Z Tower Transit Singapore 870 11-08-2025.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SMB3032Z_Tower_Transit_Singapore_870_11-08-2025.jpg
+- (SGP-Singapore) SBS Transit SBS6675P 272 2026-11-18.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_SBS_Transit_SBS6675P_272_2026-11-18.jpg
+- (SGP-Singapore) SBS Transit SBS8602L 225G 2026-03-19.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_SBS_Transit_SBS8602L_225G_2026-03-19.jpg
+- (SGP-Singapore) SBS Transit SG3127L NIS rear 2024-12-19 - 2.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_SBS_Transit_SG3127L_NIS_rear_2024-12-19_-_2.jpg
+- (SGP-Singapore) Go-Ahead Singapore SBS8154M 296 2026-09-27.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Go-Ahead_Singapore_SBS8154M_296_2026-09-27.jpg
+- Queensway Shopping Centre, Singapore (2025) - img 08.jpg by Chainwit., CC BY 4.0, https://commons.wikimedia.org/wiki/File:Queensway_Shopping_Centre,_Singapore_(2025)_-_img_08.jpg
+- Rush Hour Jam.png by Tang Zhong Gavin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rush_Hour_Jam.png
+- Central Expressway heading 250° by OpenStreetView via KartaView (© Grab and KartaView Contributors), CC BY-SA 4.0, https://kartaview.org/details/8335913/10333
+- A SCDF RTW QX2197A A112@1.jpg by 廣九直通車, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_SCDF_RTW_QX2197A_A112@1.jpg
+- A SCDF RTW QX1520G A111@2.jpg by 廣九直通車, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_SCDF_RTW_QX1520G_A111@2.jpg
+### More boats and ships
+- RC282 Singapore River Cruise by WaterB 09-11-2023.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC282_Singapore_River_Cruise_by_WaterB_09-11-2023.jpg
+- RC283 Singapore River Cruise by WaterB 09-11-2023(1).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC283_Singapore_River_Cruise_by_WaterB_09-11-2023(1).jpg
+- RC287 Singapore River Cruise by WaterB 12-05-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC287_Singapore_River_Cruise_by_WaterB_12-05-2024.jpg
+- Boats at Marina Bay (8191487293).jpg by Erwin Soo from Singapore, Singapore, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Boats_at_Marina_Bay_(8191487293).jpg
+- With so much colours along the Singapore River, who needs HDR? (4180583289).jpg by William Cho, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:With_so_much_colours_along_the_Singapore_River,_who_needs_HDR%3F_(4180583289).jpg
+- Ships off Changi, Singapore, August 14 2012. (7997155102).jpg by Andrew Thomas from Shrewsbury, UK, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Ships_off_Changi,_Singapore,_August_14_2012._(7997155102).jpg
+### Further references
+- Floating Platform and illuminated East Coast Parkway seen from the sky observation deck of Marina Bay Sands Singapore.jpg by Basile Morin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Floating_Platform_and_illuminated_East_Coast_Parkway_seen_from_the_sky_observation_deck_of_Marina_Bay_Sands_Singapore.jpg
+- Alexander Dennis Enviro500 MMC - SMB5027B - 960 - Korean Air (20969023200).jpg by SgTransport from Singapore, Singapore, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Alexander_Dennis_Enviro500_MMC_-_SMB5027B_-_960_-_Korean_Air_(20969023200).jpg
+- SBS Transit MAN A95 L (Lion City Facelift Demonstrator) (52631160496).jpg by Jeriel Lim, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:SBS_Transit_MAN_A95_L_(Lion_City_Facelift_Demonstrator)_(52631160496).jpg
+- SBS6551M Go-Ahead Singapore 36 02-12-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SBS6551M_Go-Ahead_Singapore_36_02-12-2024.jpg
+- SBS Transit Volvo B8L (SG4003D) on Service 70M.jpg by Jeriel Lim, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:SBS_Transit_Volvo_B8L_(SG4003D)_on_Service_70M.jpg
+- Rear of a 3rd generation Ford Kuga in downtown Taichung.jpg by Tbatb, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rear_of_a_3rd_generation_Ford_Kuga_in_downtown_Taichung.jpg
+- (SGP-Singapore) BMW i4 SGXxxxxJ rear 2024-04-21.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_BMW_i4_SGXxxxxJ_rear_2024-04-21.jpg
+- (SGP-Singapore) Private Tesla Model 3 SJZ1989Z 2024-11-02.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Tesla_Model_3_SJZ1989Z_2024-11-02.jpg
+- (SGP-Singapore) Private Toyota Corolla Cross SEE6000G 2024-11-02.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Toyota_Corolla_Cross_SEE6000G_2024-11-02.jpg
+- Toyota Camry Elegance (XV80) Interior, Singapore.jpg by Leongyy02, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Camry_Elegance_(XV80)_Interior,_Singapore.jpg
+- 2006 Toyota Wish (ZNE10) 1.8X "E Package" wagon (2016-01-03) 02.jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2006_Toyota_Wish_(ZNE10)_1.8X_%22E_Package%22_wagon_(2016-01-03)_02.jpg
+- 2006 Toyota Wish (ZNE10) 1.8X "E Package" wagon (2016-01-03) 01.jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2006_Toyota_Wish_(ZNE10)_1.8X_%22E_Package%22_wagon_(2016-01-03)_01.jpg
+- 2015 Honda Vezel (MY15) 1.5X 5-door wagon (2016-01-05).jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2015_Honda_Vezel_(MY15)_1.5X_5-door_wagon_(2016-01-05).jpg
+- Unloading wares.png by Tang Zhong Gavin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Unloading_wares.png
+- YN2077X(Singapore Post) 02-12-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:YN2077X(Singapore_Post)_02-12-2024.jpg
+- Mitsubishi Canter Delivery Van (54931214875).jpg by Choo Yut Shing from Singapore, Singapore, Public domain, https://commons.wikimedia.org/wiki/File:Mitsubishi_Canter_Delivery_Van_(54931214875).jpg
+- Red lorry delivering durians in Temple Street, Chinatown (15229998761).jpg by Nicolas Lannuzel from Singapore, Singapore, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Red_lorry_delivering_durians_in_Temple_Street,_Chinatown_(15229998761).jpg
+- IKEA Taiwan 2617-VJ 20180628 night.jpg by 玄史生, CC0, https://commons.wikimedia.org/wiki/File:IKEA_Taiwan_2617-VJ_20180628_night.jpg
+- (SGP-Singapore) ComfortDelgro Toyota Alphard SHC8160H 2025-07-18.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_ComfortDelgro_Toyota_Alphard_SHC8160H_2025-07-18.jpg
+- (SGP-Singapore) ComfortDelgro Hyundai Ioniq SHD4401J 2026-05-30.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_ComfortDelgro_Hyundai_Ioniq_SHD4401J_2026-05-30.jpg
+- SG50 bumper sticker on a Comfort taxi, Singapore - 20150903.jpg by Jacklee, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SG50_bumper_sticker_on_a_Comfort_taxi,_Singapore_-_20150903.jpg
+- (SGP-Singapore) Prime Taxi Toyota Camry SHD2602J 2025-12-31.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Prime_Taxi_Toyota_Camry_SHD2602J_2025-12-31.jpg
+- (SGP-Singapore) Transcab Toyota Prius SHB7993H 2025-03-15.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Transcab_Toyota_Prius_SHB7993H_2025-03-15.jpg
+- Toyota HiAce (H200) cargo van delivery van in at Bishan.webp by Trainsbuses30193219, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_HiAce_(H200)_cargo_van_delivery_van_in_at_Bishan.webp
+- GBF3382Y(Singapore Post) 05-12-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:GBF3382Y(Singapore_Post)_05-12-2024.jpg
+- Nissan NV200 dCi, grey, front view.jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nissan_NV200_dCi,_grey,_front_view.jpg
+- Nissan NV200 dCi, grey, rear view.jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nissan_NV200_dCi,_grey,_rear_view.jpg
+- 13 Seated Toyota Hiace High-Roof Mini Bus.jpg by Fendizet, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:13_Seated_Toyota_Hiace_High-Roof_Mini_Bus.jpg
+- 2013 Nissan NV350 (E26) 2.5 panel van (2016-01-04) 02.jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2013_Nissan_NV350_(E26)_2.5_panel_van_(2016-01-04)_02.jpg
+- 2013 Nissan NV350 (E26) 2.5 panel van (2016-01-04) 01.jpg by EurovisionNim, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2013_Nissan_NV350_(E26)_2.5_panel_van_(2016-01-04)_01.jpg
+- South Canal Road at night, looking northwest by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1248260836325097
+- South Canal Road at night, looking southeast by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1679831565926152
+- Cecil Street at night, looking northeast by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=547213024342470
+- https://www.motorist.sg/ask-motorists/555/where-should-i-display-the-speed-limit-label-for-light-commercial-vehicles-small-buses
+- https://www.motorist.sg/ask-motorists/557/what-is-the-speed-limit-label-that-should-be-affixed-to-a
+- https://www.police.gov.sg/docs/spf/SPF/Advisories/BT-ENG-101024.pdf
+- https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/vehicle-types-and-registrations/car/standard_registration.html
+- https://landtransportguru.net/alexander-dennis-enviro500-3-door/
+- https://www.alexander-dennis.com/buses/enviro500-asia-pacific/
+- https://www.isuzu.com.hk/uploads/series/1/product/1/86bebb5a-cafd-4397-bc08-4370170bef89.pdf
+- Bayfront Avenue, looking north by © Grab and KartaView Contributors, CC BY-SA 4.0, https://kartaview.org/details/8342345/3341
+- Marina Boulevard, Singapore, at night.jpg by dronepicr ., CC BY 2.0, https://commons.wikimedia.org/wiki/File:Marina_Boulevard,_Singapore,_at_night.jpg
+- chase north night, looking toward S from 34 m by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=1538472443441793
+- (SGP-Singapore) Eu Tong Sen Street 2026-02-17.jpg by S5A-0043, CC BY 4.0, https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Eu_Tong_Sen_Street_2026-02-17.jpg
+- Hill Street, looking northeast (2026-12) by Aidan_Yanjie, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=29461644016818831
+- New Bridge Road, looking southwest (2018-12) by jeanchan21, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=4160390394012423
+- Neil Road at night, looking northeast by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=532554686143113
+- Cross Street at night, looking northwest by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=8182974645132955
+- Cross Street at night, looking northwest by zicheng, CC BY-SA 4.0, https://www.mapillary.com/app/?pKey=905787147546908
+- RC260 Singapore River Cruise 12-05-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC260_Singapore_River_Cruise_12-05-2024.jpg
+- Clarke Quay at night, Singapore, 20240205 1946 6060.jpg by Jakub Hałun, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Clarke_Quay_at_night,_Singapore,_20240205_1946_6060.jpg
+- Singapore River, Singapore - panoramio (43).jpg by Lobster1, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Singapore_River,_Singapore_-_panoramio_(43).jpg
+- SC3249F Changi Point to Pulau Ubin 10-08-2025.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SC3249F_Changi_Point_to_Pulau_Ubin_10-08-2025.jpg
+- Ship in Zeeland (10759016424).jpg by Jeroen Komen from Utrecht, Netherlands, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Ship_in_Zeeland_(10759016424).jpg
+- SC4040E Changi Point to Pulau Ubin 10-08-2025(3).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SC4040E_Changi_Point_to_Pulau_Ubin_10-08-2025(3).jpg
+- RC319 Singapore River Cruise 09-11-2023.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RC319_Singapore_River_Cruise_09-11-2023.jpg
+- Singapore River 12-05-2024(10).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Singapore_River_12-05-2024(10).jpg
+- Tew Chew St, Singapore - panoramio (4).jpg by Lobster1, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tew_Chew_St,_Singapore_-_panoramio_(4).jpg
+- IRAY SP1327H Singapore Island Cruise Marina South Pier to Saint John's Island and Kusu Island 17-05-2024(5).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IRAY_SP1327H_Singapore_Island_Cruise_Marina_South_Pier_to_Saint_John%27s_Island_and_Kusu_Island_17-05-2024(5).jpg
+- IRAY SP1329H SP1471A Singapore Island Cruise Marina South Pier to Saint John's Island and Kusu Island 17-05-2024.jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IRAY_SP1329H_SP1471A_Singapore_Island_Cruise_Marina_South_Pier_to_Saint_John%27s_Island_and_Kusu_Island_17-05-2024.jpg
+- IRAY SP1327H Singapore Island Cruise Marina South Pier to Saint John's Island and Kusu Island 17-05-2024(4).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IRAY_SP1327H_Singapore_Island_Cruise_Marina_South_Pier_to_Saint_John%27s_Island_and_Kusu_Island_17-05-2024(4).jpg
+- Royal Caribbean Cruises Anthem of the Seas 05-12-2024(1).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Royal_Caribbean_Cruises_Anthem_of_the_Seas_05-12-2024(1).jpg
+- Voyager of the Seas (ship, 1999) 001.jpg by Walter Lim, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Voyager_of_the_Seas_(ship,_1999)_001.jpg
+- Royal Caribbean Cruises Anthem of the Seas 05-12-2024(2).jpg by LN9267, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Royal_Caribbean_Cruises_Anthem_of_the_Seas_05-12-2024(2).jpg
+- https://trevallog.com/singapore-river-cruise/
+- https://www.tokotabi.net/overseas/sin17/city3.html
+- https://setsugekka.hatenablog.com/entry/2020/03/12/192837

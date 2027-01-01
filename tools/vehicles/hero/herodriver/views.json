@@ -1,0 +1,14 @@
+{
+  "rear": { "cam": [180, 6, 3.0, 28, 0, 0.75, 0.1], "ref": "kart-driver/commons-144471634" },
+  "chase-near": { "cam": [180, 14, 3.2, 20, 0, 0.78, 0.15], "ref": "kart-driver/web-41c3fc043c3b" },
+  "front": { "cam": [35, 8, 1.9, 30, 0, 0.82, 0.05], "ref": "kart-driver/vehicles-rig-kart-driver-0" },
+  "helmet": { "cam": [-30, 6, 0.85, 30, 0, 0.99, 0.15], "ref": "racing-helmet/vehicles-rig-racing-helmet-3" },
+  "helmet-rear": { "cam": [150, 12, 1.0, 30, 0, 0.95, 0.2], "ref": "racing-helmet/web-d480d140f56e" },
+  "suit": { "cam": [30, 10, 0.9, 30, 0.05, 0.68, 0.08], "ref": "racing-suit/commons-28523605" },
+  "side": { "cam": [-95, 14, 2.2, 30, 0, 0.72, 0.0], "ref": "racing-suit/commons-28523609" },
+  "high": { "cam": [-50, 14, 2.2, 30, 0, 0.75, 0.05], "ref": "kart-driver/commons-36473464" },
+  "hands": { "cam": [60, 25, 0.9, 30, 0.18, 0.6, -0.15], "ref": "racing-suit/commons-18713232" },
+  "night": { "cam": [140, 14, 2.4, 30, 0, 0.75, 0.1], "ref": "night-driver/web-a4bc002f73d5", "query": "light=night" },
+  "relief": { "cam": [55, 18, 1.25, 30, 0.08, 0.6, 0.0], "ref": "racing-suit/commons-28523609", "sun": [-0.2, 0.75, -0.63], "solo": true },
+  "relief-back": { "cam": [150, 14, 1.15, 30, 0.03, 0.68, 0.2], "ref": "racing-suit/commons-28523605", "sun": [-0.62, 0.62, 0.48], "solo": true }
+}

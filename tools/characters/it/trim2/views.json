@@ -1,0 +1,166 @@
+{
+ "shots": [
+  {
+   "id": "day-one-fullerton",
+   "title": "One Fullerton waterfront",
+   "time": 14,
+   "eye": [
+    51.93,
+    5.6,
+    -193.66
+   ],
+   "at": [
+    53.67,
+    5.1,
+    -183.81
+   ],
+   "fov": 55
+  },
+  {
+   "id": "bayfront-day",
+   "title": "Bayfront promenade",
+   "time": 14,
+   "eye": [
+    500,
+    5.7,
+    22
+   ],
+   "at": [
+    508,
+    5.3,
+    14
+   ],
+   "fov": 45
+  },
+  {
+   "id": "day-pagoda-street",
+   "title": "Pagoda Street, Chinatown shopping street",
+   "time": 14,
+   "eye": [
+    -1027.38,
+    5.6,
+    -77.74
+   ],
+   "at": [
+    -1017.53,
+    5.1,
+    -79.48
+   ],
+   "fov": 55
+  },
+  {
+   "id": "event-plaza-steps",
+   "title": "Event Plaza from the steps",
+   "time": 14,
+   "eye": [
+    627.4,
+    8.3,
+    -156.3
+   ],
+   "at": [
+    584.9,
+    5.1,
+    -113.9
+   ],
+   "fov": 45
+  },
+  {
+   "id": "fullerton-walk",
+   "title": "Fullerton Promenade toward the Merlion",
+   "time": 14,
+   "eye": [
+    115.75,
+    5.61,
+    -258.75
+   ],
+   "at": [
+    123.4,
+    5.01,
+    -277.23
+   ],
+   "fov": 60
+  },
+  {
+   "id": "merlion-tourists",
+   "title": "Tourists on the Merlion Park plaza",
+   "time": 14,
+   "eye": [
+    152,
+    5.65,
+    -436
+   ],
+   "at": [
+    166,
+    4.8,
+    -420
+   ],
+   "fov": 60
+  },
+  {
+   "id": "rp-bench",
+   "title": "Raffles Place MRT platform",
+   "station": "raffles-place",
+   "time": 8.5,
+   "eye": [
+    -167.77,
+    -10,
+    -183.45
+   ],
+   "at": [
+    -163.27,
+    -10.6,
+    -191.25
+   ],
+   "fov": 52
+  },
+  {
+   "id": "bf-doors",
+   "title": "Bayfront MRT platform",
+   "station": "bayfront",
+   "time": 8.5,
+   "eye": [
+    664.33,
+    -15.4,
+    147.01
+   ],
+   "at": [
+    668.83,
+    -16,
+    139.22
+   ],
+   "fov": 44
+  },
+  {
+   "id": "bus-raffles",
+   "title": "Bus stop Raffles Hotel",
+   "time": 9,
+   "eye": [
+    98.43,
+    5.75,
+    -1284.96
+   ],
+   "at": [
+    92.72,
+    5.15,
+    -1292.43
+   ],
+   "fov": 50
+  },
+  {
+   "id": "bus-dhoby",
+   "title": "Bus stop Dhoby Ghaut Stn Exit B",
+   "time": 9,
+   "eye": [
+    -853.17,
+    6.39,
+    -1673.3
+   ],
+   "at": [
+    -845.37,
+    5.79,
+    -1668.05
+   ],
+   "fov": 50
+  }
+ ]
+}

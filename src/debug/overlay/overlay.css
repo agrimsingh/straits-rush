@@ -1,0 +1,43 @@
+.db-root {
+  --u: 1px; --sr-ink: #0C1B21; --sr-deep: #12343D; --sr-channel: #0FA3A0; --sr-beacon: #FFB21E; --sr-coral: #FF6A4D; --sr-sail: #F3EDE1; --sr-mist: #9FB3B5; --sr-gain: #5BD39A;
+  --sr-line: rgba(243, 237, 225, .14); --font-mono: 'Martian Mono', ui-monospace, Menlo, monospace;
+  position: fixed; left: calc(var(--u) * 12); top: calc(var(--u) * 12); z-index: 10000; width: calc(var(--u) * 372); max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto;
+  background: color-mix(in srgb, var(--sr-ink) 90%, transparent); color: var(--sr-sail); font: 500 10.5px/1.55 var(--font-mono); box-shadow: 0 0 0 1px var(--sr-line), 0 calc(var(--u) * 8) calc(var(--u) * 24) rgba(0, 0, 0, .35);
+  pointer-events: auto; user-select: none; -webkit-user-select: none; box-sizing: border-box; scrollbar-width: thin;
+}
+.db-head { display: flex; align-items: baseline; gap: calc(var(--u) * 8); padding: calc(var(--u) * 6) calc(var(--u) * 10); cursor: move; }
+.db-fps { font-size: 22px; font-weight: 500; min-width: 3ch; color: var(--sr-gain); }
+.db-fps[data-s='mid'] { color: var(--sr-beacon); } .db-fps[data-s='bad'] { color: var(--sr-coral); }
+.db-unit, .db-ms, .db-l { color: var(--sr-mist); }
+.db-ms { margin-left: auto; }
+.db-root button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; margin: 0; }
+.db-root .db-x { align-self: center; width: calc(var(--u) * 22); height: calc(var(--u) * 22); font-size: 16px; color: var(--sr-mist); }
+.db-root .db-x:hover { color: var(--sr-beacon); }
+.db-graph { display: block; width: 100%; height: calc(var(--u) * 48); background: rgba(0, 0, 0, .3); }
+.db-compact { width: calc(var(--u) * 220); } .db-compact .db-body { display: none; } .db-compact .db-x { display: none; } .db-compact .db-graph { height: calc(var(--u) * 24); }
+.db-body { padding: calc(var(--u) * 6) calc(var(--u) * 10) calc(var(--u) * 10); }
+.db-tabs { display: flex; gap: calc(var(--u) * 2); margin-bottom: calc(var(--u) * 4); }
+.db-root .db-tab { flex: 1; padding: calc(var(--u) * 4) 0; color: var(--sr-mist); }
+.db-root .db-tab.on { color: var(--sr-sail); box-shadow: inset 0 -2px 0 var(--sr-beacon); }
+.db-root .db-tab.bad { color: var(--sr-coral); }
+.db-pane { min-height: calc(var(--u) * 318); }
+.db-h { margin: calc(var(--u) * 8) 0 calc(var(--u) * 3); color: var(--sr-channel); text-transform: uppercase; font-size: 9.5px; letter-spacing: .08em; }
+.db-grid { display: grid; grid-template-columns: auto 1fr; column-gap: calc(var(--u) * 10); }
+.db-grid > span { white-space: nowrap; color: var(--sr-mist); }
+.db-grid > .db-v, .db-v { text-align: right; color: var(--sr-sail); overflow: hidden; text-overflow: ellipsis; user-select: text; -webkit-user-select: text; }
+.db-grid > .db-v.warn { color: var(--sr-coral); }
+.db-list > div { padding: calc(var(--u) * 2) calc(var(--u) * 4); overflow-wrap: anywhere; }
+.db-sys { display: flex; justify-content: space-between; background: linear-gradient(90deg, color-mix(in srgb, var(--sr-channel) 30%, transparent) var(--w), transparent var(--w)); margin-top: 1px; }
+.db-errs { max-height: calc(var(--u) * 318); overflow: auto; user-select: text; } .db-errs b { color: var(--sr-coral); font-weight: 500; }
+.db-row { display: flex; align-items: center; gap: calc(var(--u) * 6); margin: calc(var(--u) * 6) 0; }
+.db-sel { flex: 1; min-width: 0; font: inherit; color: var(--sr-sail); background: var(--sr-deep); border: 0; padding: calc(var(--u) * 3) calc(var(--u) * 4); }
+.db-inputs { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: calc(var(--u) * 6); margin: calc(var(--u) * 10) 0; }
+.db-inputs span { position: relative; height: calc(var(--u) * 6); background: var(--sr-line); }
+.db-inputs i { position: absolute; inset: 0; transform-origin: left; background: var(--sr-gain); }
+.db-inputs span:nth-child(2) i { background: var(--sr-coral); }
+.db-inputs span:nth-child(3) i { inset: calc(var(--u) * -2) auto calc(var(--u) * -2) 50%; width: calc(var(--u) * 8); margin-left: calc(var(--u) * -4); background: var(--sr-beacon); }
+.db-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 4); }
+.db-root .db-chip { padding: calc(var(--u) * 4) calc(var(--u) * 2); background: var(--sr-deep); font-size: 9.5px; white-space: nowrap; }
+.db-foot .db-chip { padding: calc(var(--u) * 4) calc(var(--u) * 8); }
+.db-root .db-chip.on { background: var(--sr-beacon); color: var(--sr-ink); }
+.db-ms { white-space: nowrap; } .db-compact { width: calc(var(--u) * 250); }

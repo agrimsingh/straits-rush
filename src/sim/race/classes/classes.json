@@ -1,0 +1,11 @@
+{
+  "default": "casual",
+  "timeTrial": "standard",
+  "baseTopSpeed": 28,
+  "classes": [
+    { "id": "relaxed", "name": "Breeze", "pips": 1, "scale": 0.8, "boostGain": 1, "gravity": 1, "timeScale": 1.23, "tier": "relaxed", "assistSuggested": true },
+    { "id": "casual", "name": "Brisk", "pips": 2, "scale": 0.9, "boostGain": 1, "gravity": 1, "timeScale": 1.1, "tier": "casual", "assistSuggested": false },
+    { "id": "standard", "name": "Rush", "pips": 3, "scale": 1, "boostGain": 1, "gravity": 1, "timeScale": 1, "tier": "standard", "assistSuggested": false },
+    { "id": "expert", "name": "Squall", "pips": 4, "scale": 1.35, "boostGain": 0.65, "gravity": 1.15, "timeScale": 0.75, "tier": "expert", "assistSuggested": false }
+  ]
+}

@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+numba>=0.60
+pillow>=10
+xatlas>=0.0.9

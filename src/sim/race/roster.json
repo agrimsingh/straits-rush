@@ -1,0 +1,391 @@
+{
+ "defaults": {
+  "racer": "mika",
+  "kart": "quayside",
+  "speedClass": "casual"
+ },
+ "racers": [
+  {
+   "id": "mika",
+   "name": "Mika",
+   "number": 1,
+   "weightClass": "medium",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6,
+    "weight": 5,
+    "handling": 5,
+    "driftCharge": 6
+   },
+   "favoredKarts": [
+    "quayside",
+    "tongkang",
+    "louvre"
+   ],
+   "archetype": "cruiser",
+   "color": "#0F8C8A",
+   "reserve": false
+  },
+  {
+   "id": "vela",
+   "name": "Vela",
+   "number": 7,
+   "weightClass": "medium",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5,
+    "weight": 5,
+    "handling": 7,
+    "driftCharge": 6
+   },
+   "favoredKarts": [
+    "louvre",
+    "quayside"
+   ],
+   "archetype": "tactician",
+   "color": "#2F5BD0",
+   "reserve": false
+  },
+  {
+   "id": "nadia",
+   "name": "Nadia",
+   "number": 12,
+   "weightClass": "medium",
+   "stats": {
+    "speed": 7,
+    "acceleration": 4,
+    "weight": 6,
+    "handling": 6,
+    "driftCharge": 5
+   },
+   "favoredKarts": [
+    "channel-gt",
+    "louvre"
+   ],
+   "archetype": "tactician",
+   "color": "#1E9E5A",
+   "reserve": false
+  },
+  {
+   "id": "dev",
+   "name": "Dev",
+   "number": 28,
+   "weightClass": "light",
+   "stats": {
+    "speed": 3,
+    "acceleration": 8,
+    "weight": 3,
+    "handling": 7,
+    "driftCharge": 7
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "louvre"
+   ],
+   "archetype": "showboater",
+   "color": "#C2307E",
+   "reserve": false
+  },
+  {
+   "id": "lumi",
+   "name": "Lumi",
+   "number": 3,
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 8,
+    "weight": 2,
+    "handling": 6,
+    "driftCharge": 8
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "louvre"
+   ],
+   "archetype": "daredevil",
+   "color": "#C4303A",
+   "reserve": false
+  },
+  {
+   "id": "kip",
+   "name": "Kip",
+   "number": 5,
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 7,
+    "weight": 3,
+    "handling": 8,
+    "driftCharge": 6
+   },
+   "favoredKarts": [
+    "breezeblock",
+    "quayside"
+   ],
+   "archetype": "daredevil",
+   "color": "#E0662A",
+   "reserve": false
+  },
+  {
+   "id": "shufen",
+   "name": "Shu Fen",
+   "number": 9,
+   "weightClass": "medium",
+   "stats": {
+    "speed": 6,
+    "acceleration": 5,
+    "weight": 6,
+    "handling": 4,
+    "driftCharge": 7
+   },
+   "favoredKarts": [
+    "louvre",
+    "quayside",
+    "tongkang"
+   ],
+   "archetype": "daredevil",
+   "color": "#D9A21B",
+   "reserve": false
+  },
+  {
+   "id": "boro",
+   "name": "Boro",
+   "number": 16,
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 8,
+    "acceleration": 4,
+    "weight": 8,
+    "handling": 3,
+    "driftCharge": 5
+   },
+   "favoredKarts": [
+    "channel-gt",
+    "hauler"
+   ],
+   "archetype": "cruiser",
+   "color": "#4AA8DE",
+   "reserve": false
+  },
+  {
+   "id": "brine",
+   "name": "Brine",
+   "number": 22,
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 7,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 5,
+    "driftCharge": 4
+   },
+   "favoredKarts": [
+    "hauler",
+    "tongkang"
+   ],
+   "archetype": "brawler",
+   "color": "#7A4FC4",
+   "reserve": false
+  },
+  {
+   "id": "kilo",
+   "name": "Kilo",
+   "number": 40,
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 8,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 4,
+    "driftCharge": 4
+   },
+   "favoredKarts": [
+    "hauler",
+    "channel-gt"
+   ],
+   "archetype": "brawler",
+   "color": "#A6CF3A",
+   "reserve": false
+  },
+  {
+   "id": "reserve_a",
+   "name": "Rani",
+   "number": 51,
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 7,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 5,
+    "driftCharge": 4
+   },
+   "favoredKarts": [
+    "tongkang",
+    "hauler"
+   ],
+   "archetype": "brawler",
+   "color": "#C9CDD0",
+   "reserve": true
+  },
+  {
+   "id": "reserve_b",
+   "name": "Jun Hao",
+   "number": 52,
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 7,
+    "weight": 3,
+    "handling": 8,
+    "driftCharge": 6
+   },
+   "favoredKarts": [
+    "quayside",
+    "breezeblock"
+   ],
+   "archetype": "daredevil",
+   "color": "#20262B",
+   "reserve": true
+  }
+ ],
+ "karts": [
+  {
+   "id": "quayside",
+   "name": "Quayside",
+   "statMods": {
+    "speed": 0,
+    "acceleration": 0,
+    "weight": 0,
+    "handling": 0,
+    "driftCharge": 0
+   }
+  },
+  {
+   "id": "breezeblock",
+   "name": "Breezeblock",
+   "statMods": {
+    "speed": -1,
+    "acceleration": 2,
+    "weight": -2,
+    "handling": 0,
+    "driftCharge": 1
+   }
+  },
+  {
+   "id": "channel-gt",
+   "name": "Channel GT",
+   "statMods": {
+    "speed": 2,
+    "acceleration": -2,
+    "weight": 1,
+    "handling": -1,
+    "driftCharge": 0
+   }
+  },
+  {
+   "id": "tongkang",
+   "name": "Tongkang",
+   "statMods": {
+    "speed": 1,
+    "acceleration": -1,
+    "weight": 1,
+    "handling": 0,
+    "driftCharge": -1
+   }
+  },
+  {
+   "id": "louvre",
+   "name": "Louvre",
+   "statMods": {
+    "speed": -1,
+    "acceleration": 1,
+    "weight": -1,
+    "handling": 2,
+    "driftCharge": -1
+   }
+  },
+  {
+   "id": "hauler",
+   "name": "Container Hauler",
+   "statMods": {
+    "speed": 1,
+    "acceleration": -1,
+    "weight": 2,
+    "handling": -1,
+    "driftCharge": -1
+   }
+  }
+ ],
+ "modes": [
+  {
+   "id": "open_heat",
+   "name": "Open Heat"
+  },
+  {
+   "id": "island_series",
+   "name": "Island Series"
+  },
+  {
+   "id": "clock_run",
+   "name": "Clock Run"
+  },
+  {
+   "id": "lepak_cruise",
+   "name": "Lepak Cruise"
+  },
+  {
+   "id": "last_train",
+   "name": "Last Train"
+  }
+ ],
+ "speedClasses": [
+  {
+   "id": "relaxed",
+   "name": "Breeze"
+  },
+  {
+   "id": "casual",
+   "name": "Brisk"
+  },
+  {
+   "id": "standard",
+   "name": "Rush"
+  },
+  {
+   "id": "expert",
+   "name": "Squall"
+  }
+ ],
+ "cups": [
+  {
+   "id": "rain_tree",
+   "name": "Rain Tree Cup",
+   "color": "#4E9A51"
+  },
+  {
+   "id": "monsoon",
+   "name": "Monsoon Cup",
+   "color": "#3F7FD9"
+  },
+  {
+   "id": "firefly",
+   "name": "Firefly Cup",
+   "color": "#C8D94A"
+  },
+  {
+   "id": "anchor",
+   "name": "Anchor Cup",
+   "color": "#C99A3E"
+  },
+  {
+   "id": "kingfisher",
+   "name": "Kingfisher Cup",
+   "color": "#1FA6C9"
+  },
+  {
+   "id": "equator",
+   "name": "Equator Cup",
+   "color": "#F2683C"
+  }
+ ]
+}

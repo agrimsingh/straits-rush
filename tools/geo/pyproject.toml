@@ -1,0 +1,32 @@
+[project]
+name = "geopipe"
+version = "0.1.0"
+description = "Offline geospatial pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "osmium>=4",
+    "shapely>=2.1",
+    "numpy>=2",
+    "pillow>=10",
+    "mapbox-earcut>=2.1",
+    "pyogrio>=0.13.0",
+    "pyproj>=3.7.2",
+    "openpyxl>=3.1.5",
+    "rasterio>=1.4.4",
+    "scipy>=1.17.1",
+    "matplotlib>=3.11.2",
+    "overturemaps>=2.2.0",
+    "scikit-learn>=1.9.1",
+    "pyarrow>=27.0.0",
+    "pyshp>=3.2.0",
+    "xlrd>=2.0.2",
+    "duckdb>=2.0.1",
+    "rapidfuzz>=4.0.1",
+]
+
+[project.scripts]
+geo = "geopipe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

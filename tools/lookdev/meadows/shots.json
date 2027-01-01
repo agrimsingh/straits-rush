@@ -1,0 +1,177 @@
+{
+ "track": "skyline-glide",
+ "defaultTime": 18.5,
+ "shots": [
+  {
+   "id": "entry",
+   "title": "Into the field beside Marina Way",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "offset": -105,
+   "drive": 1,
+   "time": 18.5,
+   "weather": "clear",
+   "ref": "kartaview-1881252809-f123",
+   "quality": "medium"
+  },
+  {
+   "id": "hairpin",
+   "title": "Approach to the hairpin",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "offset": -50,
+   "drive": 1,
+   "time": 18.5,
+   "weather": "clear",
+   "ref": "kartaview-1880808089-f100",
+   "quality": "medium"
+  },
+  {
+   "id": "route-glide",
+   "ref": "kartaview-1887833961",
+   "title": "skyline-glide: Marina Meadows",
+   "area": "marina-bay",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "drive": 1,
+   "eye": [
+    154.3,
+    8.2,
+    734.8
+   ],
+   "at": [
+    197.1,
+    10.2,
+    742.1
+   ],
+   "hfov": 85,
+   "time": 18.5,
+   "judge": "open ground, skyline, late light",
+   "weather": "clear",
+   "quality": "medium"
+  },
+  {
+   "id": "exit",
+   "title": "Toward Bayfront Avenue",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "offset": 100,
+   "drive": 1,
+   "time": 18.5,
+   "weather": "clear",
+   "ref": "kartaview-1881238217-f35",
+   "quality": "medium"
+  },
+  {
+   "id": "ultra-field",
+   "title": "Across the open field (ultra)",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "offset": -80,
+   "drive": 1,
+   "time": 18.5,
+   "weather": "clear",
+   "ref": "kartaview-1880808153-f81",
+   "quality": "ultra"
+  },
+  {
+   "id": "unseen-east",
+   "title": "East side of the field (ultra)",
+   "kind": "chase",
+   "track": "skyline-glide",
+   "near": [
+    154,
+    735
+   ],
+   "offset": 60,
+   "drive": 1,
+   "time": 18.5,
+   "weather": "clear",
+   "ref": "kartaview-1881238105-f35",
+   "quality": "ultra"
+  },
+  {
+   "id": "match-verge",
+   "title": "Field and verge from Marina Way",
+   "kind": "view",
+   "eye": [
+    97.3,
+    6,
+    649.4
+   ],
+   "at": [
+    146.5,
+    6,
+    658.1
+   ],
+   "hfov": 75,
+   "time": 13,
+   "track": "skyline-glide",
+   "ref": "kartaview-1880808105-f100",
+   "weather": "overcast",
+   "quality": "medium"
+  },
+  {
+   "id": "match-marina-way",
+   "title": "South along Marina Way",
+   "kind": "view",
+   "eye": [
+    107.5,
+    6,
+    633.7
+   ],
+   "at": [
+    94.6,
+    6,
+    682.0
+   ],
+   "hfov": 75,
+   "time": 10,
+   "track": "skyline-glide",
+   "ref": "kartaview-1881252601-f195",
+   "weather": "clear",
+   "quality": "medium"
+  },
+  {
+   "id": "match-bayfront",
+   "title": "North-east along Bayfront Avenue",
+   "kind": "view",
+   "eye": [
+    290.9,
+    6,
+    707.6
+   ],
+   "at": [
+    319.6,
+    6,
+    666.6
+   ],
+   "hfov": 75,
+   "time": 10.5,
+   "track": "skyline-glide",
+   "ref": "kartaview-1881238217-f35",
+   "weather": "cloudy",
+   "quality": "medium"
+  }
+ ]
+}

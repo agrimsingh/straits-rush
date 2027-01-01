@@ -1,0 +1,10 @@
+import type { LayerDef } from '../kit/layer';
+import ground from '../ground/gen';
+import surface from '../surface/gen';
+import markings from '../markings/gen';
+import wear from '../wear/gen';
+import structures from '../structures/gen';
+import signals from '../signals/gen';
+import furniture from '../furniture/gen';
+import hero from '../hero/gen';
+export const LAYERS = { ground, surface, markings, wear, structures, signals, furniture, hero } satisfies Record<string, LayerDef>;

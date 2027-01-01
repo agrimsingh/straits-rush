@@ -1,0 +1,138 @@
+{
+ "id": "chinatown-sprint",
+ "identityId": "five_foot_dash",
+ "name": "Five-Foot Dash",
+ "area": "Chinatown and Telok Ayer",
+ "tagline": "Thread the shophouse lanes at full tilt.",
+ "description": "Two laps at dusk from Cross Street through the shophouses of Smith Street, under the festival lanterns of Kreta Ayer Square and Banda Street, along Maxwell Road and back through the cast-iron hall of Lau Pa Sat.",
+ "order": 4,
+ "cup": "rain_tree",
+ "version": 1,
+ "closed": true,
+ "laps": 2,
+ "inCity": true,
+ "sectors": [
+  "carousel",
+  "park"
+ ],
+ "timeOfDay": 19.3,
+ "weather": "clear",
+ "accent": "#F2683C",
+ "difficulty": 3,
+ "baseY": 4,
+ "waterY": 1,
+ "defaults": {"width": 15, "shoulder": 0, "walls": true, "kind": "road", "style": "avenue"},
+ "smooth": {"mode": "fillet", "radius": 35, "minRadius": 25, "maxDeviation": 0, "autoBank": 0, "verticalSmooth": 40},
+ "grid": {"slots": 12, "columns": 2, "rowGap": 7, "colGap": 7, "setback": 6},
+ "main": [
+  {"id": "start", "x": -378.0, "z": 157.2, "radius": 60, "width": 18},
+  {"id": "cross", "x": -650.0, "z": 5.5, "radius": 300, "width": 18},
+  {"id": "south-bridge", "x": -767.1, "z": -75.4, "radius": 32, "width": 17.5},
+  {"id": "sb-n", "x": -803.3, "z": -7.4, "radius": 120, "width": 13},
+  {"id": "sb-s", "x": -850.4, "z": 70.9, "radius": 120, "width": 13.5},
+  {"id": "smith-in", "x": -883.7, "z": 135.1, "radius": 27, "width": 10.5},
+  {"id": "smith", "x": -931.9, "z": 105.5, "radius": 200, "width": 9.8},
+  {"id": "smith-w", "x": -980.2, "z": 79.2, "radius": 200, "width": 9.8},
+  {"id": "trengganu", "x": -1018.3, "z": 61.3, "radius": 28, "width": 11.5},
+  {"id": "treng-s", "x": -1036.8, "z": 119.0, "radius": 55, "width": 12},
+  {"id": "banda", "x": -1028.0, "z": 180.0, "radius": 60, "width": 13},
+  {"id": "carousel", "x": -1066.0, "z": 270.0, "radius": 37, "width": 16},
+  {"id": "neil", "x": -978.0, "z": 280.0, "radius": 60, "width": 15},
+  {"id": "maxwell", "x": -905.0, "z": 378.0, "radius": 120, "width": 17},
+  {"id": "maxwell-s", "x": -815.1, "z": 485.9, "radius": 150, "width": 17},
+  {"id": "park", "x": -681.0, "z": 634.3, "radius": 40, "width": 17},
+  {"id": "cecil", "x": -603.6, "z": 511.4, "radius": 120, "width": 16},
+  {"id": "mccallum", "x": -551.7, "z": 415.0, "radius": 30, "width": 15},
+  {"id": "robinson", "x": -469.2, "z": 464.40000000000003, "radius": 31, "width": 14.5},
+  {"id": "rob-n", "x": -401.7, "z": 355.0, "radius": 60, "width": 16},
+  {"id": "plaza", "x": -363.5, "z": 292.7, "radius": 34, "width": 15},
+  {"id": "hall-in", "x": -320.3, "z": 306.3, "radius": 34, "width": 13},
+  {"id": "hall", "x": -277.3, "z": 276.4, "radius": 45, "width": 12},
+  {"id": "hall-out", "x": -263.3, "z": 213.4, "radius": 27, "width": 13},
+  {"id": "home", "x": -360.4, "z": 163.3, "radius": 80, "width": 18}
+ ],
+ "branches": [
+  {"id": "arcade", "kind": "skill", "name": "Five-Foot Way Arcade", "from": {"at": "banda", "plus": 5}, "fromOffset": 2.5, "to": {"at": "neil", "plus": 40}, "points": [[-1022, 240]], "defaults": {"width": 6, "kind": "deck", "style": "market"}, "smooth": {"autoBank": 0, "minRadius": 20}, "ranges": [{"from": 32, "to": 88, "kind": "deck", "style": "arcade", "headroom": 5.5}], "ai": {"risk": 0.2, "capacity": 3, "failCost": 0.8, "timeGain": 0.8}},
+  {"id": "park-cut", "kind": "boost", "name": "Telok Ayer Park Cut", "from": {"at": "park", "plus": -110}, "to": {"at": "park", "plus": 100}, "defaults": {"width": 8, "kind": "deck", "style": "lawncut"}, "smooth": {"autoBank": 0}, "ranges": [{"from": 0, "to": 30, "surface": "road", "style": "avenue"}, {"from": 30, "to": 68, "surface": "sand"}], "ai": {"risk": 0.25, "needsBoost": 1, "failCost": 0.8, "boostAt": {"at": "park", "plus": -88}, "timeGain": 1.4}}
+ ],
+ "ranges": [
+  {"from": {"at": "south-bridge", "plus": -22}, "to": {"at": "south-bridge", "plus": 42}, "width": 14.8, "blend": 20},
+  {"from": {"at": "cross", "plus": -230}, "to": {"at": "south-bridge", "plus": -60}, "shoulder": 1, "shoulderSurface": "kerb", "style": "startline"},
+  {"from": {"at": "south-bridge", "plus": 45}, "to": {"at": "smith-in", "plus": -35}, "style": "temples"},
+  {"from": {"at": "smith-in", "plus": -25}, "to": {"at": "treng-s", "plus": 5}, "kind": "road", "style": "lanterns"},
+  {"from": {"at": "treng-s", "plus": 5}, "to": {"at": "neil", "plus": -15}, "kind": "deck", "style": "market"},
+  {"from": {"at": "maxwell", "plus": -30}, "to": {"at": "park", "plus": 70}, "shoulder": 1, "shoulderSurface": "kerb"},
+  {"from": {"at": "plaza", "plus": -10}, "to": [-306.5, 297.2], "kind": "deck", "style": "forecourt"},
+  {"from": [-305.9, 296.4], "to": [-268.5, 237.2], "kind": "interior", "headroom": 6, "style": "ironhall", "id": "lau-pa-sat-passage"}
+ ],
+ "sections": [
+  {"name": "Cross Street", "from": 0, "to": "south-bridge", "tag": "opening"},
+  {"name": "South Bridge Road", "from": "south-bridge", "to": "smith-in"},
+  {"name": "Smith Street", "from": "smith-in", "to": "banda"},
+  {"name": "Kreta Ayer Sweep", "from": "banda", "to": "maxwell"},
+  {"name": "Maxwell Road", "from": "maxwell", "to": "park"},
+  {"name": "Cecil and McCallum", "from": "park", "to": "robinson"},
+  {"name": "Robinson Road", "from": "robinson", "to": "hall-in"},
+  {"name": "Lau Pa Sat", "from": "hall-in", "to": {"at": "hall-out", "plus": 20}, "tag": "signature"},
+  {"name": "Home Straight", "from": {"at": "hall-out", "plus": 20}, "to": {"frac": 1.0}}
+ ],
+ "itemRows": [
+  {"id": "row1", "group": "row1", "at": 200, "count": 6, "spacing": 2.8},
+  {"id": "row2", "group": "row2", "at": {"at": "smith-w", "plus": -10}, "count": 4, "spacing": 2.2, "double": 1},
+  {"id": "row3", "group": "row3", "at": {"at": "maxwell", "plus": -20}, "count": 6, "spacing": 2.8, "double": 2},
+  {"id": "row4", "group": "row4", "at": {"at": "rob-n", "plus": -82}, "count": 6, "spacing": 2.8, "double": 3}
+ ],
+ "boostPads": [
+  {"at": 95, "offset": 4, "width": 4.5, "length": 7},
+  {"at": {"at": "cross", "plus": 20}, "offset": -4, "width": 4.5, "length": 7},
+  {"at": {"at": "sb-n", "plus": 10}, "offset": 0, "width": 5, "length": 7},
+  {"at": {"at": "maxwell", "plus": 100}, "offset": 4, "width": 4.5, "length": 7},
+  {"at": {"at": "robinson", "plus": 50}, "offset": 4, "width": 4.5, "length": 7},
+  {"at": {"at": "home", "plus": 15}, "offset": 0, "width": 6, "length": 7, "duration": 1.2},
+  {"at": {"at": "neil", "plus": 45}, "offset": 2, "width": 4.5, "length": 7}
+ ],
+ "boostStrips": [],
+ "ramps": [
+  {"id": "cross-hop", "at": 270, "offset": 3.5, "width": 7, "length": 9, "height": 1.0, "launch": 7},
+  {"id": "maxwell-hop", "at": {"at": "maxwell", "plus": 15}, "offset": -2.5, "width": 9, "length": 10, "height": 1.2, "launch": 7.5, "boost": true}
+ ],
+ "rails": [
+  {"id": "maxwell-rail", "from": {"at": "maxwell", "plus": 70}, "to": {"at": "maxwell", "plus": 150}, "offset": -6.5, "height": 0.4}
+ ],
+ "wallRides": [
+  {"id": "rob-wall", "side": "right", "from": {"at": "robinson", "plus": 80}, "to": {"at": "robinson", "plus": 128}, "height": 7}
+ ],
+ "coins": [
+  {"at": 40, "offset": -4, "count": 5},
+  {"at": 150, "offset": 3, "count": 5},
+  {"at": {"at": "cross", "plus": 70}, "offset": -3, "count": 5},
+  {"at": {"at": "sb-s", "plus": -30}, "offset": 3, "count": 5},
+  {"at": {"at": "smith", "plus": 5}, "offset": 0, "count": 5, "spacing": 5},
+  {"at": {"at": "treng-s", "plus": 10}, "offset": 0, "count": 4},
+  {"at": {"at": "carousel", "plus": -20}, "line": "fast", "count": 6},
+  {"at": {"at": "maxwell", "plus": 130}, "offset": 5, "count": 5},
+  {"at": {"at": "park", "plus": -15}, "line": "fast", "count": 6},
+  {"at": {"at": "mccallum", "plus": -60}, "offset": 3, "count": 5},
+  {"at": {"at": "robinson", "plus": 100}, "offset": -4, "count": 5},
+  {"at": {"at": "hall-in", "plus": -12}, "offset": 0, "count": 4},
+  {"at": {"at": "hall", "plus": 8}, "line": "fast", "count": 5},
+  {"at": {"at": "home", "plus": 50}, "offset": -4, "count": 5}
+ ],
+ "clearance": {"barrierMargin": 1.5, "dressingMargin": 6, "headroom": 6, "intents": {"road": {"suppressBuildings": false}, "deck": {"suppressBuildings": false, "extraTargets": ["walks"]}, "interior": {"extraTargets": ["props", "vegetation"]}}, "overrides": [{"id": "lau-pa-sat", "action": "keep", "ids": ["w45098520", "w679027931", "w679027932", "w679027933"], "layers": ["buildings"], "reason": "Hall interior is driven through"}, {"id": "worship", "action": "keep", "ids": ["w101215469", "w125836766", "w171999290", "w172025317", "w172272609", "w172272611", "w172904416", "w240955525", "w300380459", "w326926581", "w47298635", "w504560585", "w504562059", "w508994096", "w692228306", "w692636295"], "layers": ["buildings"], "reason": "Places of worship are never removed"}, {"id": "corner-trim", "action": "suppress", "ids": ["w1037866067", "w172769066", "w172769069", "w172769181", "w172769203", "w172769219", "w172769238", "w172769264", "w172769287", "w602320158"], "layers": ["buildings"], "reason": "Corner units clipped by eased turns"}, {"id": "park-cut-ground", "action": "suppress", "polygon": [[-738.2, 541.4], [-732.6, 542.2], [-726.6, 542.6], [-720.6, 543.1], [-714.6, 543.1], [-708.6, 543], [-702.6, 542.9], [-696.6, 542.7], [-690.6, 542.6], [-684.6, 542.5], [-678.6, 542.4], [-672.6, 542.3], [-666.6, 542.1], [-660.6, 542], [-654.7, 541.7], [-648.9, 541.1], [-643.5, 539.7], [-641.8, 549.2], [-648.2, 549.4], [-654.4, 549.4], [-660.5, 549.4], [-666.5, 549.5], [-672.5, 549.7], [-678.5, 549.8], [-684.5, 549.9], [-690.5, 550], [-696.5, 550.1], [-702.5, 550.3], [-708.5, 550.4], [-714.5, 550.5], [-720.5, 550.8], [-726.5, 551.5], [-732.5, 552.1], [-738.9, 552.7]], "layers": ["ground"], "reason": "City ground covers the sand cut"}]},
+ "spectators": [
+  {"id": "start-l", "from": {"at": "home", "plus": 60}, "to": 120, "side": "left", "gap": 2.2},
+  {"id": "start-r", "from": 10, "to": 100, "side": "right", "gap": 2.2},
+  {"id": "square", "from": {"at": "carousel", "plus": -25}, "to": {"at": "carousel", "plus": 30}, "side": "right", "gap": 2.5},
+  {"id": "maxwell-crowd", "from": {"at": "maxwell", "plus": -60}, "to": {"at": "maxwell", "plus": -20}, "side": "right", "gap": 2.5},
+  {"id": "park-crowd", "from": {"at": "park", "plus": -20}, "to": {"at": "park", "plus": 30}, "side": "right", "gap": 2.5},
+  {"id": "forecourt-crowd", "from": {"at": "plaza", "plus": -5}, "to": {"at": "plaza", "plus": 20}, "side": "right", "gap": 2.5}
+ ],
+ "entry": {"id": "entry", "kind": "entry", "label": "Five-Foot Dash", "at": 0, "radius": 12},
+ "shots": [
+  {"id": "hall", "label": "Lau Pa Sat", "at": {"at": "hall", "plus": -22}, "height": 2.6, "lookAt": {"at": "hall", "plus": 15}, "fov": 65},
+  {"id": "lanterns", "label": "Smith Street", "at": {"at": "smith", "plus": -10}, "height": 2.4, "lookAt": "smith-w", "fov": 60},
+  {"id": "square", "label": "Kreta Ayer Square", "at": {"at": "banda", "plus": 5}, "height": 9, "lookAt": "carousel", "fov": 60},
+  {"id": "start", "label": "Cross Street", "at": {"at": "home", "plus": -5}, "offset": 5, "height": 6, "lookAt": 120, "fov": 55}
+ ],
+ "meta": {"hall": {"landmark": "lau-pa-sat", "path": "lau-pa-sat-passage", "x": -288.5, "z": 266.0, "rotationY": -0.5498, "replaces": ["w45098520", "w679027931", "w679027932", "w679027933"]}, "dressing": {"theme": "heritage", "accent": "#7c4a40", "palette": {"surfaces": {"asphalt": "#3a3a3c"}, "foam": ["#7a3c36", "#9c9484"]}, "seed": 4, "auto": {"closures": true, "stands": false, "gantries": false}, "styles": {"avenue": {"suppress": ["stands", "props"], "barrier": "balustrade", "impact": "balustrade", "lights": "pole"}, "startline": {"density": 1.3, "suppress": ["stands", "props"], "barrier": "balustrade", "impact": "balustrade", "lights": "pole"}, "temples": {"lights": "none", "suppress": ["stands", "crowd", "props", "flags", "gantries", "signs"], "barrier": "balustrade", "impact": "balustrade"}, "lanterns": {"surface": "asphalt", "lights": "pole", "barrier": "balustrade", "impact": "balustrade", "suppress": ["stands", "crowd", "props", "flags", "gantries", "kerbs", "markings"], "theme": "river"}, "market": {"surface": "asphalt", "structure": "embankment", "barrier": "balustrade", "impact": "balustrade", "lights": "none", "suppress": ["stands", "props", "gantries"], "theme": "heritage", "kerbs": "city", "hidePaint": true}, "arcade": {"surface": "none", "structure": "none", "barrier": "none", "impact": "none", "lights": "none", "suppress": ["stands", "crowd", "props", "flags", "gantries", "kerbs", "signs"]}, "lawncut": {"surface": "resin", "structure": "solid", "barrier": "timber", "lights": "pole", "suppress": ["stands", "props", "gantries"], "theme": "river", "kerbs": "none"}, "forecourt": {"surface": "paving", "structure": "solid", "barrier": "balustrade", "suppress": ["stands", "props", "gantries", "flags"], "impact": "balustrade", "lights": "pole"}, "ironhall": {"surface": "markings", "barrier": "balustrade", "impact": "balustrade", "lights": "none", "kerbs": "none", "suppress": ["stands", "crowd", "props", "flags", "gantries", "structure", "shoulders"]}}, "spans": [{"from": 640, "to": 688, "surface": "markings", "lights": "none"}, {"from": 860, "to": 965, "kerbs": "none"}, {"path": "arcade", "from": 100, "to": 156, "surface": "markings"}, {"path": "park-cut", "from": 0, "to": 24, "surface": "markings", "suppress": ["markings", "kerbs", "structure"]}, {"path": "park-cut", "from": 24, "to": 30, "surface": "resin"}], "props": [{"kind": "chevron", "pos": [-1002.7, 4, 65.3], "yaw": 1.25, "dir": "left", "scale": 0.85}, {"kind": "lightPole", "path": "park-cut", "at": 39, "side": "left", "setback": 2.0, "size": 6}, {"kind": "lightPole", "path": "park-cut", "at": 66, "side": "right", "setback": 2.5, "size": 6}], "exclude": [[-288.5, 266, 50]]}}
+}

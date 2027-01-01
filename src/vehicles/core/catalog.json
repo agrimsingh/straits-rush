@@ -1,0 +1,651 @@
+{
+ "racers": [
+  {
+   "id": "mika",
+   "name": "Mika",
+   "number": 1,
+   "kind": "animal",
+   "species": "Smooth-coated otter",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 6,
+    "acceleration": 6,
+    "weight": 5,
+    "handling": 5,
+    "driftCharge": 6
+   },
+   "tagline": "First in the water, last to leave.",
+   "statBlurb": "Balanced and forgiving",
+   "palette": {
+    "body": "#5E4331",
+    "primary": "#0F8C8A",
+    "secondary": "#C9B99A",
+    "accent": "#F4F1E8"
+   },
+   "liveryColor": "#0F8C8A",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "quayside",
+    "tongkang",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "vela",
+   "name": "Vela",
+   "number": 7,
+   "kind": "animal",
+   "species": "Oriental pied hornbill",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 5,
+    "acceleration": 5,
+    "weight": 5,
+    "handling": 7,
+    "driftCharge": 6
+   },
+   "tagline": "Reads a corner the way others read the news.",
+   "statBlurb": "Precise cornering",
+   "palette": {
+    "body": "#1C1D20",
+    "primary": "#2F5BD0",
+    "secondary": "#EADFC0",
+    "accent": "#F2C14E"
+   },
+   "liveryColor": "#2F5BD0",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "louvre",
+    "quayside"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "nadia",
+   "name": "Nadia",
+   "number": 12,
+   "kind": "human",
+   "species": "Human",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 7,
+    "acceleration": 4,
+    "weight": 6,
+    "handling": 6,
+    "driftCharge": 5
+   },
+   "tagline": "Measures twice. Overtakes once.",
+   "statBlurb": "Quick through fast corners",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#1E9E5A",
+    "secondary": "#E6E4DC",
+    "accent": "#2A2F33"
+   },
+   "liveryColor": "#1E9E5A",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "channel-gt",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "dev",
+   "name": "Dev",
+   "number": 28,
+   "kind": "human",
+   "species": "Human",
+   "weightClass": "light",
+   "stats": {
+    "speed": 3,
+    "acceleration": 8,
+    "weight": 3,
+    "handling": 7,
+    "driftCharge": 7
+   },
+   "tagline": "If nobody saw it, did the drift happen?",
+   "statBlurb": "Explosive off the line",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#C2307E",
+    "secondary": "#EFE3CC",
+    "accent": "#D9A93A"
+   },
+   "liveryColor": "#C2307E",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "breezeblock",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "lumi",
+   "name": "Lumi",
+   "number": 3,
+   "kind": "animal",
+   "species": "Sunda colugo",
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 8,
+    "weight": 2,
+    "handling": 6,
+    "driftCharge": 8
+   },
+   "tagline": "Has never once looked down.",
+   "statBlurb": "Featherweight drift specialist",
+   "palette": {
+    "body": "#8A8C78",
+    "primary": "#C4303A",
+    "secondary": "#C9C3B0",
+    "accent": "#E8A33A"
+   },
+   "liveryColor": "#C4303A",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "breezeblock",
+    "louvre"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "kip",
+   "name": "Kip",
+   "number": 5,
+   "kind": "animal",
+   "species": "Red junglefowl",
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 7,
+    "weight": 3,
+    "handling": 8,
+    "driftCharge": 6
+   },
+   "tagline": "Awake since five. Racing since six.",
+   "statBlurb": "Nimble and eager",
+   "palette": {
+    "body": "#C98A2E",
+    "primary": "#E0662A",
+    "secondary": "#1F4A3A",
+    "accent": "#C8282E"
+   },
+   "liveryColor": "#E0662A",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "breezeblock",
+    "quayside"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "shufen",
+   "name": "Shu Fen",
+   "number": 9,
+   "kind": "human",
+   "species": "Human",
+   "weightClass": "medium",
+   "stats": {
+    "speed": 6,
+    "acceleration": 5,
+    "weight": 6,
+    "handling": 4,
+    "driftCharge": 7
+   },
+   "tagline": "Coaches juniors by day. Schools the grid by night.",
+   "statBlurb": "Carver of long, fast drifts",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#D9A21B",
+    "secondary": "#33363B",
+    "accent": "#F2EFE6"
+   },
+   "liveryColor": "#D9A21B",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "louvre",
+    "quayside",
+    "tongkang"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "boro",
+   "name": "Boro",
+   "number": 16,
+   "kind": "animal",
+   "species": "Sunda pangolin",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 8,
+    "acceleration": 4,
+    "weight": 8,
+    "handling": 3,
+    "driftCharge": 5
+   },
+   "tagline": "Slow to start. Very hard to stop.",
+   "statBlurb": "Heavy, fast on straights",
+   "palette": {
+    "body": "#8C6E4E",
+    "primary": "#4AA8DE",
+    "secondary": "#6B4A32",
+    "accent": "#C9A24A"
+   },
+   "liveryColor": "#4AA8DE",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "channel-gt",
+    "hauler"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "brine",
+   "name": "Brine",
+   "number": 22,
+   "kind": "animal",
+   "species": "Orange mud crab",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 7,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 5,
+    "driftCharge": 4
+   },
+   "tagline": "Goes sideways on purpose. Mostly.",
+   "statBlurb": "Unmovable in a crowd",
+   "palette": {
+    "body": "#4A4430",
+    "primary": "#7A4FC4",
+    "secondary": "#22304A",
+    "accent": "#A8613A"
+   },
+   "liveryColor": "#7A4FC4",
+   "rig": "wide-mount",
+   "favoredKarts": [
+    "hauler",
+    "tongkang"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "kilo",
+   "name": "Kilo",
+   "number": 40,
+   "kind": "automaton",
+   "species": "Dockyard hauler",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 8,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 4,
+    "driftCharge": 4
+   },
+   "tagline": "Rated for forty tonnes. Prefers one kart.",
+   "statBlurb": "Top-end bruiser",
+   "palette": {
+    "body": "#59606A",
+    "primary": "#A6CF3A",
+    "secondary": "#DADDD8",
+    "accent": "#2B2F35"
+   },
+   "liveryColor": "#A6CF3A",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "hauler",
+    "channel-gt"
+   ],
+   "reserve": false
+  },
+  {
+   "id": "reserve_a",
+   "name": "Rani",
+   "number": 51,
+   "kind": "human",
+   "species": "Human",
+   "weightClass": "heavy",
+   "stats": {
+    "speed": 7,
+    "acceleration": 3,
+    "weight": 9,
+    "handling": 5,
+    "driftCharge": 4
+   },
+   "tagline": "League Reserve",
+   "statBlurb": "Unmovable in a crowd",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#C9CDD0",
+    "secondary": "#20262B",
+    "accent": "#FFB21E"
+   },
+   "liveryColor": "#C9CDD0",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "hauler",
+    "tongkang"
+   ],
+   "reserve": true
+  },
+  {
+   "id": "reserve_b",
+   "name": "Jun Hao",
+   "number": 52,
+   "kind": "human",
+   "species": "Human",
+   "weightClass": "light",
+   "stats": {
+    "speed": 4,
+    "acceleration": 7,
+    "weight": 3,
+    "handling": 8,
+    "driftCharge": 6
+   },
+   "tagline": "League Reserve",
+   "statBlurb": "Nimble and eager",
+   "palette": {
+    "body": "#3A3F44",
+    "primary": "#20262B",
+    "secondary": "#C9CDD0",
+    "accent": "#FFB21E"
+   },
+   "liveryColor": "#20262B",
+   "rig": "biped-standard",
+   "favoredKarts": [
+    "breezeblock",
+    "quayside"
+   ],
+   "reserve": true
+  }
+ ],
+ "karts": [
+  {
+   "id": "quayside",
+   "name": "Quayside",
+   "role": "all-rounder",
+   "statMods": {
+    "speed": 0,
+    "acceleration": 0,
+    "weight": 0,
+    "handling": 0,
+    "driftCharge": 0
+   },
+   "statBlurb": "Balanced in everything. The default kart.",
+   "defaultPaint": {
+    "primary": "#17707A",
+    "secondary": "#E9E1CF",
+    "trim": "#B8BCC0"
+   },
+   "dimensionsM": {
+    "length": 2,
+    "width": 1.5,
+    "height": 0.85
+   },
+   "liverySlot": "primary"
+  },
+  {
+   "id": "breezeblock",
+   "name": "Breezeblock",
+   "role": "lightweight",
+   "statMods": {
+    "speed": -1,
+    "acceleration": 2,
+    "weight": -2,
+    "handling": 0,
+    "driftCharge": 1
+   },
+   "statBlurb": "Featherweight with instant pickup.",
+   "defaultPaint": {
+    "primary": "#E4E0D6",
+    "secondary": "#9CC43A",
+    "trim": "#8E959C"
+   },
+   "dimensionsM": {
+    "length": 1.9,
+    "width": 1.45,
+    "height": 0.85
+   },
+   "liverySlot": "primary"
+  },
+  {
+   "id": "channel-gt",
+   "name": "Channel GT",
+   "role": "top speed",
+   "statMods": {
+    "speed": 2,
+    "acceleration": -2,
+    "weight": 1,
+    "handling": -1,
+    "driftCharge": 0
+   },
+   "statBlurb": "Highest top speed; needs room.",
+   "defaultPaint": {
+    "primary": "#3B4048",
+    "secondary": "#2E7BE0",
+    "trim": "#15171A"
+   },
+   "dimensionsM": {
+    "length": 2.15,
+    "width": 1.5,
+    "height": 0.75
+   },
+   "liverySlot": "primary"
+  },
+  {
+   "id": "tongkang",
+   "name": "Tongkang",
+   "role": "momentum",
+   "statMods": {
+    "speed": 1,
+    "acceleration": -1,
+    "weight": 1,
+    "handling": 0,
+    "driftCharge": -1
+   },
+   "statBlurb": "Carries speed well once moving.",
+   "defaultPaint": {
+    "primary": "#8A5530",
+    "secondary": "#24503F",
+    "trim": "#C29A4B"
+   },
+   "dimensionsM": {
+    "length": 2.05,
+    "width": 1.5,
+    "height": 0.9
+   },
+   "liverySlot": "secondary"
+  },
+  {
+   "id": "louvre",
+   "name": "Louvre",
+   "role": "handling",
+   "statMods": {
+    "speed": -1,
+    "acceleration": 1,
+    "weight": -1,
+    "handling": 2,
+    "driftCharge": -1
+   },
+   "statBlurb": "Turns tightest; made for shophouse lanes.",
+   "defaultPaint": {
+    "primary": "#C0644A",
+    "secondary": "#8CC7AE",
+    "trim": "#EADFC8"
+   },
+   "dimensionsM": {
+    "length": 1.95,
+    "width": 1.4,
+    "height": 0.95
+   },
+   "liverySlot": "primary"
+  },
+  {
+   "id": "hauler",
+   "name": "Container Hauler",
+   "role": "heavyweight",
+   "statMods": {
+    "speed": 1,
+    "acceleration": -1,
+    "weight": 2,
+    "handling": -1,
+    "driftCharge": -1
+   },
+   "statBlurb": "Shoves through traffic.",
+   "defaultPaint": {
+    "primary": "#C9962E",
+    "secondary": "#3A3D41",
+    "trim": "#E8E4DA"
+   },
+   "dimensionsM": {
+    "length": 2.1,
+    "width": 1.6,
+    "height": 1
+   },
+   "liverySlot": "secondary"
+  }
+ ],
+ "items": [
+  {
+   "id": "kopi_boost",
+   "name": "Kopi Dabao",
+   "set": "core",
+   "iconColor": "#B9804A",
+   "sizeM": 0.8,
+   "variants": [
+    {
+     "id": "kopi_x3",
+     "name": "Kopi Carrier",
+     "charges": 3,
+     "look": "Three bags hung from one red string loop."
+    }
+   ]
+  },
+  {
+   "id": "takraw_ball",
+   "name": "Takraw Ball",
+   "set": "core",
+   "iconColor": "#E2A93B",
+   "sizeM": 0.8,
+   "variants": [
+    {
+     "id": "takraw_x3",
+     "name": "Takraw Trio",
+     "charges": 3,
+     "look": "Three balls trailing in a line."
+    }
+   ]
+  },
+  {
+   "id": "homing_kite",
+   "name": "Chaser Kite",
+   "set": "core",
+   "iconColor": "#E8499A",
+   "sizeM": 1,
+   "variants": [
+    {
+     "id": "kite_x3",
+     "name": "Kite Trio",
+     "charges": 3,
+     "look": "Three kites fanned behind the kart."
+    }
+   ]
+  },
+  {
+   "id": "durian_trap",
+   "name": "Durian Drop",
+   "set": "core",
+   "iconColor": "#9BA83A",
+   "sizeM": 1,
+   "variants": [
+    {
+     "id": "durian_x3",
+     "name": "Durian Trio",
+     "charges": 3,
+     "look": "Three durians in a trailing line."
+    }
+   ]
+  },
+  {
+   "id": "sky_toll",
+   "name": "Sky Toll",
+   "set": "core",
+   "iconColor": "#FF3B3B",
+   "sizeM": 2.5,
+   "variants": []
+  },
+  {
+   "id": "showtime",
+   "name": "Showtime",
+   "set": "core",
+   "iconColor": "#FFD27A",
+   "sizeM": 0.8,
+   "variants": []
+  },
+  {
+   "id": "chope_lane",
+   "name": "Chope Packet",
+   "set": "core",
+   "iconColor": "#6EC3F0",
+   "sizeM": 0.8,
+   "variants": []
+  },
+  {
+   "id": "guli_tin",
+   "name": "Guli Tin",
+   "set": "extra",
+   "iconColor": "#A9B4BC",
+   "sizeM": 0.8,
+   "variants": []
+  },
+  {
+   "id": "ice_kacang",
+   "name": "Ice Kacang",
+   "set": "extra",
+   "iconColor": "#3CC46A",
+   "sizeM": 1,
+   "variants": []
+  },
+  {
+   "id": "tow_line",
+   "name": "Tow Line",
+   "set": "extra",
+   "iconColor": "#3D5BFF",
+   "sizeM": 0.8,
+   "variants": []
+  },
+  {
+   "id": "guli",
+   "name": "Guli",
+   "color": "#35D0C0",
+   "sizeM": 0.6
+  },
+  {
+   "id": "tingkat",
+   "name": "Tingkat",
+   "color": "#2BB58F",
+   "sizeM": 1.2
+  }
+ ],
+ "drift": [
+  {
+   "level": 1,
+   "name": "Spark",
+   "color": "#FFC233"
+  },
+  {
+   "level": 2,
+   "name": "Flare",
+   "color": "#FF3D7F"
+  },
+  {
+   "level": 3,
+   "name": "Surge",
+   "color": "#19E3C1"
+  }
+ ]
+}

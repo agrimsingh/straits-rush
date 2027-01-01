@@ -1,0 +1,22 @@
+[
+ {"osm": "w182819157", "name": "The Merlion", "category": "attraction", "subcategory": "statue", "weight": 0.35},
+ {"osm": "w171142595", "category": "attraction", "subcategory": "conservatory", "weight": 0.22},
+ {"osm": "w171142597", "category": "attraction", "subcategory": "conservatory", "weight": 0.22},
+ {"osm": "w171979084", "category": "attraction", "subcategory": "garden", "weight": 0.35},
+ {"osm": "w21587770", "name": "The Padang", "category": "park", "subcategory": "field", "weight": 0.15},
+ {"osm": "w116800998", "name": "Sands SkyPark", "category": "attraction", "subcategory": "observation_deck", "weight": 0.35, "level": 56},
+ {"osm": "n1315968963", "skip": true},
+ {"osm": "w45098520", "category": "hawker", "subcategory": "hawker_centre", "weight": 0.2, "evening": true},
+ {"osm": "n2601316092", "category": "attraction", "subcategory": "district", "weight": 0.2},
+ {"osm": "n13348031188", "category": "attraction", "subcategory": "district", "weight": 0.1},
+ {"osm": "w164882626", "category": "attraction", "subcategory": "street_market", "weight": 0.2},
+ {"osm": "w172999759", "category": "attraction", "subcategory": "heritage_complex", "weight": 0.15},
+ {"osm": "n10310520680", "name": "Spectra Light & Water Show", "category": "attraction", "subcategory": "light_show", "weight": 0.2, "evening": true},
+ {"osm": "w46594825", "category": "civic", "subcategory": "courthouse", "weight": 0.25},
+ {"osm": "r6985173", "category": "civic", "subcategory": "parliament", "weight": 0.25},
+ {"osm": "w150819013", "name": "Marina Barrage", "category": "attraction", "subcategory": "attraction", "weight": 0.2},
+ {"osm": "w41662337", "skip": true},
+ {"osm": "w251802411", "skip": true},
+ {"osm": "w298087575", "skip": true},
+ {"osm": "w172750696", "skip": true}
+]

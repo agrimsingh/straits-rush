@@ -1,0 +1,1700 @@
+{
+ "platforms": {
+  "NS26": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "D",
+     "level": "B4",
+     "depth": 21.4,
+     "depthEstimated": false,
+     "depthSource": "https://sgwiki.miraheze.org/wiki/Raffles_Place_station"
+    },
+    "1": {
+     "code": "B",
+     "level": "B3",
+     "depth": 15.5,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://sgwiki.miraheze.org/wiki/Raffles_Place_station"
+    }
+   },
+   "crossPlatform": true,
+   "note": "B1 Raffles Xchange shops and linkways, B2 concourse; B3 pairs EWL eastbound with NSL northbound, B4 EWL westbound with NSL southbound."
+  },
+  "EW14": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "C",
+     "level": "B4",
+     "depth": 21.4,
+     "depthEstimated": false,
+     "depthSource": "https://sgwiki.miraheze.org/wiki/Raffles_Place_station"
+    },
+    "1": {
+     "code": "A",
+     "level": "B3",
+     "depth": 15.5,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://sgwiki.miraheze.org/wiki/Raffles_Place_station"
+    }
+   },
+   "crossPlatform": true
+  },
+  "NS25": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "C",
+     "level": "B3",
+     "depth": 22,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/City_Hall_MRT_station"
+    },
+    "1": {
+     "code": "A",
+     "level": "B2",
+     "depth": 15,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/City_Hall_MRT_station"
+    }
+   },
+   "crossPlatform": true,
+   "note": "B1 concourse; B2 pairs NSL northbound with EWL westbound, B3 NSL southbound with EWL eastbound."
+  },
+  "EW13": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "B",
+     "level": "B2",
+     "depth": 15,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/City_Hall_MRT_station"
+    },
+    "1": {
+     "code": "D",
+     "level": "B3",
+     "depth": 22,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/City_Hall_MRT_station"
+    }
+   },
+   "crossPlatform": true
+  },
+  "CC34": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "D",
+     "level": "B3",
+     "depth": 21,
+     "depthEstimated": false,
+     "depthSource": "https://ms.wikipedia.org/wiki/Stesen_MRT_Bayfront"
+    },
+    "1": {
+     "code": "B",
+     "level": "B2",
+     "depth": 14,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://ms.wikipedia.org/wiki/Stesen_MRT_Bayfront"
+    }
+   },
+   "crossPlatform": true,
+   "note": "B1 concourse with underpass to Gardens by the Bay; B2 pairs DTL eastbound with CCL clockwise, B3 DTL westbound with CCL anticlockwise. Design excavation depth 24 m (https://www.newcivilengineer.com/archive/downtown-looks-up-in-singapore-21-04-2008/)."
+  },
+  "DT16": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B2",
+     "depth": 14,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://ms.wikipedia.org/wiki/Stesen_MRT_Bayfront"
+    },
+    "1": {
+     "code": "C",
+     "level": "B3",
+     "depth": 21,
+     "depthEstimated": false,
+     "depthSource": "https://ms.wikipedia.org/wiki/Stesen_MRT_Bayfront"
+    }
+   },
+   "crossPlatform": true
+  },
+  "CC4": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B4",
+     "depth": 24,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order"
+    },
+    "1": {
+     "code": "B",
+     "level": "B2",
+     "depth": 13,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order"
+    }
+   },
+   "note": "Four stacked side platforms; B3 and B5 are service floors. Depths of published lowest platform vary 42-43 m."
+  },
+  "DT15": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "D",
+     "level": "B6",
+     "depth": 35,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Promenade_MRT_station"
+    },
+    "1": {
+     "code": "C",
+     "level": "B7",
+     "depth": 42,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Promenade_MRT_station"
+    }
+   }
+  },
+  "TE18": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B2",
+     "depth": 23,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Maxwell_MRT_station"
+    },
+    "1": {
+     "code": "B",
+     "level": "B3",
+     "depth": 31,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Maxwell_MRT_station"
+    }
+   }
+  },
+  "TE19": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B4",
+     "depth": 30,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Shenton_Way_MRT_station"
+    },
+    "1": {
+     "code": "B",
+     "level": "B5",
+     "depth": 38,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Shenton_Way_MRT_station"
+    }
+   }
+  },
+  "TE20": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "E",
+     "level": "B4",
+     "depth": 32,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Marina_Bay_MRT_station"
+    },
+    "1": {
+     "code": "F",
+     "level": "B5",
+     "depth": 40,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Marina_Bay_MRT_station"
+    }
+   }
+  },
+  "TE24": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B1",
+     "depth": 18,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Katong_Park_MRT_station"
+    },
+    "1": {
+     "code": "B",
+     "level": "B2",
+     "depth": 26.8,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Katong_Park_MRT_station"
+    }
+   }
+  },
+  "TE25": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B2",
+     "depth": 17,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Tanjong_Katong_MRT_station"
+    },
+    "1": {
+     "code": "B",
+     "level": "B3",
+     "depth": 25,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Tanjong_Katong_MRT_station"
+    }
+   }
+  },
+  "CC32": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B2",
+     "depth": 22,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Prince_Edward_Road_MRT_station"
+    },
+    "1": {
+     "code": "B",
+     "level": "B3",
+     "depth": 30,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Prince_Edward_Road_MRT_station"
+    }
+   }
+  },
+  "TE12": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "A",
+     "level": "B1",
+     "depth": 12,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order"
+    },
+    "1": {
+     "code": "B",
+     "level": "B3",
+     "depth": 24,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order"
+    }
+   }
+  },
+  "DT10": {
+   "layout": "stacked",
+   "faces": {
+    "0": {
+     "code": "B",
+     "level": "B2",
+     "depth": 20,
+     "depthEstimated": true,
+     "depthSource": "estimate from level order and https://en.wikipedia.org/wiki/Stevens_MRT_station"
+    },
+    "1": {
+     "code": "A",
+     "level": "B4",
+     "depth": 34.2,
+     "depthEstimated": false,
+     "depthSource": "https://en.wikipedia.org/wiki/Stevens_MRT_station"
+    }
+   }
+  },
+  "TE11": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 27,
+   "depthSource": "inferred between the DTL levels",
+   "depthEstimated": true
+  },
+  "NS24": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 15,
+   "depthSource": "typical depth of 1987 NSL stations; three levels originally",
+   "depthEstimated": true,
+   "note": "Three island platforms on three levels; NSL B3, CCL B4, NEL B5. 55 m travelators link NEL and NSL."
+  },
+  "CC1": {
+   "layout": "island",
+   "level": "B4",
+   "depth": 22,
+   "depthSource": "inferred between B3 and the measured B5 depth",
+   "depthEstimated": true,
+   "faces": {
+    "0": {
+     "code": "A"
+    },
+    "1": {
+     "code": "B",
+     "bothWays": true
+    }
+   }
+  },
+  "NE6": {
+   "layout": "island",
+   "level": "B5",
+   "depth": 28,
+   "depthSource": "https://en.wikipedia.org/wiki/Dhoby_Ghaut_MRT_station"
+  },
+  "NE4": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 25,
+   "depthSource": "https://en.wikipedia.org/wiki/Chinatown_MRT_station",
+   "note": "NEL concourse and DTL platforms share one floor; NEL platforms one floor below. Some guides label both B2.",
+   "signLevel": "B2"
+  },
+  "DT19": {
+   "layout": "side",
+   "level": "B2",
+   "depth": 17,
+   "depthSource": "inferred one floor above the NEL platforms (https://en.wikipedia.org/wiki/Chinatown_MRT_station)",
+   "depthEstimated": true,
+   "faces": {
+    "0": {
+     "code": "D"
+    },
+    "1": {
+     "code": "C"
+    }
+   }
+  },
+  "CC33": {
+   "layout": "island",
+   "level": "B1",
+   "depth": 10,
+   "depthSource": "inferred: CCL crosses above the NSL",
+   "depthEstimated": true,
+   "faces": {
+    "0": {
+     "code": "C"
+    },
+    "1": {
+     "code": "D"
+    }
+   }
+  },
+  "NS27": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 18.5,
+   "depthSource": "inferred: NSL runs below the CCL here",
+   "depthEstimated": true
+  },
+  "EW16": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 15,
+   "depthSource": "typical depth of 1987 EWL stations",
+   "depthEstimated": true
+  },
+  "TE17": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 15,
+   "depthSource": "inferred from shared B2 level with the EWL",
+   "depthEstimated": true
+  },
+  "NE3": {
+   "layout": "island",
+   "level": "B4",
+   "depth": 27,
+   "depthSource": "https://en.wikipedia.org/wiki/Outram_Park_MRT_station",
+   "faces": {
+    "0": {
+     "code": "D"
+    },
+    "1": {
+     "code": "C"
+    }
+   }
+  },
+  "EW12": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "DT14": {
+   "layout": "island",
+   "level": "B5",
+   "depth": 26,
+   "depthSource": "https://en.wikipedia.org/wiki/Bugis_MRT_station",
+   "faces": {
+    "0": {
+     "code": "B"
+    },
+    "1": {
+     "code": "A"
+    }
+   }
+  },
+  "DT17": {
+   "layout": "side",
+   "level": "B2",
+   "depth": 22,
+   "depthSource": "https://www.newcivilengineer.com/archive/downtown-looks-up-in-singapore-21-04-2008/ (typical 24-25 m excavation on DTL1)",
+   "depthEstimated": true
+  },
+  "DT18": {
+   "layout": "side",
+   "level": "B2",
+   "depth": 12,
+   "depthSource": "https://www.newcivilengineer.com/archive/downtown-looks-up-in-singapore-21-04-2008/ (shallow station; DTL passes over the stacked EWL tunnels)",
+   "depthEstimated": true
+  },
+  "CC3": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 26,
+   "depthSource": "estimate: deep station designed for an unbuilt vehicular underpass above the platforms",
+   "depthEstimated": true
+  },
+  "EW15": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 18,
+   "depthSource": "estimate from B3 platform level",
+   "depthEstimated": true
+  },
+  "NS23": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "NS28": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "NE5": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 22.2,
+   "depthSource": "https://en.wikipedia.org/wiki/Clarke_Quay_MRT_station"
+  },
+  "CC2": {
+   "layout": "island",
+   "level": "B5",
+   "depth": 35,
+   "depthSource": "https://en.wikipedia.org/wiki/Bras_Basah_MRT_station"
+  },
+  "CC5": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 21.5,
+   "depthSource": "https://en.wikipedia.org/wiki/Nicoll_Highway_MRT_station"
+  },
+  "CC30": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 20,
+   "depthSource": "https://en.wikipedia.org/wiki/Keppel_MRT_station"
+  },
+  "CC31": {
+   "layout": "island",
+   "level": "B4",
+   "depth": 28,
+   "depthSource": "https://en.wikipedia.org/wiki/Cantonment_MRT_station"
+  },
+  "DT20": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 17.5,
+   "depthSource": "https://en.wikipedia.org/wiki/Fort_Canning_MRT_station"
+  },
+  "DT21": {
+   "layout": "island",
+   "level": "B6",
+   "depth": 43,
+   "depthSource": "https://en.wikipedia.org/wiki/Bencoolen_MRT_station"
+  },
+  "TE15": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 21,
+   "depthSource": "https://en.wikipedia.org/wiki/Great_World_MRT_station"
+  },
+  "TE23": {
+   "layout": "side",
+   "level": "B2",
+   "depth": 15.3,
+   "depthSource": "https://en.wikipedia.org/wiki/Tanjong_Rhu_MRT_station"
+  },
+  "TE16": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 30,
+   "depthSource": "https://awards.ita-aites.org/images/Proceedings/2017/12-Box%20Jack%20Tunnel%20Boring%20Machine.pdf"
+  },
+  "TE22": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 21,
+   "depthSource": "https://www.nishimatsu.co.jp/ourworks/facility/railroad/t228.html"
+  },
+  "NE1": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 18.5,
+   "depthSource": "https://en.wikipedia.org/wiki/HarbourFront_MRT_station"
+  },
+  "CC29": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "NS21": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 15,
+   "depthSource": "https://en.wikipedia.org/wiki/Newton_MRT_station"
+  },
+  "NS20": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 15,
+   "depthSource": "https://en.wikipedia.org/wiki/Novena_MRT_station"
+  },
+  "NS22": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 22,
+   "depthSource": "inferred from B3 level",
+   "depthEstimated": true
+  },
+  "TE14": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 30,
+   "depthSource": "https://en.wikipedia.org/wiki/Orchard_MRT_station"
+  },
+  "TE9": {
+   "layout": "island",
+   "depth": 35,
+   "depthSource": "https://en.wikipedia.org/wiki/Caldecott_MRT_station"
+  },
+  "DT35": {
+   "layout": "island",
+   "depth": 25,
+   "depthSource": "https://en.wikipedia.org/wiki/Expo_MRT_station"
+  },
+  "CG2": {
+   "layout": "island",
+   "depth": 18.5,
+   "depthSource": "https://en.wikipedia.org/wiki/Changi_Airport_MRT_station"
+  },
+  "TE2": {
+   "layout": "island",
+   "depth": 24,
+   "depthSource": "https://en.wikipedia.org/wiki/Woodlands_MRT_station"
+  },
+  "TE3": {
+   "layout": "island",
+   "depth": 22,
+   "depthSource": "https://en.wikipedia.org/wiki/Woodlands_South_MRT_station"
+  },
+  "TE7": {
+   "layout": "island",
+   "depth": 20,
+   "depthSource": "https://en.wikipedia.org/wiki/Bright_Hill_MRT_station"
+  },
+  "TE8": {
+   "layout": "island",
+   "depth": 20,
+   "depthSource": "https://en.wikipedia.org/wiki/Upper_Thomson_MRT_station"
+  },
+  "TE26": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 22,
+   "depthSource": "https://en.wikipedia.org/wiki/Marine_Parade_MRT_station"
+  },
+  "TE30": {
+   "layout": "island",
+   "depth": 22,
+   "depthSource": "https://en.wikipedia.org/wiki/Bedok_South_MRT_station"
+  },
+  "DT36": {
+   "layout": "island",
+   "depth": 25,
+   "depthSource": "https://en.wikipedia.org/wiki/Xilin_MRT_station"
+  },
+  "DT37": {
+   "layout": "island",
+   "depth": 27,
+   "depthSource": "https://en.wikipedia.org/wiki/Sungei_Bedok_MRT_station",
+   "level": "B3"
+  },
+  "TE31": {
+   "layout": "island",
+   "level": "B2",
+   "depth": 19,
+   "depthEstimated": true,
+   "depthSource": "inferred one floor above the DTL platforms (https://en.wikipedia.org/wiki/Sungei_Bedok_MRT_station)"
+  },
+  "NS17": {
+   "layout": "side",
+   "depth": 4,
+   "depthSource": "at-grade (subsurface) platforms",
+   "depthEstimated": true
+  },
+  "NS12": {
+   "layout": "side"
+  },
+  "EW22": {
+   "layout": "side"
+  },
+  "DT26": {
+   "layout": "side"
+  },
+  "EW30": {
+   "layout": "island"
+  },
+  "NE9": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "NE8": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC7": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC8": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC21": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC27": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC28": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC6": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC9": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "CC19": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "NE7": {
+   "layout": "island",
+   "level": "B2"
+  },
+  "DT9": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 28,
+   "depthSource": "inferred below the CCL station",
+   "depthEstimated": true
+  },
+  "DT13": {
+   "layout": "island",
+   "level": "B3"
+  },
+  "DT24": {
+   "layout": "island",
+   "level": "B3"
+  },
+  "TE13": {
+   "layout": "island",
+   "level": "B3"
+  },
+  "CC20": {
+   "layout": "island",
+   "level": "B3"
+  },
+  "DT11": {
+   "layout": "island",
+   "level": "B4",
+   "depth": 27,
+   "depthSource": "inferred below the 15 m NSL station",
+   "depthEstimated": true
+  },
+  "DT12": {
+   "layout": "island",
+   "level": "B3",
+   "depth": 28,
+   "depthSource": "inferred below the NEL tunnels (https://en.wikipedia.org/wiki/Little_India_MRT_station)",
+   "depthEstimated": true
+  }
+ },
+ "stations": {
+  "raffles-place": {
+   "concourse": "B2",
+   "levels": [
+    [
+     "B1",
+     "shops and linkways"
+    ],
+    [
+     "B2",
+     "concourse"
+    ],
+    [
+     "B3",
+     "upper platforms A/B"
+    ],
+    [
+     "B4",
+     "lower platforms C/D"
+    ]
+   ]
+  },
+  "city-hall": {
+   "concourse": "B1",
+   "levels": [
+    [
+     "B1",
+     "concourse"
+    ],
+    [
+     "B2",
+     "upper platforms A/B"
+    ],
+    [
+     "B3",
+     "lower platforms C/D"
+    ]
+   ]
+  },
+  "bayfront": {
+   "concourse": "B1",
+   "levels": [
+    [
+     "B1",
+     "concourse"
+    ],
+    [
+     "B2",
+     "upper platforms A/B"
+    ],
+    [
+     "B3",
+     "lower platforms C/D"
+    ]
+   ]
+  },
+  "chinatown": {
+   "concourse": "B1",
+   "levels": [
+    [
+     "B1",
+     "DTL concourse"
+    ],
+    [
+     "B2",
+     "NEL concourse and DTL platforms C/D"
+    ],
+    [
+     "B3",
+     "NEL platforms A/B"
+    ]
+   ]
+  },
+  "dhoby-ghaut": {
+   "concourse": "B2",
+   "levels": [
+    [
+     "B1",
+     "retail and unpaid linkway"
+    ],
+    [
+     "B2",
+     "NSL and NEL concourses"
+    ],
+    [
+     "B3",
+     "NSL platforms, transfer hall, CCL concourse"
+    ],
+    [
+     "B4",
+     "CCL platforms"
+    ],
+    [
+     "B5",
+     "NEL platforms"
+    ]
+   ]
+  },
+  "promenade": {
+   "concourse": "B1",
+   "levels": [
+    [
+     "B1",
+     "CCL concourse"
+    ],
+    [
+     "B2",
+     "CCL platform B"
+    ],
+    [
+     "B3",
+     "service"
+    ],
+    [
+     "B4",
+     "CCL platform A and DTL transfer concourse"
+    ],
+    [
+     "B5",
+     "service"
+    ],
+    [
+     "B6",
+     "DTL platform D"
+    ],
+    [
+     "B7",
+     "DTL platform C"
+    ]
+   ]
+  },
+  "marina-bay": {
+   "concourse": "B1",
+   "levels": [
+    [
+     "B1",
+     "NSL/TEL concourse and CCL platforms"
+    ],
+    [
+     "B2",
+     "NSL platforms and CCL concourse"
+    ],
+    [
+     "B4",
+     "TEL platform E"
+    ],
+    [
+     "B5",
+     "TEL platform F"
+    ]
+   ],
+   "opened": "1989-11-04"
+  }
+ },
+ "exits": {
+  "aljunied": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "bayfront": {
+   "inaccessible": [
+    "A"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "bearings": {
+    "C": 305,
+    "D": 125,
+    "E": 125
+   }
+  },
+  "bencoolen": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "bendemeer": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "boon-keng": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "botanic-gardens": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "bras-basah": {
+   "inaccessible": [
+    "A",
+    "D",
+    "E"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  "bugis": {
+   "inaccessible": [
+    "A",
+    "C"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  "cantonment": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "chinatown": {
+   "inaccessible": [
+    "A",
+    "D",
+    "E"
+   ],
+   "known": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "extra": {
+    "H": {
+     "osm": "n13568316676",
+     "kind": "building-link"
+    }
+   },
+   "bearings": {
+    "C": 317
+   }
+  },
+  "city-hall": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "clarke-quay": {
+   "inaccessible": [
+    "B",
+    "C",
+    "F",
+    "G"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  "commonwealth": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "dakota": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "dhoby-ghaut": {
+   "inaccessible": [
+    "C",
+    "D"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "extra": {
+    "G": {
+     "lonlat": [
+      103.84571,
+      1.29947
+     ],
+     "kind": "building-link"
+    }
+   },
+   "bearings": {
+    "B": 18
+   }
+  },
+  "downtown": {
+   "inaccessible": [
+    "A"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "extra": {
+    "G": {
+     "osm": "n12976182842",
+     "kind": "building-link"
+    }
+   }
+  },
+  "esplanade": {
+   "inaccessible": [
+    "E"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  "eunos": {
+   "inaccessible": [
+    "A"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "farrer-park": {
+   "inaccessible": [
+    "B",
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+   ]
+  },
+  "farrer-road": {
+   "inaccessible": [
+    "A"
+   ],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "fort-canning": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "gardens-by-the-bay": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "geylang-bahru": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "great-world": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "harbourfront": {
+   "inaccessible": [
+    "D"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  "havelock": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "holland-village": {
+   "inaccessible": [
+    "A",
+    "B"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "jalan-besar": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "kallang": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "katong-park": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2"
+   ]
+  },
+  "keppel": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "labrador-park": {
+   "inaccessible": [],
+   "known": [
+    "A"
+   ]
+  },
+  "lavender": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "little-india": {
+   "inaccessible": [
+    "E"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ]
+  },
+  "marina-bay": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "marina-south-pier": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "marine-parade": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "maxwell": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "mountbatten": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "napier": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2"
+   ]
+  },
+  "newton": {
+   "inaccessible": [
+    "B"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "nicoll-highway": {
+   "inaccessible": [
+    "B"
+   ],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "novena": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "orchard-boulevard": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2"
+   ]
+  },
+  "orchard": {
+   "inaccessible": [
+    "4",
+    "6",
+    "9"
+   ],
+   "known": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  "outram-park": {
+   "inaccessible": [
+    "5"
+   ],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  },
+  "paya-lebar": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ]
+  },
+  "prince-edward-road": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2"
+   ]
+  },
+  "promenade": {
+   "inaccessible": [
+    "B"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "queenstown": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "raffles-place": {
+   "inaccessible": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "extra": {
+    "K": {
+     "osm": "n10277858575",
+     "kind": "building-link"
+    },
+    "L": {
+     "osm": "n10277858574",
+     "kind": "building-link"
+    },
+    "M": {
+     "osm": "n10277858573",
+     "kind": "building-link"
+    }
+   },
+   "bearings": {
+    "A": 4,
+    "B": 181,
+    "E": 185,
+    "D": 230,
+    "H": 95,
+    "J": 135
+   },
+   "links": [
+    "D"
+   ]
+  },
+  "redhill": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "rochor": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "shenton-way": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "somerset": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "stadium": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  },
+  "stevens": {
+   "inaccessible": [
+    "4"
+   ],
+   "known": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "tanjong-katong": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "tanjong-pagar": {
+   "inaccessible": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K"
+   ],
+   "extra": {
+    "J": {
+     "osm": "n6033450179",
+     "kind": "street"
+    },
+    "K": {
+     "osm": "n1839626477",
+     "kind": "building-link"
+    }
+   }
+  },
+  "tanjong-rhu": {
+   "inaccessible": [],
+   "known": [
+    "1",
+    "2"
+   ]
+  },
+  "telok-ayer": {
+   "inaccessible": [
+    "B",
+    "C"
+   ],
+   "known": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  "telok-blangah": {
+   "inaccessible": [],
+   "known": [
+    "A"
+   ]
+  },
+  "tiong-bahru": {
+   "inaccessible": [],
+   "known": [
+    "A",
+    "B"
+   ]
+  }
+ },
+ "aliases": {
+  "CE1": "CC34",
+  "CE2": "CC33"
+ },
+ "crossPlatform": [
+  [
+   "NS26",
+   "EW14"
+  ],
+  [
+   "NS25",
+   "EW13"
+  ],
+  [
+   "CC34",
+   "DT16"
+  ],
+  [
+   "NS1",
+   "EW24"
+  ]
+ ],
+ "unpaid": [
+  [
+   "NS21",
+   "DT11"
+  ],
+  [
+   "EW2",
+   "DT32"
+  ],
+  [
+   "DT1",
+   "BP6"
+  ]
+ ],
+ "walkLinks": [
+  [
+   "NS25",
+   "CC3"
+  ],
+  [
+   "DT21",
+   "CC2"
+  ],
+  [
+   "NS26",
+   "DT17"
+  ],
+  [
+   "DT19",
+   "DT18"
+  ],
+  [
+   "DT13",
+   "DT22"
+  ],
+  [
+   "NS26",
+   "DT18"
+  ]
+ ],
+ "featured": [
+  "raffles-place",
+  "bayfront",
+  "chinatown",
+  "dhoby-ghaut"
+ ],
+ "newerAbove": [
+  {
+   "above": "DTL",
+   "below": "EWL",
+   "lonlat": [
+    103.8493,
+    1.2813
+   ],
+   "why": "DTL tunnels pass over the stacked EWL tunnels at Cross St / Robinson Rd"
+  }
+ ]
+}

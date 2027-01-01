@@ -1,0 +1,885 @@
+{
+ "lobby-glass": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.47,
+  "out": 0.12,
+  "tris": [
+   150,
+   24
+  ],
+  "panes": [
+   [
+    0.35,
+    0.0,
+    5.65,
+    4.1,
+    -0.45
+   ]
+  ],
+  "signs": [],
+  "about": "Full-height lobby glazing 0.45 m behind clad piers, with deep mullions and a projecting fascia."
+ },
+ "lobby-entry": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.62,
+  "out": 0.25,
+  "tris": [
+   236,
+   36
+  ],
+  "panes": [
+   [
+    0.7,
+    0.0,
+    5.3,
+    3.7,
+    -0.6
+   ]
+  ],
+  "signs": [
+   [
+    1.0,
+    4.05,
+    5.0,
+    4.65,
+    0.02
+   ]
+  ],
+  "about": "Entrance portal with a pair of doors, side lights and a name band."
+ },
+ "shop-front": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.27,
+  "out": 0.14,
+  "tris": [
+   146,
+   32
+  ],
+  "panes": [
+   [
+    0.3,
+    0.0,
+    5.7,
+    3.4,
+    -0.25
+   ]
+  ],
+  "signs": [
+   [
+    0.45,
+    3.62,
+    5.55,
+    4.35,
+    0.16
+   ]
+  ],
+  "about": "Shopfront with a fascia board, stall riser and an off-centre door."
+ },
+ "wall-clad": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.15,
+  "out": 0.14,
+  "tris": [
+   324,
+   26
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Jointed stone cladding between projecting piers, over a darker plinth and under a cornice."
+ },
+ "wall-plain": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.02,
+  "out": -0.0,
+  "tris": [
+   64,
+   4
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Plain rendered wall with a skirting and one bulkhead light."
+ },
+ "wall-door": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.02,
+  "out": 0.11,
+  "tris": [
+   86,
+   14
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Plain rendered wall with one flush door and a small plate beside it."
+ },
+ "lobby-tall": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 6.4,
+  "back": 0.42,
+  "out": 0.37,
+  "tris": [
+   106,
+   32
+  ],
+  "panes": [
+   [
+    0.12,
+    0.0,
+    5.88,
+    3.5,
+    -0.4
+   ],
+   [
+    0.12,
+    3.8,
+    5.88,
+    6.2,
+    -0.4
+   ]
+  ],
+  "signs": [],
+  "about": "Double-height glazed front with deep mullion fins and a projecting transom band at mezzanine level."
+ },
+ "wall-metal": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.1,
+  "out": 0.1,
+  "tris": [
+   108,
+   14
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Large metal panels set at alternating depths between standing fins."
+ },
+ "entry-raised": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 1.82,
+  "out": 0.08,
+  "tris": [
+   148,
+   56
+  ],
+  "panes": [
+   [
+    0.3,
+    0.75,
+    5.7,
+    3.8,
+    -1.8
+   ]
+  ],
+  "signs": [
+   [
+    0.6,
+    3.98,
+    5.4,
+    4.47,
+    0.1
+   ]
+  ],
+  "about": "Raised entrance: steps up to glazing behind a low balustrade wall, with a name band."
+ },
+ "wall-service": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.26,
+  "out": 0.23,
+  "tris": [
+   478,
+   68
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Clad wall with a recessed steel service door, a louvred vent and a hose-reel cabinet."
+ },
+ "wall-window": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.52,
+  "out": 0.4,
+  "tris": [
+   280,
+   42
+  ],
+  "panes": [
+   [
+    1.0,
+    0.9,
+    5.0,
+    3.5,
+    -0.5
+   ]
+  ],
+  "signs": [],
+  "about": "Solid wall with one window 0.5 m deep, a projecting sill and a hood."
+ },
+ "deck-open": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 3.0,
+  "out": -0.0,
+  "tris": [
+   70,
+   32
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Open car park entrance with a barrier arm and headroom bar."
+ },
+ "col-round": {
+  "kind": "column",
+  "w": 0.8,
+  "h": 4.8,
+  "back": 0.44,
+  "out": 0.44,
+  "tris": [
+   188,
+   16
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Round brushed-metal column with base ring and collar."
+ },
+ "col-square": {
+  "kind": "column",
+  "w": 0.8,
+  "h": 4.8,
+  "back": 0.48,
+  "out": 0.53,
+  "tris": [
+   240,
+   28
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Square clad pier of jointed drums with plinth, capital and a wall light."
+ },
+ "col-plain": {
+  "kind": "column",
+  "w": 0.7,
+  "h": 4.8,
+  "back": 0.35,
+  "out": 0.45,
+  "tris": [
+   282,
+   8
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Square rendered column of jointed drums."
+ },
+ "bollard": {
+  "kind": "column",
+  "w": 0.16,
+  "h": 0.9,
+  "back": 0.08,
+  "out": 0.08,
+  "tris": [
+   28,
+   18
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Stainless bollard."
+ },
+ "soffit-plain": {
+  "kind": "soffit",
+  "w": 6.0,
+  "h": 3.0,
+  "back": 3.0,
+  "out": -0.0,
+  "tris": [
+   6,
+   2
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Smooth ceiling without an edge beam, with small downlights."
+ },
+ "soffit": {
+  "kind": "soffit",
+  "w": 6.0,
+  "h": 3.0,
+  "back": 3.0,
+  "out": -0.0,
+  "tris": [
+   12,
+   8
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Panelled arcade ceiling with downlights. Spans from the outer edge back by its height."
+ },
+ "floor": {
+  "kind": "floor",
+  "w": 6.0,
+  "h": 3.0,
+  "back": 3.0,
+  "out": -0.0,
+  "tris": [
+   2,
+   2
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Paved arcade floor with a kerb. Spans from the outer edge back by its height."
+ },
+ "canopy-glass": {
+  "kind": "canopy",
+  "w": 6.0,
+  "h": 1.6,
+  "back": 0.01,
+  "out": 2.4,
+  "tris": [
+   60,
+   20
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Glass canopy on steel outriggers with tie rods. Origin at the underside."
+ },
+ "canopy-slab": {
+  "kind": "canopy",
+  "w": 6.0,
+  "h": 0.5,
+  "back": 0.0,
+  "out": 3.0,
+  "tris": [
+   22,
+   10
+  ],
+  "panes": [],
+  "signs": [
+   [
+    0.8,
+    0.08,
+    5.2,
+    0.42,
+    3.02
+   ]
+  ],
+  "about": "Deep solid entrance canopy with a lit soffit and a name fascia. Origin at the underside."
+ },
+ "canopy-flat": {
+  "kind": "canopy",
+  "w": 6.0,
+  "h": 0.45,
+  "back": 0.0,
+  "out": 4.0,
+  "tris": [
+   32,
+   6
+  ],
+  "panes": [],
+  "signs": [
+   [
+    0.8,
+    0.08,
+    5.2,
+    0.37,
+    4.02
+   ]
+  ],
+  "about": "Cantilevered flat canopy with a slim fascia and downlights. Origin at the underside."
+ },
+ "steps": {
+  "kind": "canopy",
+  "w": 6.0,
+  "h": 0.6,
+  "back": 0.0,
+  "out": 2.2,
+  "tris": [
+   112,
+   32
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Flight of four entrance steps with a landing. Origin at the foot of the lowest riser line on the wall."
+ },
+ "win-punched": {
+  "kind": "upper",
+  "w": 3.2,
+  "h": 3.6,
+  "back": 0.27,
+  "out": 0.12,
+  "tris": [
+   84,
+   30
+  ],
+  "panes": [
+   [
+    0.7,
+    0.9,
+    2.5,
+    2.9,
+    -0.25
+   ]
+  ],
+  "signs": [],
+  "about": "Punched window in render with a projecting sill and slim surround."
+ },
+ "win-ribbon": {
+  "kind": "upper",
+  "w": 3.6,
+  "h": 3.8,
+  "back": 0.42,
+  "out": 0.15,
+  "tris": [
+   64,
+   12
+  ],
+  "panes": [
+   [
+    0.0,
+    1.1,
+    3.6,
+    3.1,
+    -0.4
+   ]
+  ],
+  "signs": [],
+  "about": "Ribbon glazing set back behind a precast spandrel band."
+ },
+ "win-coffer": {
+  "kind": "upper",
+  "w": 3.6,
+  "h": 3.8,
+  "back": 0.62,
+  "out": -0.0,
+  "tris": [
+   58,
+   22
+  ],
+  "panes": [
+   [
+    0.3,
+    0.7,
+    3.3,
+    3.3,
+    -0.6
+   ]
+  ],
+  "signs": [],
+  "about": "Deep precast coffer around a wide window."
+ },
+ "louvre-bay": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 5.0,
+  "back": 2.2,
+  "out": -0.0,
+  "tris": [
+   330,
+   48
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Framed bay: piers 0.45 m proud of the spandrel, modelled louvres 0.95 m deep and an open slot under the head beam."
+ },
+ "clad-stagger": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 7.0,
+  "back": 0.04,
+  "out": -0.0,
+  "tris": [
+   276,
+   2
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Tall staggered metal panels with modelled shadow joints."
+ },
+ "screen-grid": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 7.0,
+  "back": 0.47,
+  "out": -0.0,
+  "tris": [
+   114,
+   64
+  ],
+  "panes": [
+   [
+    0.0,
+    0.0,
+    6.0,
+    7.0,
+    -0.45
+   ]
+  ],
+  "signs": [],
+  "about": "Open grid screen standing in front of glazing."
+ },
+ "clad-band": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 5.0,
+  "back": 0.04,
+  "out": -0.0,
+  "tris": [
+   216,
+   2
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Horizontal banded cladding with deep shadow joints."
+ },
+ "louvre-band": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 1.6,
+  "back": 0.1,
+  "out": 0.1,
+  "tris": [
+   132,
+   14
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Continuous louvred plant band."
+ },
+ "transom-band": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 1.4,
+  "back": 0.2,
+  "out": -0.0,
+  "tris": [
+   14,
+   8
+  ],
+  "panes": [
+   [
+    0.35,
+    0.0,
+    5.65,
+    1.4,
+    -0.2
+   ]
+  ],
+  "signs": [],
+  "about": "Frameless glazed band between slim piers, hung under a deeper floor."
+ },
+ "wall-jointed": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.03,
+  "out": 0.03,
+  "tris": [
+   76,
+   6
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Blank wall of modelled courses under an arcade, lit by one downlight."
+ },
+ "wall-doors": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.32,
+  "out": 0.38,
+  "tris": [
+   468,
+   114
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Coursed arcade wall under a downstand beam, with two doors recessed 0.28 m and a wall light."
+ },
+ "wall-vent-door": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.4,
+  "out": 0.38,
+  "tris": [
+   840,
+   154
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Coursed arcade wall under a downstand beam, with a louvred door, a plain door and recessed vents."
+ },
+ "wall-plant": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.56,
+  "out": 0.7,
+  "tris": [
+   754,
+   190
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Coursed wall with plant doors in a 0.4 m recess under a 0.7 m ledge, with vents and wall lights above."
+ },
+ "wall-service-course": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 4.8,
+  "back": 0.24,
+  "out": 0.38,
+  "tris": [
+   490,
+   102
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Exposed coursed wall with a double door, a stainless plant door, cameras and wall lights."
+ },
+ "col-jointed": {
+  "kind": "column",
+  "w": 0.7,
+  "h": 4.8,
+  "back": 0.35,
+  "out": 0.37,
+  "tris": [
+   430,
+   8
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Column of chamfered drums with recessed joints, a pair of wall lights and a small plate."
+ },
+ "drive": {
+  "kind": "floor",
+  "w": 6.0,
+  "h": 6.0,
+  "back": 6.0,
+  "out": -0.0,
+  "tris": [
+   10,
+   10
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Asphalt drive-through beside a raised walkway with a kerb and yellow edge lines."
+ },
+ "soffit-deep": {
+  "kind": "soffit",
+  "w": 6.0,
+  "h": 6.0,
+  "back": 6.0,
+  "out": -0.0,
+  "tris": [
+   12,
+   8
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Deep ceiling with an edge downstand and sparse downlights."
+ },
+ "transom-clear": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 1.4,
+  "back": 0.06,
+  "out": 0.02,
+  "tris": [
+   38,
+   38
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Hanging frameless glass screen."
+ },
+ "frame-open": {
+  "kind": "upper",
+  "w": 6.0,
+  "h": 5.0,
+  "back": 1.1,
+  "out": -0.0,
+  "tris": [
+   168,
+   40
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Empty structural frame matching louvre-bay, open right through."
+ },
+ "sign-hung": {
+  "kind": "canopy",
+  "w": 6.0,
+  "h": 0.7,
+  "back": 0.08,
+  "out": 0.09,
+  "tris": [
+   46,
+   20
+  ],
+  "panes": [],
+  "signs": [
+   [
+    0.9,
+    0.1,
+    5.15,
+    0.6,
+    0.1
+   ]
+  ],
+  "about": "Hanging station name board with an exit marker at its right end. Origin at its lower left."
+ },
+ "hall-steps": {
+  "kind": "ground",
+  "w": 12.0,
+  "h": 5.2,
+  "back": 6.52,
+  "out": 0.2,
+  "tris": [
+   1176,
+   250
+  ],
+  "panes": [
+   [
+    0.6,
+    0.9,
+    11.4,
+    3.8,
+    -6.5
+   ]
+  ],
+  "signs": [],
+  "about": "Open raised concourse: wide steps and handrails lead 6.5 m into a beamed hall behind a glazed screen."
+ },
+ "hall-side": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 5.2,
+  "back": 6.52,
+  "out": -0.0,
+  "tris": [
+   582,
+   102
+  ],
+  "panes": [
+   [
+    0.3,
+    0.9,
+    5.7,
+    3.8,
+    -6.5
+   ]
+  ],
+  "signs": [],
+  "about": "Continuation of hall-steps: raised floor behind a balustrade and glass screen."
+ },
+ "entry-deep": {
+  "kind": "ground",
+  "w": 8.0,
+  "h": 5.2,
+  "back": 3.22,
+  "out": 0.25,
+  "tris": [
+   424,
+   194
+  ],
+  "panes": [
+   [
+    1.2,
+    0.0,
+    6.8,
+    4.4,
+    -3.2
+   ]
+  ],
+  "signs": [
+   [
+    2.0,
+    4.68,
+    6.0,
+    5.1,
+    0.04
+   ]
+  ],
+  "about": "Hotel entrance at the back of a 3.2 m timber-lined vestibule framed by a bronze portal."
+ },
+ "wall-weathered": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 5.2,
+  "back": 0.52,
+  "out": 0.12,
+  "tris": [
+   346,
+   46
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Weathered metal panels beside a 0.4 m recessed louvre strip, with a small lit mark."
+ },
+ "lobby-deep": {
+  "kind": "ground",
+  "w": 6.0,
+  "h": 5.2,
+  "back": 1.22,
+  "out": 0.01,
+  "tris": [
+   160,
+   34
+  ],
+  "panes": [
+   [
+    0.5,
+    0.0,
+    5.5,
+    4.6,
+    -1.2
+   ]
+  ],
+  "signs": [],
+  "about": "Lobby glazing 1.2 m behind weathered metal piers, with deep mullions and a bench in front."
+ },
+ "canopy-ribbed": {
+  "kind": "canopy",
+  "w": 6.0,
+  "h": 0.6,
+  "back": 0.0,
+  "out": 5.2,
+  "tris": [
+   60,
+   48
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Cantilevered canopy with a coffered, ribbed underside and a glazed top. Origin at the underside."
+ },
+ "col-smooth": {
+  "kind": "column",
+  "w": 1.0,
+  "h": 8.0,
+  "back": 0.5,
+  "out": 0.5,
+  "tris": [
+   192,
+   20
+  ],
+  "panes": [],
+  "signs": [],
+  "about": "Tall smooth brushed-metal column with fine joints."
+ }
+}

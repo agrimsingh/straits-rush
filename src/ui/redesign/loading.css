@@ -1,0 +1,46 @@
+/* Loading: a still, unfiltered picture, so compositing leaves the GPU to the world. */
+.im-stage[data-for='loading'] { background: #1c1c1e; contain: strict; }
+.im-stage[data-for='loading']::before, .im-stage[data-for='loading']::after, .im-stage[data-for='loading'] :is(.im-grade, .im-wipe) { display: none; }
+.im-stage[data-for='loading'] .im-frame .im-drift { animation: none; filter: none; }
+.im.im-loading, .im.im-loading * { animation: none; }
+.im.im-loading .im-hl { filter: none; text-shadow: 0 calc(var(--d) * 6) 0 rgba(20, 14, 10, .6); }
+.im.im-loading .im-hl > * { mask: none; }
+.im.im-loading .im-route { filter: none; }
+.im.im-loading .im-map:has(svg) { background: none; }
+.im.im-loading .im-route .im-route-edge { stroke: rgba(16, 16, 18, .9); stroke-width: 16; }
+.im-loadart { position: absolute; inset: 0; }
+.im-loadart:empty { display: none; }
+.im-loadart > * { width: 100%; height: 100%; }
+.im-loading .im-body { top: 46%; width: calc(var(--d) * 760); }
+.im-loading .im-hl { font-size: min(calc(var(--d) * 150), calc(calc(var(--d) * 1400) / var(--len, 6))); }
+.im-loading .im-figs { flex-wrap: wrap; row-gap: calc(var(--d) * 14); }
+.im-loading .im-skid { display: none; }
+.im-cupline { display: flex; align-items: center; gap: calc(var(--d) * 12); margin-bottom: calc(var(--d) * 14); font-weight: 800; font-size: calc(var(--d) * 24); text-transform: uppercase; letter-spacing: .06em; }
+.im-cupline span { width: calc(var(--d) * 56); height: calc(var(--d) * 56); }
+.im-tags { display: flex; flex-wrap: wrap; gap: calc(var(--d) * 8) 0; margin-top: calc(var(--d) * 18) !important; font-weight: 800; font-size: calc(var(--d) * 22); text-transform: uppercase; letter-spacing: .08em; color: var(--im-yel); text-shadow: 0 1px 6px #000; }
+.im-tags span + span::before { content: '/'; margin: 0 calc(var(--d) * 14); color: var(--im-chalk); }
+.im-loading .im-loadbar { height: calc(var(--d) * 150); padding: 0 calc(var(--d) * 56) calc(var(--d) * 14); align-items: center; justify-content: space-between; gap: calc(var(--d) * 40); border-top-color: #444; border-top-width: calc(var(--d) * 10); }
+.im-prog { position: absolute; left: 0; right: 0; top: calc(var(--d) * -10); height: calc(var(--d) * 10); }
+.im-prog i { display: block; height: 100%; background: var(--im-yel); transform-origin: left; }
+.im-tip { display: flex; align-items: center; gap: calc(var(--d) * 22); max-width: calc(var(--d) * 1000); }
+.im-tip > svg { width: calc(var(--d) * 48); height: calc(var(--d) * 48); flex: none; color: var(--im-yel); }
+.im-tip small, .im-pct small { font-weight: 800; font-size: max(12px, calc(var(--d) * 18)); text-transform: uppercase; letter-spacing: .1em; color: var(--im-yel); }
+.im-tip p { font-size: calc(var(--d) * 26); line-height: 1.25; }
+.im-pct { display: flex; flex-direction: column; align-items: flex-end; }
+.im-pct small { color: inherit; }
+.im-pct b { font: 900 calc(var(--d) * 72)/1 var(--im-head); }
+@media (max-aspect-ratio: 1/1) {
+  .im.im-loading .im-hl { font-size: min(calc(var(--d) * 130), calc(calc(var(--d) * 1150) / var(--len, 6))); }
+  .im.im-loading .im-body { top: auto; width: auto; bottom: calc(var(--d) * 320); }
+  .im-loading .im-loadbar { height: calc(var(--d) * 280); padding: calc(var(--d) * 20) calc(var(--d) * 32); flex-direction: column; align-items: stretch; gap: calc(var(--d) * 10); overflow: visible; }
+  .im-pct { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+@media (min-aspect-ratio: 2/1) {
+  /* A plain gradient stands in for the mask. */
+  .im-stage[data-for='loading'] .im-frame .im-drift { mask-image: none; }
+  .im-stage[data-for='loading'] .im-frame .im-drift::after { content: ''; position: absolute; inset: 0 auto 0 -1px; width: 22%; background: linear-gradient(90deg, #141416, transparent); }
+}
+@media (min-aspect-ratio: 1/1) {
+  /* A long row of figures reaches past the wash, over bright water. */
+  .im-loading .im-wash::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 42% at 12% 78%, rgba(18, 12, 8, .72), rgba(18, 12, 8, .55) 55%, transparent); }
+}

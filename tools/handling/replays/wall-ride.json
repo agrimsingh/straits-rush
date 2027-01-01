@@ -1,0 +1,11 @@
+{
+ "name": "wall-ride",
+ "world": "wall-ride",
+ "spawns": [{"x":0,"y":0,"z":0,"heading":0}],
+ "startSpeed": [28],
+ "karts": [[
+   {"ticks": 240, "input": {"throttle":1}},
+   {"ticks": 6, "input": {"throttle":1,"drift":true}},
+   {"ticks": 480, "input": {"throttle":1}}
+ ]]
+}

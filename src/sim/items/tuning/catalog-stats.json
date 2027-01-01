@@ -1,0 +1,16 @@
+{
+ "kopi_boost": {"aim":1, "guards":false, "range":0, "duration":1.5, "value":0.59},
+ "kopi_x3": {"aim":1, "guards":false, "range":0, "duration":1.5, "value":1.55},
+ "takraw_ball": {"aim":1, "guards":true, "range":60, "duration":6, "value":0.71},
+ "takraw_x3": {"aim":1, "guards":true, "range":60, "duration":6, "value":1.71},
+ "homing_kite": {"aim":1, "guards":true, "range":230, "duration":10, "value":0.69},
+ "kite_x3": {"aim":1, "guards":true, "range":230, "duration":10, "value":1.65},
+ "durian_trap": {"aim":-1, "guards":true, "range":30, "duration":30, "value":0.59},
+ "durian_x3": {"aim":-1, "guards":true, "range":30, "duration":30, "value":1.41},
+ "sky_toll": {"aim":1, "guards":false, "range":9999, "duration":2, "value":1.25},
+ "showtime": {"aim":1, "guards":false, "range":0, "duration":7, "value":1.87},
+ "chope_lane": {"aim":1, "guards":false, "range":6, "duration":4, "value":1.02},
+ "guli_tin": {"aim":1, "guards":false, "range":0, "duration":0, "value":0.52},
+ "ice_kacang": {"aim":1, "guards":false, "range":36, "duration":2, "value":0.48},
+ "tow_line": {"aim":1, "guards":false, "range":60, "duration":2.5, "value":0.56}
+}

@@ -1,0 +1,250 @@
+{
+ "chase": {
+  "chinatown": "club-roadster/commons-130289743",
+  "esplanade": "club-roadster/commons-28416822",
+  "meadows": "club-roadster/commons-147299984",
+  "marina-night": "night-tail-lamp/commons-5468140",
+  "river": "club-roadster/commons-12695703"
+ },
+ "sheet": "club-roadster/commons-147299984",
+ "views": {
+  "kart-rear": {
+   "query": "racer=none",
+   "cam": [
+    150,
+    20,
+    3.2,
+    0.4
+   ],
+   "ref": "club-roadster/commons-28416822",
+   "crop": [
+    0.15,
+    0.3,
+    0.85,
+    0.85
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "kart-front": {
+   "query": "racer=none",
+   "cam": [
+    50,
+    18,
+    3.2,
+    0.4
+   ],
+   "ref": "club-roadster/commons-152980320",
+   "crop": [
+    0.15,
+    0.3,
+    0.85,
+    0.85
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "kart-tail": {
+   "query": "racer=none",
+   "cam": [
+    170,
+    12,
+    2.3,
+    0.4,
+    32,
+    0,
+    0.9
+   ],
+   "ref": "club-roadster/commons-12695703",
+   "crop": [
+    0.2,
+    0.2,
+    0.8,
+    0.8
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "shutter": {
+   "query": "racer=none",
+   "cam": [
+    70,
+    10,
+    1.5,
+    0.3,
+    32,
+    0.67,
+    0
+   ],
+   "ref": "shophouse-louvre/commons-1096449",
+   "crop": [
+    0.2,
+    0.2,
+    0.8,
+    0.8
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "arch": {
+   "query": "racer=none",
+   "cam": [
+    165,
+    12,
+    2.5,
+    0.62,
+    32,
+    0,
+    0.57
+   ],
+   "ref": "five-foot-way/commons-57521796",
+   "crop": [
+    0.2,
+    0.2,
+    0.8,
+    0.8
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "tyre": {
+   "query": "racer=none",
+   "cam": [
+    140,
+    12,
+    1.4,
+    0.25,
+    32,
+    0.6,
+    0.62
+   ],
+   "ref": "used-tyre/commons-95794732",
+   "crop": [
+    0.3,
+    0.15,
+    0.7,
+    0.85
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "headlamp": {
+   "query": "racer=none",
+   "cam": [
+    20,
+    10,
+    1.1,
+    0.36,
+    32,
+    0.15,
+    -0.9
+   ],
+   "ref": "club-roadster/commons-18316358",
+   "crop": [
+    0.2,
+    0.2,
+    0.8,
+    0.8
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "tail-lamp": {
+   "query": "racer=none",
+   "cam": [
+    165,
+    10,
+    0.7,
+    0.35,
+    32,
+    0.15,
+    0.9
+   ],
+   "ref": "tail-lamp/commons-48332630",
+   "crop": [
+    0.2,
+    0.2,
+    0.8,
+    0.8
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "kart-night": {
+   "query": "racer=none&light=night",
+   "cam": [
+    165,
+    16,
+    3.0,
+    0.4
+   ],
+   "ref": "night-tail-lamp/commons-5468140",
+   "crop": [
+    0.15,
+    0.3,
+    0.85,
+    0.85
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  },
+  "unseen": {
+   "query": "racer=mika",
+   "cam": [
+    215,
+    22,
+    3.6,
+    0.5
+   ],
+   "ref": "club-roadster/commons-35674833",
+   "crop": [
+    0.15,
+    0.3,
+    0.85,
+    0.85
+   ],
+   "refCrop": [
+    0.05,
+    0.1,
+    0.95,
+    0.9
+   ]
+  }
+ }
+}

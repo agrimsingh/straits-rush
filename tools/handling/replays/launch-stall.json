@@ -1,0 +1,19 @@
+{
+ "name": "launch-stall",
+ "world": "flat",
+ "spawns": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "heading": 0
+  }
+ ],
+ "countdown": 3,
+ "karts": [
+  [
+   { "ticks": 30, "input": {} },
+   { "ticks": 690, "input": { "throttle": 1 } }
+  ]
+ ]
+}

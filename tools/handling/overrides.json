@@ -1,0 +1,13 @@
+{
+  "speed.classMultiplier": { "value": { "expert": 1.35 }, "reason": "team decision for the expert class" },
+  "speed.classTop": { "value": { "expert": 37.8 }, "reason": "follows the 1.35 expert class" },
+  "boost.slowChargeScale": { "value": 0.5, "reason": "steady lines through 32-46 m corners should still charge" },
+  "wall.attachWindowAfterTrick": { "value": 2.5, "reason": "deliberate in the traversal retune: any flight off a ramp can start a ride" },
+  "rail.speed": { "value": 1.1, "reason": "rides must be worth 0.4-0.8 s, even where boost strips swallow the exit payout" },
+  "wall.speed": { "value": 1.14, "reason": "rides must be worth 0.4-0.8 s, even where boost strips swallow the exit payout" },
+  "wall.boostDuration": { "value": [0.8, 1.5, 2], "reason": "longer wall payout so a clean ride is worth 0.4-0.8 s" },
+  "wall.exitBoostDuration": { "value": 1.5, "reason": "follows the longer wall.boostDuration" },
+  "wall.chargeTime": { "value": [0.27, 0.58, 0.98], "reason": "wall charge follows distance, so tier 3 is reachable on an 80 m wall in every class" },
+  "collision.bumpImpulse": { "value": 3, "reason": "shoves now grow with closing speed; this reading is a contact with no closing speed, so it is the 3 m/s graze. A typical contact stays near 7 m/s (collision.bumpImpulseTypical)" },
+  "collision.bumpPush": { "value": 0.3, "reason": "follows the 3 m/s graze shove, since this reading is a contact with no closing speed" }
+}

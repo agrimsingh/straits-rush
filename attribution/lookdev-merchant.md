@@ -1,0 +1,9 @@
+# Merchant Road stretch
+
+`lookdev/merchant/survey.json` holds road markings, verge layout and traffic positions for Eu Tong Sen Street, Merchant Road and Read Crescent, fitted to the race corridor by `tools/lookdev/stretches/merchant/survey.py`.
+
+- Road markings, kerbs and footbridges: LTA DataMall, https://datamall.lta.gov.sg/content/datamall/en/static-data.html, and LTA Lane Marking and Arrow Marking on data.gov.sg, https://data.gov.sg/datasets/d_fa71cc0c433275f4d2b0133358cc4fbf/view and https://data.gov.sg/datasets/d_2771fb949ceea676dd3eecade3830c5b/view. Contains information from LTA DataMall geospatial datasets accessed on 2026-12-29 from LTA DataMall (Land Transport Authority) which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence. Contains information from LTA Lane Marking and LTA Arrow Marking accessed on 2026-12-29 from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence
+- Road centrelines and building outlines: © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright.
+- Layout corrections and modelled structures were observed from street photos by © Grab and KartaView Contributors (https://kartaview.org/details/8334313/0, https://kartaview.org/details/8334281/0, https://kartaview.org/details/8334265/6121, https://kartaview.org/details/8339081/5142) and by Aidan_Yanjie on Mapillary (https://www.mapillary.com/app/?pKey=1700943635158552), and further Mapillary contributors (https://www.mapillary.com/app/?pKey=1098885773104740, https://www.mapillary.com/app/?pKey=1511188379535175), all CC BY-SA 4.0. No photo pixels are shipped.
+
+Textures come from the shared material library. Signs and race graphics are drawn in code.

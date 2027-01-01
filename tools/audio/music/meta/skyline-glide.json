@@ -1,0 +1,193 @@
+{
+ "id": "skyline-glide",
+ "metrics": {
+  "music/skyline-glide.mp3": {
+   "dur": 85.106,
+   "lufs": -16.0,
+   "lufsMaxM": -12.6,
+   "lra": 3.9,
+   "truePeak": -3.43,
+   "crest": 15.3,
+   "clipped": 0,
+   "dc": 0.0,
+   "centroid": 710,
+   "flatness": 0.1368,
+   "corr": 0.62,
+   "bands": {
+    "sub": -7.8,
+    "low": -4.2,
+    "lowmid": -8.1,
+    "mid": -6.5,
+    "highmid": -13.0,
+    "high": -16.5
+   },
+   "seam": 0.31
+  },
+  "music/skyline-glide-final.mp3": {
+   "dur": 76.189,
+   "lufs": -16.0,
+   "lufsMaxM": -13.8,
+   "lra": 2.0,
+   "truePeak": -4.22,
+   "crest": 14.4,
+   "clipped": 0,
+   "dc": 0.0,
+   "centroid": 813,
+   "flatness": 0.1649,
+   "corr": 0.63,
+   "bands": {
+    "sub": -7.4,
+    "low": -4.2,
+    "lowmid": -8.9,
+    "mid": -6.6,
+    "highmid": -12.1,
+    "high": -15.0
+   },
+   "seam": 0.3
+  },
+  "music/skyline-glide-overlay.mp3": {
+   "dur": 7.459,
+   "lufs": -22.8,
+   "lufsMaxM": -21.6,
+   "lra": 0.2,
+   "truePeak": -10.15,
+   "crest": 16.3,
+   "clipped": 0,
+   "dc": -0.0,
+   "centroid": 2961,
+   "flatness": 0.292,
+   "corr": 0.75,
+   "bands": {
+    "sub": -50.5,
+    "low": -31.3,
+    "lowmid": -5.8,
+    "mid": -3.6,
+    "highmid": -9.4,
+    "high": -7.3
+   },
+   "seam": 0.33
+  },
+  "music/skyline-glide-intro.mp3": {
+   "dur": 3.093,
+   "lufs": -17.3,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -5.71,
+   "crest": 15.1,
+   "clipped": 0,
+   "dc": 2e-05,
+   "centroid": 639,
+   "flatness": 0.0321,
+   "corr": 0.56,
+   "bands": {
+    "sub": -14.2,
+    "low": -3.2,
+    "lowmid": -10.8,
+    "mid": -4.7,
+    "highmid": -12.9,
+    "high": -22.7
+   }
+  },
+  "music/skyline-glide-finalLap.mp3": {
+   "dur": 3.743,
+   "lufs": -17.9,
+   "lufsMaxM": -16.0,
+   "lra": 0.8,
+   "truePeak": -6.76,
+   "crest": 15.9,
+   "clipped": 0,
+   "dc": -2e-05,
+   "centroid": 855,
+   "flatness": 0.0883,
+   "corr": 0.59,
+   "bands": {
+    "sub": -19.6,
+    "low": -3.7,
+    "lowmid": -10.1,
+    "mid": -4.2,
+    "highmid": -11.9,
+    "high": -17.2
+   }
+  }
+ },
+ "def": {
+  "main": {
+   "file": "music/skyline-glide.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 84.905875,
+   "dur": 84.705875
+  },
+  "final": {
+   "file": "music/skyline-glide-final.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 75.989479,
+   "dur": 75.789479
+  },
+  "overlay": {
+   "file": "music/skyline-glide-overlay.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 7.258833,
+   "dur": 7.058833
+  },
+  "bpm": 136,
+  "finalBpm": 152,
+  "beatsPerBar": 4,
+  "key": 59,
+  "finalKey": 61,
+  "scale": "major",
+  "gain": -4.0,
+  "mood": "skyline",
+  "stingers": {
+   "intro": {
+    "file": "music/skyline-glide-intro.mp3",
+    "dur": 3.0926
+   },
+   "finalLap": {
+    "file": "music/skyline-glide-finalLap.mp3",
+    "dur": 3.7434
+   }
+  }
+ },
+ "sets": [
+  "bass",
+  "chimes",
+  "clap",
+  "clave",
+  "crash",
+  "crash2",
+  "flt_stac",
+  "flt_sus",
+  "frame_hi",
+  "frame_lo",
+  "frame_mute",
+  "gran",
+  "harp",
+  "hrn_stac",
+  "hrn_sus",
+  "kick",
+  "marimba",
+  "ohat",
+  "ride",
+  "rimshot",
+  "shaker",
+  "snare",
+  "solo_vln",
+  "taiko",
+  "tbn_stac",
+  "tbn_sus",
+  "tom_hi",
+  "tom_lo",
+  "tom_mid",
+  "tpt_stac",
+  "tpt_sus",
+  "tri",
+  "tsx_nv",
+  "tsx_stac",
+  "vc_spic",
+  "vc_sus",
+  "vibes",
+  "vln_spic",
+  "vln_sus",
+  "wood"
+ ]
+}

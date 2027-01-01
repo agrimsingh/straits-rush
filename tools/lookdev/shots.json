@@ -1,0 +1,16 @@
+{
+  "track": "marina-night",
+  "defaultTime": 20,
+  "shots": [
+    { "id": "01-esplanade-drive", "title": "Esplanade Drive toward the CBD", "kind": "photo", "ref": "mapillary-1697276268727652", "time": 15, "weather": "cloudy", "judge": "road surface and markings, roadside planting, skyline depth, daylight contrast" },
+    { "id": "02-fullerton-road", "title": "Fullerton Road canopy", "kind": "photo", "ref": "mapillary-1507776988121532", "time": 15, "weather": "overcast", "judge": "tree canopy, planters and railings, kerbs, near towers" },
+    { "id": "03-bayfront-avenue", "title": "Bayfront Avenue canyon", "kind": "photo", "ref": "kartaview-1881310649", "time": 15, "weather": "clear", "judge": "near facades, medians and planting, street furniture, shadows" },
+    { "id": "04-artscience-skyline", "scene": "day-landmark", "title": "ArtScience Museum and CBD skyline", "kind": "photo", "ref": "commons-148217395", "time": 15, "weather": "overcast", "judge": "landmark materials, tower variety and depth, waterfront, water" },
+    { "id": "05-skyline-padang", "scene": "aerial", "title": "Skyline over the Padang", "kind": "photo", "ref": "commons-74961369", "fix": { "x": -141.3, "y": 28, "z": -794.3, "bearing": 158.1, "pitch": 0, "hfov": 87.2, "shiftY": 0.117, "forward": 14 }, "time": 16.5, "weather": "clear", "judge": "city density, tree mass, atmosphere, haze" },
+    { "id": "06-bay-from-flyer", "scene": "night-landmark", "title": "Bay and Marina Bay Sands from the Flyer", "kind": "photo", "ref": "commons-129336236", "time": "default", "judge": "night sky, horizon, built density, landmark lighting, water" },
+    { "id": "07-cbd-night", "scene": "night-landmark", "title": "CBD at night from the waterfront", "kind": "photo", "ref": "commons-204006557", "time": 21, "judge": "window lighting, promenade lighting, water reflections" },
+    { "id": "08-chase-start", "title": "Chase: start straight, Raffles Avenue", "kind": "chase", "near": [690, -743], "drive": 1, "time": "default", "ref": "mapillary-279699930512845", "judge": "track lighting, surface, stands and crowd, kart" },
+    { "id": "09-chase-esplanade", "title": "Chase: Esplanade Drive chicane", "kind": "chase", "near": [150, -740], "drive": 1, "time": 15, "weather": "cloudy", "ref": "mapillary-1487812566139091", "judge": "barriers, verges, planting, skyline, aliasing" },
+    { "id": "10-chase-causeway", "title": "Chase: causeway toward Marina Bay Sands", "kind": "chase", "near": [140, -148], "drive": 1, "time": "default", "ref": "commons-145889586", "judge": "hero landmark, night balance, surface, waterfront" }
+  ]
+}

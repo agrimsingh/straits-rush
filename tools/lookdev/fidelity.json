@@ -1,0 +1,29 @@
+{
+  "track": "marina-night",
+  "defaultTime": 20,
+  "without": "traffic,crowds",
+  "shots": [
+    {"id": "chase-north-day", "ref": "mapillary-1812640119842950", "title": "Chase: off Esplanade Bridge", "kind": "chase", "near": [108, -430], "offset": 30, "drive": 1, "time": 15},
+    {"id": "chase-mid-day", "ref": "mapillary-1679599373909772", "title": "Chase: past The Fullerton", "kind": "chase", "near": [84, -320], "offset": 30, "drive": 1, "time": 15},
+    {"id": "graze-fullerton-day", "ref": "mapillary-4756026368005637", "title": "Grazing: Fullerton colonnade", "kind": "view", "eye": [60, 28, -398], "at": [46, 22, -352], "hfov": 60, "time": 15},
+    {"id": "graze-one-fullerton-day", "ref": "kartaview-1877738089-v150", "title": "Grazing: One Fullerton front", "kind": "view", "eye": [110, 8, -388], "at": [108, 10, -340], "hfov": 60, "time": 15},
+    {"id": "graze-towers-day", "ref": "commons-175743654", "title": "Grazing: Maybank and Bank of China", "kind": "view", "eye": [30, 28, -275], "at": [-40, 45, -300], "hfov": 65, "time": 15},
+    {"id": "street-entrance-day", "ref": "mapillary-3733157506919223", "title": "Street: Fullerton entrance", "kind": "view", "eye": [72, 5.7, -388], "at": [40, 12, -365], "hfov": 75, "time": 15},
+    {"id": "street-footway-day", "ref": "mapillary-1842942003431119", "title": "Street: footway and planting", "kind": "view", "eye": [52, 5.7, -305], "at": [36, 7, -260], "hfov": 75, "time": 15},
+    {"id": "street-collyer-day", "ref": "kartaview-1877592857-v238", "title": "Street: 21 Collyer Quay base", "kind": "view", "eye": [16, 5.7, -252], "at": [-5, 16, -228], "hfov": 85, "time": 15},
+    {"id": "photo-fullerton", "title": "The Fullerton from the river", "kind": "photo", "ref": "commons-55953174", "time": 15},
+    {"id": "photo-south", "title": "Fullerton Road southbound", "kind": "photo", "ref": "kartaview-1881616617", "time": 15},
+    {"id": "photo-mid", "title": "Mid stretch toward the towers", "kind": "photo", "ref": "mapillary-1687354552790284", "time": 15},
+    {"id": "photo-collyer", "title": "Collyer Quay canopy", "kind": "photo", "ref": "mapillary-1507776988121532", "time": 15},
+    {"id": "chase-north-night", "ref": "commons-139902690", "title": "Chase: off Esplanade Bridge", "kind": "chase", "near": [108, -430], "offset": 30, "drive": 1, "time": 20},
+    {"id": "chase-mid-night", "ref": "mapillary-3491234044515818-fwd", "title": "Chase: past The Fullerton", "kind": "chase", "near": [84, -320], "offset": 30, "drive": 1, "time": 20},
+    {"id": "graze-fullerton-night", "ref": "commons-148494081", "title": "Grazing: Fullerton colonnade", "kind": "view", "eye": [60, 28, -398], "at": [46, 22, -352], "hfov": 60, "time": 20},
+    {"id": "graze-one-fullerton-night", "ref": "mapillary-1058747205654993-v80", "title": "Grazing: One Fullerton front", "kind": "view", "eye": [110, 8, -388], "at": [108, 10, -340], "hfov": 60, "time": 20},
+    {"id": "graze-towers-night", "ref": "commons-30091772", "title": "Grazing: Maybank and Bank of China", "kind": "view", "eye": [30, 28, -275], "at": [-40, 45, -300], "hfov": 65, "time": 20},
+    {"id": "street-entrance-night", "ref": "mapillary-1629940467920522-v280", "title": "Street: Fullerton entrance", "kind": "view", "eye": [72, 5.7, -388], "at": [40, 12, -365], "hfov": 75, "time": 20},
+    {"id": "street-footway-night", "ref": "mapillary-3491234044515818-fwd", "title": "Street: footway and planting", "kind": "view", "eye": [52, 5.7, -305], "at": [36, 7, -260], "hfov": 75, "time": 20},
+    {"id": "street-collyer-night", "ref": "mapillary-1058747205654993-v241", "title": "Street: 21 Collyer Quay base", "kind": "view", "eye": [16, 5.7, -252], "at": [-5, 16, -228], "hfov": 85, "time": 20},
+    {"id": "photo-night-walk", "title": "Footway at night", "kind": "photo", "ref": "mapillary-3491234044515818-fwd", "time": 20},
+    {"id": "photo-night-fullerton", "title": "The Fullerton at night", "kind": "photo", "ref": "commons-140856928", "time": 20}
+  ]
+}

@@ -1,0 +1,11 @@
+{"track":"chinatown-sprint","defaultTime":19.3,"shots":[
+{"id":"chase-mccallum","title":"McCallum Street","kind":"chase","track":"chinatown-sprint","near":[-559,434],"offset":5,"drive":1,"time":19.3,"weather":"clear","ref":"mapillary-1267242630970203-fwd","quality":"medium"},
+{"id":"route-chinatown-night","title":"chinatown-sprint: Robinson Road","kind":"chase","track":"chinatown-sprint","near":[-437,410],"drive":1,"time":19.3,"weather":"clear","ref":"mapillary-1165062513013682","quality":"medium"},
+{"id":"chase-robinson-mid","title":"Robinson Road mid","kind":"chase","track":"chinatown-sprint","near":[-437,410],"offset":45,"drive":1,"time":19.3,"weather":"clear","ref":"mapillary-4294803307479679","quality":"medium"},
+{"id":"unseen-robinson-north","title":"Toward Boon Tat Street","kind":"chase","track":"chinatown-sprint","near":[-437,410],"offset":105,"drive":1,"time":19.3,"weather":"clear","ref":"mapillary-1540984998078461","quality":"medium"},
+{"id":"chase-oxley-corner-ultra","title":"Corner at Oxley Tower","kind":"chase","track":"chinatown-sprint","near":[-559,434],"offset":55,"drive":1,"time":19.3,"weather":"clear","ref":"kartaview-1880687161-f130","quality":"ultra"},
+{"id":"chase-robinson-ultra","title":"Robinson Road","kind":"chase","track":"chinatown-sprint","near":[-437,410],"offset":-30,"drive":1,"time":19.3,"weather":"clear","ref":"mapillary-3735481880097531-fwd","quality":"ultra"},
+{"id":"match-112-robinson","title":"112 Robinson","kind":"photo","track":"chinatown-sprint","time":13,"weather":"overcast","ref":"mapillary-1165062513013682","quality":"medium"},
+{"id":"match-96-robinson","title":"96 Robinson","kind":"photo","track":"chinatown-sprint","time":13,"weather":"overcast","ref":"mapillary-4294803307479679","quality":"medium"},
+{"id":"match-boon-tat","title":"Approach to Boon Tat Street","kind":"photo","track":"chinatown-sprint","time":13,"weather":"overcast","ref":"mapillary-1540984998078461","quality":"medium"}
+]}

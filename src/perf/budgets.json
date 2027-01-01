@@ -1,0 +1,847 @@
+{
+ "version": 6,
+ "targetTier": "medium",
+ "resolution": [
+  1920,
+  1080
+ ],
+ "target": {
+  "frameMs": 16.7,
+  "p95Ms": 20,
+  "p99Ms": 25,
+  "hitchMs": 50,
+  "hitchesPerMin": 2,
+  "loadS": 12,
+  "gpuMs": 14.5,
+  "cpuMs": 12.5
+ },
+ "conversion": {
+  "reference": "base Apple M2 / Radeon 780M / Intel Arc 8-core class laptop",
+  "vmGpu": 2.0,
+  "vmCpu": 1.4,
+  "vmGpuRange": [
+   1.6,
+   2.6
+  ],
+  "baseline": {
+   "gflops": 3400,
+   "gbps": 190,
+   "geo2_4mMs": 2.0,
+   "cpuBenchMs": 23
+  }
+ },
+ "tiers": {
+  "low": {
+   "device": "Iris Xe / older integrated",
+   "scale": 0.5,
+   "trisK": 2250,
+   "draws": 310,
+   "allPassTrisK": 2600,
+   "allPassDraws": 400,
+   "gpuMB": 800,
+   "texMB": 450,
+   "maxTex": 512,
+   "programs": 115,
+   "downloadMB": 40,
+   "renderScaleMin": 0.6,
+   "streamMB": 180,
+   "work": 1.0,
+   "cpuWork": 1.0,
+   "maxMPix": 2.1,
+   "fps": 60,
+   "lodReach": 0.7,
+   "lodTris": 1.0,
+   "tapScale": 1.0
+  },
+  "medium": {
+   "device": "M2 / Radeon 780M class",
+   "scale": 1.0,
+   "trisK": 4500,
+   "draws": 620,
+   "allPassTrisK": 7000,
+   "allPassDraws": 1200,
+   "gpuMB": 1600,
+   "texMB": 900,
+   "maxTex": 1024,
+   "programs": 190,
+   "downloadMB": 65,
+   "renderScaleMin": 0.7,
+   "streamMB": 450,
+   "work": 1.0,
+   "cpuWork": 1.0,
+   "maxMPix": 2.1,
+   "fps": 60,
+   "lodReach": 1.0,
+   "lodTris": 1.0,
+   "tapScale": 1.0
+  },
+  "high": {
+   "device": "M3 Pro / RTX 3060 / RTX 4050 laptop class",
+   "scale": 1.75,
+   "trisK": 7900,
+   "draws": 1000,
+   "allPassTrisK": 13000,
+   "allPassDraws": 2200,
+   "gpuMB": 3000,
+   "texMB": 1800,
+   "maxTex": 2048,
+   "programs": 280,
+   "downloadMB": 90,
+   "renderScaleMin": 0.7,
+   "streamMB": 800,
+   "work": 1.6,
+   "cpuWork": 1.15,
+   "maxMPix": 2.6,
+   "fps": 60,
+   "lodReach": 1.4,
+   "lodTris": 1.5,
+   "tapScale": 1.5
+  },
+  "ultra": {
+   "device": "M4 Max / RTX 4070 / RTX 3080 class",
+   "scale": 2.5,
+   "trisK": 11300,
+   "draws": 1400,
+   "allPassTrisK": 20000,
+   "allPassDraws": 3200,
+   "gpuMB": 5000,
+   "texMB": 3000,
+   "maxTex": 4096,
+   "programs": 360,
+   "downloadMB": 120,
+   "renderScaleMin": 0.7,
+   "streamMB": 1300,
+   "work": 2.5,
+   "cpuWork": 1.3,
+   "maxMPix": 3.7,
+   "fps": 60,
+   "lodReach": 1.8,
+   "lodTris": 2.0,
+   "tapScale": 2.0
+  }
+ },
+ "repoGzipMB": 20,
+ "subsystems": [
+  {
+   "id": "render",
+   "team": "render",
+   "scope": "Lighting, shadows, sky, water, weather, post, shared materials",
+   "trisK": 100,
+   "draws": 60,
+   "gpuMs": 5.7,
+   "cpuMs": 1.0,
+   "texMB": 180,
+   "gpuMB": 420,
+   "programs": 30,
+   "taps": 3,
+   "downloadMB": 13,
+   "assetsMB": 180,
+   "repoKB": 1200,
+   "streamMB": 60
+  },
+  {
+   "id": "buildings",
+   "team": "buildings",
+   "scope": "Authored and procedural buildings and storefronts",
+   "trisK": 1000,
+   "draws": 60,
+   "gpuMs": 1.6,
+   "cpuMs": 0.4,
+   "texMB": 110,
+   "gpuMB": 230,
+   "programs": 12,
+   "taps": 4,
+   "downloadMB": 6,
+   "assetsMB": 150,
+   "repoKB": 1200,
+   "streamMB": 50
+  },
+  {
+   "id": "landmarks",
+   "team": "landmarks",
+   "scope": "All visible landmarks",
+   "trisK": 770,
+   "draws": 80,
+   "gpuMs": 1.2,
+   "cpuMs": 0.4,
+   "texMB": 150,
+   "gpuMB": 250,
+   "programs": 24,
+   "taps": 4,
+   "downloadMB": 5,
+   "assetsMB": 180,
+   "repoKB": 2400,
+   "streamMB": 60
+  },
+  {
+   "id": "roads",
+   "team": "roads",
+   "scope": "Ground, roads, markings, structures, street furniture",
+   "trisK": 600,
+   "draws": 90,
+   "gpuMs": 1.1,
+   "cpuMs": 0.5,
+   "texMB": 80,
+   "gpuMB": 155,
+   "programs": 16,
+   "taps": 4,
+   "downloadMB": 8,
+   "assetsMB": 100,
+   "repoKB": 1200,
+   "streamMB": 40
+  },
+  {
+   "id": "vegetation",
+   "team": "vegetation",
+   "scope": "Trees, palms, shrubs, grass, impostors",
+   "trisK": 750,
+   "draws": 60,
+   "gpuMs": 1.4,
+   "cpuMs": 0.5,
+   "texMB": 100,
+   "gpuMB": 140,
+   "programs": 12,
+   "taps": 4,
+   "downloadMB": 12,
+   "assetsMB": 120,
+   "repoKB": 1000,
+   "streamMB": 40
+  },
+  {
+   "id": "traffic",
+   "team": "traffic",
+   "scope": "Road, water and air traffic",
+   "trisK": 180,
+   "draws": 35,
+   "gpuMs": 0.5,
+   "cpuMs": 0.8,
+   "texMB": 20,
+   "gpuMB": 35,
+   "programs": 8,
+   "taps": 3,
+   "downloadMB": 1,
+   "assetsMB": 30,
+   "repoKB": 800,
+   "streamMB": 10
+  },
+  {
+   "id": "crowds",
+   "team": "crowds",
+   "scope": "Pedestrians, spectators and characters",
+   "trisK": 300,
+   "draws": 20,
+   "gpuMs": 0.7,
+   "cpuMs": 0.8,
+   "texMB": 25,
+   "gpuMB": 45,
+   "programs": 8,
+   "taps": 3,
+   "downloadMB": 1,
+   "assetsMB": 40,
+   "repoKB": 800,
+   "streamMB": 10
+  },
+  {
+   "id": "transit",
+   "team": "transit",
+   "scope": "Trains, stations, exits (outdoor view)",
+   "trisK": 40,
+   "draws": 10,
+   "gpuMs": 0.1,
+   "cpuMs": 0.3,
+   "texMB": 15,
+   "gpuMB": 25,
+   "programs": 10,
+   "taps": 3,
+   "downloadMB": 0.5,
+   "assetsMB": 60,
+   "repoKB": 800,
+   "streamMB": 20
+  },
+  {
+   "id": "interiors",
+   "team": "interiors",
+   "scope": "Open shops and explore controller (outdoor view)",
+   "trisK": 80,
+   "draws": 20,
+   "gpuMs": 0.2,
+   "cpuMs": 0.5,
+   "texMB": 25,
+   "gpuMB": 40,
+   "programs": 12,
+   "taps": 3,
+   "downloadMB": 0.5,
+   "assetsMB": 80,
+   "repoKB": 900,
+   "streamMB": 25
+  },
+  {
+   "id": "tracks",
+   "team": "tracks",
+   "scope": "Track surface, barriers, set pieces, trackside, collision",
+   "trisK": 200,
+   "draws": 40,
+   "gpuMs": 0.5,
+   "cpuMs": 0.6,
+   "texMB": 50,
+   "gpuMB": 75,
+   "programs": 10,
+   "taps": 3,
+   "downloadMB": 3,
+   "assetsMB": 80,
+   "repoKB": 1400,
+   "streamMB": 30
+  },
+  {
+   "id": "vehicles",
+   "team": "vehicles",
+   "scope": "Karts, racers, items",
+   "trisK": 240,
+   "draws": 60,
+   "gpuMs": 0.6,
+   "cpuMs": 0.6,
+   "texMB": 50,
+   "gpuMB": 70,
+   "programs": 16,
+   "taps": 4,
+   "downloadMB": 4,
+   "assetsMB": 60,
+   "repoKB": 1000,
+   "streamMB": 20
+  },
+  {
+   "id": "fx",
+   "team": "vehicles",
+   "scope": "Drift, boost, splash, item effects",
+   "trisK": 40,
+   "draws": 25,
+   "gpuMs": 0.3,
+   "cpuMs": 0.4,
+   "texMB": 15,
+   "gpuMB": 20,
+   "programs": 12,
+   "taps": 3,
+   "downloadMB": 0.5,
+   "assetsMB": 15,
+   "repoKB": 400,
+   "streamMB": 5
+  },
+  {
+   "id": "handling",
+   "team": "handling",
+   "scope": "Kart controller and camera",
+   "trisK": 0,
+   "draws": 0,
+   "gpuMs": 0,
+   "cpuMs": 0.6,
+   "texMB": 0,
+   "gpuMB": 0,
+   "programs": 0,
+   "taps": 0,
+   "downloadMB": 0,
+   "assetsMB": 0,
+   "repoKB": 600,
+   "streamMB": 0
+  },
+  {
+   "id": "gameplay",
+   "team": "gameplay",
+   "scope": "AI, items and race flow simulation",
+   "trisK": 0,
+   "draws": 0,
+   "gpuMs": 0,
+   "cpuMs": 0.8,
+   "texMB": 0,
+   "gpuMB": 0,
+   "programs": 0,
+   "taps": 0,
+   "downloadMB": 0,
+   "assetsMB": 0,
+   "repoKB": 600,
+   "streamMB": 0
+  },
+  {
+   "id": "engine",
+   "team": "engine",
+   "scope": "Engine: scene submission, streaming, assets",
+   "trisK": 0,
+   "draws": 0,
+   "gpuMs": 0,
+   "cpuMs": 3.2,
+   "texMB": 0,
+   "gpuMB": 20,
+   "programs": 0,
+   "taps": 0,
+   "downloadMB": 2,
+   "assetsMB": 10,
+   "repoKB": 900,
+   "streamMB": 0
+  },
+  {
+   "id": "geo",
+   "team": "geo",
+   "scope": "City data",
+   "trisK": 0,
+   "draws": 0,
+   "gpuMs": 0,
+   "cpuMs": 0.1,
+   "texMB": 0,
+   "gpuMB": 0,
+   "programs": 0,
+   "taps": 0,
+   "downloadMB": 4,
+   "assetsMB": 40,
+   "repoKB": 1200,
+   "streamMB": 15
+  },
+  {
+   "id": "audio",
+   "team": "audio",
+   "scope": "Audio",
+   "trisK": 0,
+   "draws": 0,
+   "gpuMs": 0,
+   "cpuMs": 0.3,
+   "texMB": 0,
+   "gpuMB": 0,
+   "programs": 0,
+   "taps": 0,
+   "downloadMB": 3,
+   "assetsMB": 80,
+   "repoKB": 1000,
+   "streamMB": 15
+  },
+  {
+   "id": "ui",
+   "team": "ui",
+   "scope": "HUD, menus, map",
+   "trisK": 0,
+   "draws": 0,
+   "gpuMs": 0,
+   "cpuMs": 0.5,
+   "texMB": 0,
+   "gpuMB": 0,
+   "programs": 0,
+   "taps": 0,
+   "downloadMB": 1,
+   "assetsMB": 15,
+   "repoKB": 700,
+   "streamMB": 5
+  },
+  {
+   "id": "lookdev",
+   "team": "lookdev",
+   "scope": "Look-development layer: grime, verges, skyline, grade",
+   "trisK": 200,
+   "draws": 40,
+   "gpuMs": 0.6,
+   "cpuMs": 0.2,
+   "texMB": 40,
+   "gpuMB": 55,
+   "programs": 8,
+   "taps": 3,
+   "downloadMB": 0.5,
+   "assetsMB": 60,
+   "repoKB": 500,
+   "streamMB": 25
+  }
+ ],
+ "renderGpuMs": {
+  "post": 2.0,
+  "shadows": 1.1,
+  "sky": 0.4,
+  "water": 0.8,
+  "citylight": 0.7,
+  "weather": 0.5,
+  "materials": 0.2
+ },
+ "indoor": [
+  {
+   "id": "transit",
+   "trisK": 1500,
+   "draws": 200,
+   "gpuMs": 5.5,
+   "cpuMs": 1.2,
+   "texMB": 100,
+   "gpuMB": 180
+  },
+  {
+   "id": "interiors",
+   "trisK": 1700,
+   "draws": 200,
+   "gpuMs": 6.0,
+   "cpuMs": 1.2,
+   "texMB": 120,
+   "gpuMB": 200
+  }
+ ],
+ "lod": {
+  "poolK": {
+   "buildings": 700,
+   "landmarks": 600,
+   "roads": 300,
+   "vegetation": 450
+  },
+  "assets": [
+   {
+    "id": "tower",
+    "team": "buildings",
+    "tris": [
+     150000,
+     30000,
+     3000
+    ],
+    "dist": [
+     200,
+     700
+    ],
+    "draws": 6,
+    "shadowTris": 8000
+   },
+   {
+    "id": "midrise",
+    "team": "buildings",
+    "tris": [
+     100000,
+     20000,
+     2000
+    ],
+    "dist": [
+     160,
+     500
+    ],
+    "draws": 5,
+    "shadowTris": 5000
+   },
+   {
+    "id": "lowrise",
+    "team": "buildings",
+    "tris": [
+     60000,
+     12000,
+     1000
+    ],
+    "dist": [
+     120,
+     350
+    ],
+    "draws": 4,
+    "shadowTris": 3000
+   },
+   {
+    "id": "streetLevel",
+    "team": "buildings",
+    "tris": [
+     40000,
+     0,
+     0
+    ],
+    "dist": [
+     90,
+     90
+    ],
+    "draws": 3,
+    "shadowTris": 0
+   },
+   {
+    "id": "landmarkHero",
+    "team": "landmarks",
+    "tris": [
+     600000,
+     80000,
+     8000
+    ],
+    "dist": [
+     250,
+     1200
+    ],
+    "draws": 12,
+    "shadowTris": 30000
+   },
+   {
+    "id": "landmarkMajor",
+    "team": "landmarks",
+    "tris": [
+     300000,
+     40000,
+     5000
+    ],
+    "dist": [
+     200,
+     850
+    ],
+    "draws": 10,
+    "shadowTris": 15000
+   },
+   {
+    "id": "landmarkStandard",
+    "team": "landmarks",
+    "tris": [
+     160000,
+     20000,
+     2500
+    ],
+    "dist": [
+     150,
+     680
+    ],
+    "draws": 8,
+    "shadowTris": 8000
+   },
+   {
+    "id": "heroTree",
+    "team": "vegetation",
+    "tris": [
+     30000,
+     10000,
+     3500,
+     900
+    ],
+    "dist": [
+     30,
+     55,
+     110,
+     220
+    ],
+    "draws": 2,
+    "shadowTris": 900
+   },
+   {
+    "id": "tree",
+    "team": "vegetation",
+    "tris": [
+     16000,
+     4000,
+     1000
+    ],
+    "dist": [
+     40,
+     110,
+     220
+    ],
+    "draws": 2,
+    "shadowTris": 900
+   },
+   {
+    "id": "palm",
+    "team": "vegetation",
+    "tris": [
+     10000,
+     2500,
+     600
+    ],
+    "dist": [
+     40,
+     100,
+     200
+    ],
+    "draws": 2,
+    "shadowTris": 500
+   },
+   {
+    "id": "shrub",
+    "team": "vegetation",
+    "tris": [
+     3000,
+     800,
+     150
+    ],
+    "dist": [
+     22,
+     55,
+     110
+    ],
+    "draws": 1,
+    "shadowTris": 0
+   },
+   {
+    "id": "hedge",
+    "team": "vegetation",
+    "tris": [
+     4000,
+     1000,
+     200
+    ],
+    "dist": [
+     22,
+     55,
+     120
+    ],
+    "draws": 1,
+    "shadowTris": 200
+   },
+   {
+    "id": "heroProp",
+    "team": "roads",
+    "tris": [
+     5000,
+     1200,
+     200
+    ],
+    "dist": [
+     40,
+     100,
+     200
+    ],
+    "draws": 2,
+    "shadowTris": 500
+   },
+   {
+    "id": "prop",
+    "team": "roads",
+    "tris": [
+     2500,
+     600,
+     100
+    ],
+    "dist": [
+     30,
+     80,
+     150
+    ],
+    "draws": 1,
+    "shadowTris": 200
+   },
+   {
+    "id": "clutter",
+    "team": "roads",
+    "tris": [
+     600,
+     150,
+     0
+    ],
+    "dist": [
+     20,
+     60,
+     60
+    ],
+    "draws": 1,
+    "shadowTris": 0
+   },
+   {
+    "id": "railing",
+    "team": "roads",
+    "tris": [
+     400,
+     100,
+     10
+    ],
+    "dist": [
+     30,
+     80,
+     150
+    ],
+    "draws": 1,
+    "shadowTris": 0
+   }
+  ]
+ },
+ "cinematic": {
+  "device": "ultra class, or high class with fewer pixels",
+  "scale": 3.5,
+  "trisK": 16000,
+  "draws": 2000,
+  "allPassTrisK": 30000,
+  "allPassDraws": 4500,
+  "gpuMB": 6000,
+  "texMB": 3600,
+  "maxTex": 4096,
+  "programs": 400,
+  "downloadMB": 120,
+  "renderScaleMin": 0.6,
+  "streamMB": 1600,
+  "work": 4.5,
+  "cpuWork": 2.0,
+  "maxMPix": 3.7,
+  "fps": 30,
+  "lodReach": 2.4,
+  "lodTris": 3.0,
+  "tapScale": 3.0
+ },
+ "extraGpu": [
+  {
+   "id": "lighting",
+   "row": "render",
+   "high": 3.0,
+   "ultra": 7.0,
+   "cinematic": 16.0
+  },
+  {
+   "id": "reflections",
+   "row": "render",
+   "high": 1.5,
+   "ultra": 3.5,
+   "cinematic": 8.0
+  },
+  {
+   "id": "shadows",
+   "row": "render",
+   "high": 1.0,
+   "ultra": 2.5,
+   "cinematic": 6.0
+  },
+  {
+   "id": "post",
+   "row": "render",
+   "high": 0.5,
+   "ultra": 1.75,
+   "cinematic": 5.75
+  },
+  {
+   "id": "foliage",
+   "row": "vegetation",
+   "high": 1.0,
+   "ultra": 2.5,
+   "cinematic": 5.5
+  },
+  {
+   "id": "surface",
+   "row": "tracks",
+   "high": 0.6,
+   "ultra": 1.5,
+   "cinematic": 3.0
+  },
+  {
+   "id": "facades",
+   "row": "buildings",
+   "high": 0.4,
+   "ultra": 1.0,
+   "cinematic": 2.0
+  },
+  {
+   "id": "landmarks",
+   "row": "landmarks",
+   "high": 0.2,
+   "ultra": 0.5,
+   "cinematic": 1.0
+  },
+  {
+   "id": "streetscape",
+   "row": "roads",
+   "high": 0.2,
+   "ultra": 0.5,
+   "cinematic": 1.0
+  },
+  {
+   "id": "vehicles",
+   "row": "vehicles",
+   "high": 0.1,
+   "ultra": 0.4,
+   "cinematic": 1.0
+  },
+  {
+   "id": "effects",
+   "row": "fx",
+   "high": 0.1,
+   "ultra": 0.3,
+   "cinematic": 0.75
+  },
+  {
+   "id": "lookdev",
+   "row": "lookdev",
+   "high": 0.1,
+   "ultra": 0.3,
+   "cinematic": 0.75
+  }
+ ]
+}

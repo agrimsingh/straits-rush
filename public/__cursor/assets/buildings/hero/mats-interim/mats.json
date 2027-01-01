@@ -1,0 +1,482 @@
+{
+ "version": 1,
+ "textures": {
+  "albedo": {
+   "file": "albedo.webp",
+   "cols": 6
+  },
+  "normal": {
+   "file": "normal.webp",
+   "cols": 6
+  },
+  "orm": {
+   "file": "orm.webp",
+   "cols": 6
+  },
+  "rooms": {
+   "file": "rooms.webp",
+   "cols": 8
+  }
+ },
+ "rooms": [
+  {
+   "name": "office",
+   "first": 0,
+   "count": 4,
+   "aspect": 1.55,
+   "depth": 5.5,
+   "avg": [
+    0.239,
+    0.2364,
+    0.2307
+   ]
+  },
+  {
+   "name": "office-open",
+   "first": 4,
+   "count": 4,
+   "aspect": 2.3,
+   "depth": 9,
+   "avg": [
+    0.2545,
+    0.249,
+    0.243
+   ]
+  },
+  {
+   "name": "meeting",
+   "first": 8,
+   "count": 4,
+   "aspect": 1.55,
+   "depth": 5,
+   "avg": [
+    0.244,
+    0.2435,
+    0.241
+   ]
+  },
+  {
+   "name": "lobby",
+   "first": 12,
+   "count": 4,
+   "aspect": 1.6,
+   "depth": 10,
+   "avg": [
+    0.2928,
+    0.283,
+    0.2686
+   ]
+  },
+  {
+   "name": "shop",
+   "first": 16,
+   "count": 4,
+   "aspect": 1.45,
+   "depth": 6,
+   "avg": [
+    0.3,
+    0.2841,
+    0.2534
+   ]
+  },
+  {
+   "name": "cafe",
+   "first": 20,
+   "count": 4,
+   "aspect": 1.45,
+   "depth": 6,
+   "avg": [
+    0.302,
+    0.2879,
+    0.2633
+   ]
+  },
+  {
+   "name": "restaurant",
+   "first": 24,
+   "count": 4,
+   "aspect": 1.45,
+   "depth": 6,
+   "avg": [
+    0.3549,
+    0.2771,
+    0.183
+   ]
+  },
+  {
+   "name": "hotel",
+   "first": 28,
+   "count": 4,
+   "aspect": 1.45,
+   "depth": 6,
+   "avg": [
+    0.3079,
+    0.2898,
+    0.2659
+   ]
+  },
+  {
+   "name": "plant",
+   "first": 32,
+   "count": 4,
+   "aspect": 1.45,
+   "depth": 6,
+   "avg": [
+    0.3068,
+    0.289,
+    0.2497
+   ]
+  },
+  {
+   "name": "dark",
+   "first": 36,
+   "count": 4,
+   "aspect": 1.4,
+   "depth": 4.5,
+   "avg": [
+    0.1241,
+    0.1241,
+    0.1241
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "concrete",
+   "src": "concrete_wall_008",
+   "size": 2.7,
+   "avg": [
+    0.3664,
+    0.3467,
+    0.3094
+   ],
+   "rough": 0.86,
+   "metal": 0,
+   "detile": 2,
+   "grime": 1
+  },
+  {
+   "name": "concrete-board",
+   "src": "Concrete028",
+   "size": 2.4,
+   "avg": [
+    0.3371,
+    0.3186,
+    0.2747
+   ],
+   "rough": 0.86,
+   "metal": 0,
+   "detile": 0,
+   "grime": 1
+  },
+  {
+   "name": "granite",
+   "src": "Granite005A",
+   "size": 1.2,
+   "avg": [
+    0.2623,
+    0.2542,
+    0.2423
+   ],
+   "rough": 0.62,
+   "metal": 0,
+   "detile": 2,
+   "grime": 1
+  },
+  {
+   "name": "granite-polished",
+   "src": "Granite002A",
+   "size": 1.2,
+   "avg": [
+    0.0685,
+    0.063,
+    0.0613
+   ],
+   "rough": 0.12,
+   "metal": 0,
+   "detile": 2,
+   "grime": 0.3
+  },
+  {
+   "name": "limestone",
+   "src": "Tiles139",
+   "size": 2.4,
+   "avg": [
+    0.5395,
+    0.4793,
+    0.3712
+   ],
+   "rough": 0.78,
+   "metal": 0,
+   "detile": 0,
+   "grime": 1
+  },
+  {
+   "name": "marble",
+   "src": "Marble012",
+   "size": 1.6,
+   "avg": [
+    0.6445,
+    0.624,
+    0.5776
+   ],
+   "rough": 0.16,
+   "metal": 0,
+   "detile": 2,
+   "grime": 0.3
+  },
+  {
+   "name": "plaster",
+   "src": "painted_plaster_wall",
+   "size": 2.0,
+   "avg": [
+    0.6239,
+    0.5972,
+    0.5395
+   ],
+   "rough": 0.88,
+   "metal": 0,
+   "detile": 2,
+   "grime": 1
+  },
+  {
+   "name": "tile",
+   "src": "long_white_tiles",
+   "size": 1.3,
+   "avg": [
+    0.584,
+    0.5647,
+    0.5088
+   ],
+   "rough": 0.28,
+   "metal": 0,
+   "detile": 0,
+   "grime": 1
+  },
+  {
+   "name": "aluminium",
+   "src": "Metal032",
+   "size": 1.0,
+   "avg": [
+    0.4565,
+    0.479,
+    0.4973
+   ],
+   "rough": 0.4,
+   "metal": 0.8,
+   "detile": 2,
+   "grime": 0.3
+  },
+  {
+   "name": "steel-brushed",
+   "src": "Metal009",
+   "size": 0.8,
+   "avg": [
+    0.4851,
+    0.4911,
+    0.4852
+   ],
+   "rough": 0.3,
+   "metal": 1,
+   "detile": 0,
+   "grime": 0.3
+  },
+  {
+   "name": "steel-dark",
+   "src": "Metal046B",
+   "size": 1.0,
+   "avg": [
+    0.0423,
+    0.0452,
+    0.0482
+   ],
+   "rough": 0.45,
+   "metal": 0.7,
+   "detile": 2,
+   "grime": 0.3
+  },
+  {
+   "name": "bronze",
+   "src": "Metal035",
+   "size": 1.0,
+   "avg": [
+    0.2539,
+    0.1331,
+    0.0579
+   ],
+   "rough": 0.34,
+   "metal": 1,
+   "detile": 2,
+   "grime": 0.3
+  },
+  {
+   "name": "paint",
+   "src": "blue_metal_plate",
+   "size": 2.5,
+   "avg": [
+    0.4793,
+    0.4793,
+    0.4564
+   ],
+   "rough": 0.45,
+   "metal": 0,
+   "detile": 2,
+   "grime": 1
+  },
+  {
+   "name": "louvre",
+   "src": "Metal032",
+   "size": 1.2,
+   "avg": [
+    0.1529,
+    0.162,
+    0.1683
+   ],
+   "rough": 0.48,
+   "metal": 0.5,
+   "detile": 0,
+   "grime": 1
+  },
+  {
+   "name": "perforated",
+   "src": "SheetMetal001",
+   "size": 0.6,
+   "avg": [
+    0.1928,
+    0.1972,
+    0.2028
+   ],
+   "rough": 0.45,
+   "metal": 0.6,
+   "detile": 0,
+   "grime": 0.3
+  },
+  {
+   "name": "timber",
+   "src": "oak_wood_planks",
+   "size": 1.2,
+   "avg": [
+    0.2542,
+    0.1144,
+    0.0482
+   ],
+   "rough": 0.55,
+   "metal": 0,
+   "detile": 0,
+   "grime": 1
+  },
+  {
+   "name": "roof",
+   "src": "gravel_floor_02",
+   "size": 2.0,
+   "avg": [
+    0.2542,
+    0.2462,
+    0.227
+   ],
+   "rough": 0.92,
+   "metal": 0,
+   "detile": 2,
+   "grime": 1
+  },
+  {
+   "name": "paving",
+   "src": "large_grey_tiles",
+   "size": 3.0,
+   "avg": [
+    0.2747,
+    0.2582,
+    0.2346
+   ],
+   "rough": 0.75,
+   "metal": 0,
+   "detile": 0,
+   "grime": 1
+  },
+  {
+   "name": "foliage",
+   "src": "LeafSet024",
+   "size": 1.5,
+   "avg": [
+    0.0497,
+    0.1022,
+    0.0232
+   ],
+   "rough": 0.6,
+   "metal": 0,
+   "detile": 2,
+   "grime": 0
+  },
+  {
+   "name": "soil",
+   "src": "farm_soil",
+   "size": 2.0,
+   "avg": [
+    0.0886,
+    0.0513,
+    0.0284
+   ],
+   "rough": 0.95,
+   "metal": 0,
+   "detile": 2,
+   "grime": 0
+  },
+  {
+   "name": "fabric",
+   "src": "Fabric030",
+   "size": 0.5,
+   "avg": [
+    0.2542,
+    0.2346,
+    0.2016
+   ],
+   "rough": 0.95,
+   "metal": 0,
+   "detile": 1,
+   "grime": 1
+  },
+  {
+   "name": "spandrel",
+   "src": "Metal049A",
+   "size": 1.5,
+   "avg": [
+    0.0273,
+    0.0343,
+    0.0396
+   ],
+   "rough": 0.14,
+   "metal": 0.3,
+   "detile": 2,
+   "grime": 0.3
+  },
+  {
+   "name": "emissive",
+   "src": "Plaster001",
+   "size": 1.0,
+   "avg": [
+    0.7902,
+    0.7594,
+    0.7009
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "detile": 2,
+   "grime": 0
+  },
+  {
+   "name": "glass-clear",
+   "src": "Metal049A",
+   "size": 2.0,
+   "avg": [
+    0.5758,
+    0.6566,
+    0.6588
+   ],
+   "rough": 0.05,
+   "metal": 0,
+   "detile": 2,
+   "grime": 0
+  }
+ ],
+ "roomBack": 0.5
+}

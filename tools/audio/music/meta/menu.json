@@ -1,0 +1,74 @@
+{
+ "id": "menu",
+ "metrics": {
+  "music/menu.mp3": {
+   "dur": 70.644,
+   "lufs": -16.0,
+   "lufsMaxM": -12.9,
+   "lra": 3.2,
+   "truePeak": -2.75,
+   "crest": 16.1,
+   "clipped": 0,
+   "dc": 0.0,
+   "centroid": 831,
+   "flatness": 0.16,
+   "corr": 0.72,
+   "bands": {
+    "sub": -11.7,
+    "low": -3.6,
+    "lowmid": -7.3,
+    "mid": -6.5,
+    "highmid": -13.2,
+    "high": -14.7
+   },
+   "seam": 1.02
+  }
+ },
+ "def": {
+  "main": {
+   "file": "music/menu.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 70.443896,
+   "dur": 70.243896
+  },
+  "bpm": 123,
+  "beatsPerBar": 4,
+  "key": 57,
+  "scale": "major",
+  "gain": -4.0
+ },
+ "sets": [
+  "agtr",
+  "bass",
+  "clap",
+  "crash",
+  "flt_stac",
+  "flt_sus",
+  "fmpiano",
+  "frame_hi",
+  "frame_lo",
+  "gong_tuned",
+  "hat",
+  "kick",
+  "marimba",
+  "mute",
+  "ride",
+  "snare",
+  "stick",
+  "tbn_stac",
+  "tbn_sus",
+  "tom_hi",
+  "tom_lo",
+  "tom_mid",
+  "tpt_stac",
+  "tpt_sus",
+  "tsx_nv",
+  "tsx_stac",
+  "tsx_sus",
+  "vc_spic",
+  "vc_sus",
+  "vibes",
+  "vln_spic",
+  "vln_sus"
+ ]
+}

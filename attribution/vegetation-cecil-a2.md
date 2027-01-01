@@ -1,0 +1,3 @@
+# Vegetation: refitted trees on Cecil Street from Capital Tower
+
+Species, heights, crown widths and positions in `src/world/vegetation/cecil-a2/plan.ts`, along Cecil Street from Capital Tower to the Frasers Tower frontage, are approximate figures judged from street photographs. No photograph is included. Species follow the October 2021 NParks tree inventory as summarised by Leafora: https://leafora.sg/tree-atlas/method. Individual recorded positions were not copied. Some trees reuse existing models credited in `vegetation.md`. The others are grown in code and drawn with the foliage sheet of the Cecil Street streetscape (`src/world/roads/iterate/cecil-bake/`), which is packed from the same vegetation atlases.

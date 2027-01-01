@@ -1,0 +1,241 @@
+{
+ "id":"river-run",
+ "identityId":"bumboat_bend",
+ "name":"Bumboat Bend",
+ "area":"Boat Quay to Clarke Quay",
+ "tagline":"Half road, half river, all spray.",
+ "version":2,
+ "closed":true,
+ "laps":2,
+ "sectors":3,
+ "timeOfDay":10,
+ "weather":"clear",
+ "accent":"#d9682b",
+ "difficulty":2,
+ "inCity":true,
+ "baseY":4,
+ "waterY":1,
+ "defaults":{"width":19,"shoulder":1,"shoulderSurface":"kerb"},
+ "smooth":{"mode":"fillet","radius":40,"minRadius":28,"maxDeviation":0,"autoBank":0,"verticalSmooth":20},
+ "main":{
+  "points":[
+   {"x":-478,"z":-326.4,"id":"start","lift":0,"width":20},
+   {"x":-582.1,"z":-380.8,"radius":34,"id":"t1","width":19},
+   {"x":-641.9,"z":-283.0,"width":18,"shoulder":1},
+   {"x":-678.4,"z":-223.3,"radius":28,"id":"t2","width":13.5,"shoulder":0},
+   {"x":-722.2,"z":-247.5,"id":"hok1","width":14.5,"shoulder":0},
+   {"x":-844.6,"z":-315.3,"id":"hok2","width":14.5,"shoulder":0},
+   {"x":-888.3,"z":-339.5,"radius":29,"id":"t3","width":14.5,"shoulder":0},
+   {"x":-833.9,"z":-417.4,"radius":150,"id":"nb1","width":18,"shoulder":1},
+   {"x":-782.9,"z":-490.4,"radius":38,"id":"t4","width":18},
+   {"x":-897.9,"z":-570.3,"radius":38,"id":"t5","width":18,"shoulder":0.3,"lift":0},
+   {"x":-878.0,"z":-636.8,"radius":40,"id":"apron","lift":0,"width":13,"shoulder":0},
+   {"x":-844,"z":-678,"radius":52,"width":13.5,"lift":0,"shoulder":0},
+   {"x":-828,"z":-693,"radius":70,"id":"slipTop","lift":0,"width":16},
+   {"x":-794,"z":-713,"id":"slipFoot","y":1,"width":19},
+   {"x":-772,"z":-727,"radius":120,"id":"reach1","width":24},
+   {"x":-705,"z":-765,"radius":110,"width":24},
+   {"x":-632,"z":-767,"radius":110,"id":"reach2","width":22},
+   {"x":-556,"z":-748,"radius":150,"id":"coleman","width":20},
+   {"x":-488,"z":-713,"radius":160,"id":"mid","width":22},
+   {"x":-412,"z":-671,"radius":70,"id":"elgin","width":20},
+   {"x":-366,"z":-622,"radius":45,"id":"t7","width":22},
+   {"x":-376,"z":-520,"radius":38,"id":"t8","width":22},
+   {"x":-186.0,"z":-408.3,"radius":42,"id":"t10","width":24},
+   {"x":-260.5,"z":-354.2,"id":"outFoot","y":1,"width":21},
+   {"x":-292.8,"z":-330.7,"id":"outTop","lift":0,"width":16.5},
+   {"x":-373.7,"z":-271.9,"radius":32,"id":"t11","width":17,"lift":0},
+   {"x":-420,"z":-296.1,"lift":0,"width":19}
+  ],
+  "ranges":[
+   {"from":{"at":"apron","plus":-5},"to":"slipFoot","kind":"deck","style":"slipway","shoulder":0},
+   {"from":"slipFoot","to":"outFoot","shoulder":0},
+   {"from":"outFoot","to":{"at":"outTop","plus":8},"kind":"deck","style":"slipway","shoulder":0},
+   {"from":{"at":"t2","plus":-22},"to":{"at":"t3","plus":22},"style":"hokien"},
+   {"from":{"at":"coleman","plus":-34},"to":{"at":"coleman","plus":34},"headroom":4.5,"style":"underpass"},
+   {"from":{"at":"elgin","plus":-22},"to":{"at":"elgin","plus":22},"headroom":4.5,"style":"underpass"},
+   {"from":{"at":"t1","plus":75},"to":{"at":"t1","plus":135},"kind":"bridge","style":"crestdeck","shoulder":0},
+   {"from":{"at":"coleman","plus":-30},"to":{"at":"coleman","plus":30},"width":18,"blend":20},
+   {"from":{"at":"elgin","plus":-16},"to":{"at":"elgin","plus":16},"width":18,"blend":20}
+  ]
+ },
+ "water":[{"id":"river","from":"slipFoot","to":"outFoot","y":1,"marker":"lane"}],
+ "branches":[
+  {
+   "id":"jetty-cut",
+   "kind":"skill",
+   "name":"Narrow jetty",
+   "from":{"at":"t8","plus":-62.0},
+   "to":{"at":"t8","plus":80.0},
+   "points":[{"x":-326.9,"z":-533.8,"y":1}],
+   "funnel":4.5,
+   "defaults":{"width":6.5,"kind":"deck","style":"jetty","shoulder":0,"edge":"wall"},
+   "smooth":{"mode":"spline","autoBank":0,"minRadius":26},
+   "ai":{"risk":0.3,"failCost":0.8,"capacity":2,"timeGain":0.7}
+  },
+  {
+   "id":"barge-cut",
+   "kind":"boost",
+   "name":"Sand barge cut",
+   "from":{"at":"t10","plus":-95},
+   "to":{"at":"t10","plus":66},
+   "points":[{"x":-253.7,"z":-413.0,"y":1}],
+   "funnel":1.5,
+   "fromOffset":-8,
+   "defaults":{"width":9,"kind":"deck","style":"barge","shoulder":0},
+   "ranges":[{"from":20,"to":47,"surface":"sand"}],
+   "smooth":{"mode":"spline","autoBank":0,"minRadius":28},
+   "ai":{"risk":0.2,"needsBoost":1,"boostAt":{"at":"t10","plus":-103},"failCost":1.2,"capacity":3,"timeGain":1.15}
+  }
+ ],
+ "crests":[{"id":"bridge-crest","at":{"at":"t1","plus":105},"height":2.0,"length":60,"trick":true}],
+ "rails":[
+  {"id":"hokien-rail","from":{"at":"t2","plus":62},"to":{"at":"t2","plus":175},"offset":-5,"height":0.45},
+  {"id":"bridge-rail","from":{"at":"t3","plus":42},"to":{"at":"t3","plus":128},"offset":6,"height":0.45},
+  {"id":"riverwall-rail","from":{"at":"reach1","plus":30},"to":{"at":"reach1","plus":135},"offset":-8,"offsetEnd":-8,"height":0.5}
+ ],
+ "ramps":[
+  {"id":"wake-1","at":{"at":"reach1","plus":22},"offset":5,"width":8,"length":8,"height":0.9,"launch":7},
+  {"id":"pontoon-mid","at":{"at":"mid","plus":-10},"width":22,"length":9,"height":1.0,"launch":7.5},
+  {"id":"wake-2","at":{"at":"mid","plus":46},"offset":-3,"width":8,"length":8,"height":0.9,"launch":7}
+ ],
+ "lineOverrides":[{"path":"jetty-cut","from":0,"to":55,"squeeze":[0,1.8]},{"from":{"at":"t10","plus":-45},"to":{"at":"t10","plus":65},"squeeze":[0,2.5]}],
+ "hazards":[{"id":"crossing-boat","kind":"boat","at":{"at":"reach1","plus":75},"offset":3,"radius":1.6,"motion":{"sweep":4,"period":6}}],
+ "itemRows":[
+  {"id":"row1","at":{"at":"t2","plus":48},"count":5,"spacing":2.9},
+  {"id":"row2","at":{"at":"t4","plus":80},"count":6,"double":true},
+  {"id":"row3","at":{"at":"coleman","plus":-48},"count":7,"double":true},
+  {"id":"row4","group":"row4","at":{"at":"t8","plus":-5},"count":6,"double":true},
+  {"id":"row4-jetty","group":"row4","path":"jetty-cut","at":{"frac":0.45},"count":2,"spacing":3,"double":true}
+ ],
+ "boostPads":[
+  {"id":"pad-hokien","at":{"at":"t2","plus":100},"offset":3.5},
+  {"id":"pad-elgin","at":{"at":"mid","plus":40},"offset":7},
+  {"id":"pad-jetty","path":"jetty-cut","at":{"frac":0.6},"width":5,"duration":1.3},
+  {"id":"pad-home","at":{"at":"outTop","plus":22},"offset":0,"width":7}
+ ],
+ "coins":[
+  {"at":{"at":"t3","plus":80},"line":"fast","count":4},
+  {"at":{"at":"t2","plus":135},"line":"fast","count":4},
+  {"at":{"at":"slipTop","plus":5},"line":"fast","count":5},
+  {"at":{"at":"reach1","plus":108},"line":"fast","count":5},
+  {"at":{"at":"coleman","plus":-10},"line":"fast","count":5},
+  {"at":{"at":"t7","plus":62},"line":"outside","count":4},
+  {"at":{"at":"t10","plus":-12},"line":"outside","count":5},
+  {"at":{"at":"t11","plus":45},"line":"outside","count":5},
+  {"path":"jetty-cut","at":{"frac":0.3},"count":3,"line":"fast"}
+ ],
+ "order":3,
+ "description":"Loop the back streets behind Hong Lim, slide down the Read Crescent slipway and race the river under Coleman and Elgin bridges back to Boat Quay.",
+ "sections":[
+  {"name":"Canal Road start","from":0,"to":{"at":"t1","plus":30},"tag":"opening"},
+  {"name":"Hokien back street","from":{"at":"t1","plus":30},"to":{"at":"t3","plus":25},"tag":"flow"},
+  {"name":"Approach to Clarke Quay","from":{"at":"t3","plus":25},"to":"apron","tag":"build"},
+  {"name":"Read Crescent slipway","from":"apron","to":"slipFoot","tag":"slipway"},
+  {"name":"Clarke Quay reach","from":"slipFoot","to":{"at":"coleman","plus":-70},"tag":"water"},
+  {"name":"Under the bridges","from":{"at":"coleman","plus":-70},"to":{"at":"elgin","plus":40},"tag":"signature"},
+  {"name":"Boat Quay basin","from":{"at":"elgin","plus":40},"to":"outFoot","tag":"tension"},
+  {"name":"Home stretch","from":"outFoot","to":"start","tag":"release"}
+ ],
+ "shots":[
+  {"id":"start","label":"Canal Road grid","at":-30,"offset":4,"height":5,"lookAt":60},
+  {"id":"slip","label":"Read Crescent slipway","at":{"at":"slipFoot","plus":40},"offset":8,"height":5,"lookAt":"slipTop"},
+  {"id":"bridges","label":"Under the bridges","at":{"at":"coleman","plus":-75},"offset":-4,"height":4,"lookAt":"elgin","duration":4},
+  {"id":"basin","label":"Boat Quay basin","at":{"at":"t10","plus":20},"offset":-20,"height":14,"lookAt":"outTop"}
+ ],
+ "spectators":[
+  {"from":4,"to":70,"side":"both"},
+  {"from":{"at":"t1","plus":40},"to":{"at":"t1","plus":70},"side":"right"},
+  {"from":{"at":"t5","plus":-60},"to":{"at":"t5","plus":40},"side":"left"},
+  {"from":{"at":"t3","plus":40},"to":{"at":"t4","plus":-40},"side":"right"},
+  {"from":{"at":"t11","plus":30},"to":{"at":"t11","plus":100},"side":"right"}
+ ],
+ "markers":[
+  {"id":"coleman-bridge","kind":"poi","label":"Coleman Bridge","at":"coleman","radius":30},
+  {"id":"elgin-bridge","kind":"poi","label":"Elgin Bridge","at":"elgin","radius":20},
+  {"id":"read-slipway","kind":"poi","label":"Read Crescent slipway","at":"slipTop","radius":20}
+ ],
+ "checkpoints":[123,245,368,491,613,736,859,982,1104,1227,1350,1472,1595,1718,{"at":"t10","plus":112},1975],
+ "clearance":{
+  "overrides":[
+   {
+    "id":"race-bridges",
+    "action":"suppress",
+    "ids":[
+     "w475629839",
+     "w474832234",
+     "w35037528",
+     "w35037532",
+     "w535030458",
+     "w21998973",
+     "w474832236",
+     "w841691683",
+     "w535030461",
+     "w880712596",
+     "w843353511",
+     "w843353512","vb-18af43e900","vb-1ffded4cec"
+    ],
+    "layers":["props","structures"],
+    "reason":"race versions of Coleman and Elgin bridges with raised clearance"
+   }
+  ]
+ },
+ "meta":{
+  "river":{
+   "bridges":[
+    {"id":"coleman","kind":"concrete","anchor":"coleman","c":[-556,-748],"d":[0.6182,-0.786],"half":30,"width":50,"skew":0.36},
+    {"id":"elgin","kind":"truss","anchor":"elgin","c":[-410.6,-672.1],"d":[0.5369,-0.8437],"half":25,"width":21}
+   ],
+   "boats":[
+    [-802.1,-727.8,2.13],
+    [-764.1,-753.3,2.09],
+    [-722.1,-775.7,1.95],
+    [-671.5,-784.5,1.6],
+    [-623.2,-782.8,1.41],
+    [-498.6,-738.3,1.1],
+    [-375.4,-657.4,0.75],
+    [-349.8,-607.1,0.02],
+    [-355.8,-540.0,0.02],
+    [-340.4,-520.1,1.04],
+    [-299.9,-500.1,1.04],
+    [-262.5,-474.9,1.04],
+    [-246.7,-421.4,0.81],
+    [-240.1,-398.7,-0.26],
+    [-271.0,-375.7,-0.94],
+    [-388,-480,-2.94]
+   ]
+  },
+  "dressing":{
+   "theme":"river",
+   "accent":"#d9682b",
+   "seed":7,
+   "styles":{
+    "slipway":{"surface":"paving","structure":"none","barrier":"balustrade","lights":"bollard","suppress":["stands","props","crowd","flags","gantries"]},
+    "hokien":{"theme":"heritage","surface":"worn","barrier":"wall","impact":"tyre","lights":"none","suppress":["stands","props","flags","gantries"]},
+    "underpass":{"water":"lane","suppress":["gantries","lights","signs","flags"]},
+    "crestdeck":{"surface":"asphalt","structure":"steel","barrier":"wall","suppress":["stands","props","gantries"]},
+    "jetty":{"surface":"none","structure":"none","barrier":"balustrade","lights":"bollard","suppress":["stands","props","crowd","flags","gantries"]},
+    "barge":{"surface":"none","structure":"none","barrier":"none","lights":"none","suppress":["stands","props","crowd","flags","gantries","signs"]}
+   },
+   "spans":[{"from":0,"to":{"at":"apron","plus":-5},"surface":"worn"},{"from":{"at":"outTop","plus":8},"to":0,"surface":"worn"}],
+   "suppress":[
+    {"from":"slipFoot","to":"outFoot","layers":["props"]},
+    {"from":{"at":"reach1","plus":17},"to":{"at":"reach1","plus":22},"layers":["features"]},
+    {"from":{"at":"mid","plus":-15},"to":{"at":"mid","plus":-10},"layers":["features"]},
+    {"from":{"at":"mid","plus":41},"to":{"at":"mid","plus":46},"layers":["features"]},
+    {"from":{"at":"coleman","plus":-45},"to":{"at":"elgin","plus":35},"layers":["gantries","stands","lights"]}
+   ],
+   "stands":[],
+   "auto":{"stands":false,"gantries":false},
+   "closures":[
+    {"at":[-604,-398],"side":"right","width":22,"angle":60},
+    {"at":[-640,-275],"side":"left","width":16,"angle":80},
+    {"at":[-672,-232],"side":"left","width":16,"angle":80},
+    {"at":[-870,-385],"side":"right","width":16,"angle":80},
+    {"at":[-770,-482],"side":"right","width":20,"angle":80},
+    {"at":[-372,-268],"side":"left","width":10,"angle":80}
+   ],
+   "exclude":[[-556,-748,45],[-410,-671,30],[-878,-685,25],[-310,-272,22]]
+  }
+ }
+}

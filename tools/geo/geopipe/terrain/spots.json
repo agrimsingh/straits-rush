@@ -1,0 +1,248 @@
+{
+"note": "Held-back reference heights in m SHD, used only for evaluation.",
+"spots": [
+{
+"name": "Fort Canning Hill",
+"type": "peak",
+"lat": 1.29358,
+"lon": 103.8466,
+"y": 47.5,
+"note": "156 ft, NLB Infopedia",
+"url": "https://www.nlb.gov.sg/main/article-detail?cmsuuid=8cdf199f-6771-4997-9d54-c94acf989442"
+},
+{
+"name": "Pearl's Hill",
+"type": "peak",
+"lat": 1.28455,
+"lon": 103.83994,
+"y": 45,
+"note": "45 m, NLB Infopedia",
+"url": "https://www.nlb.gov.sg/main/article-detail?cmsuuid=006d4087-4672-425b-a1ab-8ba658c2b1fc"
+},
+{
+"name": "Morison Hill",
+"type": "peak",
+"lat": 1.29254,
+"lon": 103.83906,
+"y": 15,
+"note": "OSM ele",
+"url": "https://www.openstreetmap.org/node/14209845344"
+},
+{
+"name": "Mount Emily",
+"type": "peak",
+"lat": 1.30421,
+"lon": 103.84747,
+"y": 30,
+"note": "~30 m (sources range 25-35)",
+"url": "https://mapcarta.com/16107044"
+},
+{
+"name": "Mount Faber",
+"type": "peak",
+"lat": 1.27357,
+"lon": 103.81764,
+"y": 105,
+"note": "105 m, The Bukits of Singapore",
+"url": "https://sites.google.com/view/sgbukits"
+},
+{
+"name": "Telok Blangah Hill",
+"type": "peak",
+"lat": 1.27888,
+"lon": 103.81045,
+"y": 93,
+"note": "93 m trig height, 2010 1:50k map",
+"url": "https://sites.google.com/view/sgbukits/telok-blangah-hill"
+},
+{
+"name": "Mount Serapong",
+"type": "peak",
+"lat": 1.24989,
+"lon": 103.83326,
+"y": 90,
+"note": "90 m, The Bukits of Singapore",
+"url": "https://sites.google.com/view/sgbukits"
+},
+{
+"name": "Mount Imbiah",
+"type": "peak",
+"lat": 1.25693,
+"lon": 103.81471,
+"y": 62,
+"note": "62 m, The Bukits of Singapore",
+"url": "https://sites.google.com/view/sgbukits"
+},
+{
+"name": "Mount Siloso",
+"type": "peak",
+"lat": 1.25842,
+"lon": 103.80849,
+"y": 45,
+"note": "OSM ele",
+"url": "https://www.openstreetmap.org/node/14336321851"
+},
+{
+"name": "Cairn Hill",
+"type": "peak",
+"lat": 1.30764,
+"lon": 103.83835,
+"y": 31,
+"note": "OSM ele",
+"url": "https://www.openstreetmap.org/node/14213387141"
+},
+{
+"name": "Tanglin Hill",
+"type": "peak",
+"lat": 1.30192,
+"lon": 103.81538,
+"y": 29,
+"note": "OSM ele",
+"url": "https://www.openstreetmap.org/node/14213387142"
+},
+{
+"name": "Mount Echo",
+"type": "peak",
+"lat": 1.29555,
+"lon": 103.82011,
+"y": 16,
+"note": "OSM ele",
+"url": "https://www.openstreetmap.org/node/14213387143"
+},
+{
+"name": "Mount Victoria",
+"type": "peak",
+"lat": 1.31512,
+"lon": 103.82798,
+"y": 29,
+"note": "OSM ele",
+"url": "https://www.openstreetmap.org/node/14213387144"
+},
+{
+"name": "Marina Bay Sands site",
+"type": "spot",
+"lat": 1.2834,
+"lon": 103.8607,
+"y": 3.25,
+"note": "RL 103-103.5, Arup Journal 2012",
+"url": "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2012-issue-1.pdf"
+},
+{
+"name": "Esplanade Theatres site",
+"type": "spot",
+"lat": 1.2898,
+"lon": 103.8558,
+"y": 3.0,
+"note": "RL 102.5-103.5, PWD 1999",
+"url": "https://www.issmge.org/uploads/publications/6/9/1999_089.pdf"
+},
+{
+"name": "Clarke Quay MRT site",
+"type": "spot",
+"lat": 1.2886,
+"lon": 103.8465,
+"y": 2.0,
+"note": "RL 102",
+"url": "https://en.wikipedia.org/wiki/Clarke_Quay_MRT_station"
+},
+{
+"name": "Nicoll Highway (C824)",
+"type": "spot",
+"lat": 1.2997,
+"lon": 103.864,
+"y": 2.9,
+"note": "derived: RL 72.3 = GL -30.6",
+"url": "https://doi.org/10.1061/41128(384)72"
+},
+{
+"name": "Farrer Park MRT north shaft",
+"type": "spot",
+"lat": 1.3135,
+"lon": 103.8548,
+"y": 3.1,
+"note": "RL 103.1, LTA 2002",
+"url": "https://www.issmge.org/uploads/publications/6/10/2002_065.pdf"
+},
+{
+"name": "Paya Lebar (SingPost Centre)",
+"type": "spot",
+"lat": 1.3185,
+"lon": 103.8935,
+"y": 3.7,
+"note": "~RL 103.7",
+"url": "https://www.issmge.org/uploads/publications/1/45/06-technical-committee-10-tc204jtc2-08.pdf"
+},
+{
+"name": "Orchard/Cuscaden Rd",
+"type": "spot",
+"lat": 1.30687,
+"lon": 103.82841,
+"y": 5.8,
+"note": "PUB 2012 fig 2-4 road edge, read from chart",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Orchard/Paterson Rd",
+"type": "spot",
+"lat": 1.30504,
+"lon": 103.83184,
+"y": 5.25,
+"note": "PUB 2012 fig 2-4, read from chart",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Orchard/Mount Elizabeth",
+"type": "spot",
+"lat": 1.30368,
+"lon": 103.83438,
+"y": 4.9,
+"note": "PUB 2012 fig 2-4, read from chart",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Orchard/Cairnhill Rd",
+"type": "spot",
+"lat": 1.30195,
+"lon": 103.83748,
+"y": 4.69,
+"note": "PUB 2012 fig 2-4, 104.69",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Orchard near Kramat",
+"type": "spot",
+"lat": 1.3005,
+"lon": 103.8412,
+"y": 4.5,
+"note": "PUB 2012 fig 2-4, 104.5 (approx. position)",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Orchard at Plaza Singapura",
+"type": "spot",
+"lat": 1.2993,
+"lon": 103.8452,
+"y": 3.35,
+"note": "PUB 2012 fig 2-4, read from chart",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Orchard/Handy Rd",
+"type": "spot",
+"lat": 1.29869,
+"lon": 103.84742,
+"y": 4.4,
+"note": "PUB 2012 fig 2-4, read from chart",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+},
+{
+"name": "Stamford/Hill St",
+"type": "spot",
+"lat": 1.2943,
+"lon": 103.8503,
+"y": 3.4,
+"note": "PUB 2012 fig 2-4, read from chart (approx. position)",
+"url": "https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Public/Singapore-Water-Loop/fullReport.pdf"
+}
+]
+}

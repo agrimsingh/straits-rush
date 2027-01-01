@@ -1,0 +1,34 @@
+{
+  "format": "audio-cuesheet",
+  "duration": 12,
+  "seed": 1,
+  "fadeIn": 0.5,
+  "fadeOut": 1.5,
+  "volumes": { "music": 0.9, "sfx": 1 },
+  "listener": [
+    { "t": 0, "pos": [0, 2, 10], "look": [0, 1, 0] },
+    { "t": 12, "pos": [6, 2, 8], "look": [0, 1, 0] }
+  ],
+  "music": [
+    { "t": 0, "id": "marina-night", "fade": 1 },
+    { "t": 7, "id": "marina-night", "seg": "final", "fade": 0.2 }
+  ],
+  "stingers": [{ "t": 10, "id": "finishWin" }],
+  "ducks": [{ "t": 4, "db": 6, "dur": 1 }],
+  "zones": [{ "t": 0, "zone": "street" }],
+  "cues": [
+    { "t": 1, "cue": "race.go" },
+    { "t": 4, "cue": "boost.drift.3", "gain": -2 },
+    { "t": 5.5, "cue": "hit.wall.heavy", "pos": [8, 0, 0], "pitch": -1 }
+  ],
+  "loops": [
+    { "t": 1, "end": 6, "cue": "drift.loop", "level": 0.8, "fade": 0.3, "path": [{ "t": 1, "pos": [-20, 0, 0] }, { "t": 6, "pos": [20, 0, 0] }] }
+  ],
+  "engines": [
+    {
+      "t": 1, "end": 6, "kart": "quayside",
+      "keys": [{ "t": 1, "rpm": 0.4, "load": 1 }, { "t": 5, "rpm": 0.95, "load": 1 }, { "t": 6, "rpm": 0.6, "load": 0 }],
+      "path": [{ "t": 1, "pos": [-20, 0, 0] }, { "t": 6, "pos": [20, 0, 0] }]
+    }
+  ]
+}

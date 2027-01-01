@@ -1,0 +1,18 @@
+import { defineConfig } from 'vitest/config';
+import { assetIndexPlugin } from './scripts/assets/vite-plugin.mjs';
+
+export default defineConfig({
+  // Root-relative asset URLs (/__cursor/assets/...) are part of the contract.
+  base: '/',
+  plugins: [assetIndexPlugin()],
+  server: { port: 5173, host: '127.0.0.1', fs: { strict: true } },
+  preview: { port: 4173, host: '127.0.0.1' },
+  worker: { format: 'es' },
+  optimizeDeps: { include: ['three', 'meshoptimizer'] },
+  build: { target: 'es2022', chunkSizeWarningLimit: 2500, sourcemap: false },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts', 'tests/**/*.test.ts', 'tools/**/*.test.ts'],
+    testTimeout: 60000,
+  },
+});

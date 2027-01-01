@@ -1,0 +1,25 @@
+{
+ "name": "drift-shape",
+ "world": "flat",
+ "spawns": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "heading": 0
+  }
+ ],
+ "startSpeed": [
+  28
+ ],
+ "karts": [
+  [
+   { "ticks": 36, "input": { "throttle": 1 } },
+   { "ticks": 120, "input": { "throttle": 1, "steer": 1, "drift": true } },
+   { "ticks": 120, "input": { "throttle": 1, "drift": true } },
+   { "ticks": 120, "input": { "throttle": 1, "steer": -1, "drift": true } },
+   { "ticks": 120, "input": { "throttle": 1, "steer": 0.75, "drift": true } },
+   { "ticks": 360, "input": { "throttle": 1 } }
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+[
+ {"id": "03-merlion", "title": "Merlion and Marina Bay Sands", "x": 153.3, "y": 6, "z": -437.9, "bearing": 126.5, "pitch": 4, "hfov": 60},
+ {"id": "merlion-north", "title": "Merlion Park toward Fullerton", "x": 166, "z": -404, "bearing": 324.2, "pitch": 0, "hfov": 70, "y": 5.8},
+ {"id": "event-plaza", "title": "Event Plaza", "x": 600, "z": -112, "bearing": 25.3, "pitch": 0, "hfov": 65, "y": 7.4},
+ {"id": "promenade2", "title": "Marina Bay Promenade north", "x": 522, "z": 4, "bearing": 33.9, "pitch": 0, "hfov": 65, "y": 5.7},
+ {"id": "merlion-plaza", "title": "Merlion Park plaza", "x": 140, "z": -424, "bearing": 102.5, "pitch": 0, "hfov": 65, "y": 5.8},
+ {"id": "promenade", "title": "Marina Bay Promenade", "x": 505, "z": 22, "bearing": 231.3, "pitch": 0, "hfov": 65, "y": 5.7},
+ {"id": "helix", "title": "Helix Bridge", "x": 846, "z": -478, "bearing": 0.0, "pitch": 0, "hfov": 65, "y": 14.6},
+ {"id": "fullerton", "title": "Fullerton waterfront", "x": 50, "z": -140, "bearing": 4.4, "pitch": 0, "hfov": 65, "y": 5.7},
+ {"id": "artscience", "title": "ArtScience Museum promenade", "x": 638, "z": -322, "bearing": 2.4, "pitch": 0, "hfov": 65, "y": 5.7}
+]

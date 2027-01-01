@@ -1,0 +1,142 @@
+{
+ "views": [
+  {
+   "id": "day-one-fullerton",
+   "title": "One Fullerton waterfront",
+   "at": "one-fullerton",
+   "cam": [
+    51.93,
+    5.6,
+    -193.66,
+    53.67,
+    5.1,
+    -183.81
+   ],
+   "fov": 55,
+   "time": 14,
+   "refs": [
+    "people/people-walking/commons-133708625.jpg",
+    "landmarks/fullerton/commons-39138790.jpg"
+   ]
+  },
+  {
+   "id": "bayfront-day",
+   "title": "Bayfront promenade",
+   "at": "promenade",
+   "cam": [
+    500,
+    5.7,
+    22,
+    508,
+    5.3,
+    14
+   ],
+   "fov": 45,
+   "time": 14,
+   "refs": [
+    "people/people-walking/openverse-e3ff73fc-5b3.jpg",
+    "people/people-walking/commons-133708625.jpg"
+   ]
+  },
+  {
+   "id": "day-pagoda-street",
+   "title": "Pagoda Street, Chinatown shopping street",
+   "at": "pagoda-street",
+   "cam": [
+    -1027.38,
+    5.6,
+    -77.74,
+    -1017.53,
+    5.1,
+    -79.48
+   ],
+   "fov": 55,
+   "time": 14,
+   "refs": [
+    "streets/pagoda-street/commons-170105288.jpg",
+    "people/people-walking/commons-134468223.jpg"
+   ]
+  },
+  {
+   "id": "esplanade-walk",
+   "title": "Waterfront walk by the Esplanade",
+   "at": "esplanade",
+   "cam": [
+    446.8,
+    5.7,
+    -644.1,
+    426.8,
+    5.2,
+    -645.2
+   ],
+   "fov": 45,
+   "time": 14
+  },
+  {
+   "id": "event-plaza-steps",
+   "title": "Event Plaza from the steps",
+   "at": "event-plaza",
+   "cam": [
+    627.4,
+    8.3,
+    -156.3,
+    584.9,
+    5.1,
+    -113.9
+   ],
+   "fov": 45,
+   "time": 14
+  },
+  {
+   "id": "artscience-steps",
+   "title": "Steps down to the ArtScience promenade",
+   "at": "artscience",
+   "cam": [
+    792.3,
+    11.6,
+    -363.1,
+    732.3,
+    5,
+    -363.1
+   ],
+   "fov": 45,
+   "time": 14
+  },
+  {
+   "id": "jubilee-south",
+   "title": "Jubilee Bridge toward the Fullerton",
+   "cam": [
+    158.25,
+    8.61,
+    -574.75,
+    150.6,
+    8.01,
+    -556.27
+   ],
+   "fov": 60,
+   "refs": [
+    "landmarks/jubilee-bridge/commons-55873489.jpg",
+    "people/people-walking/commons-133708625.jpg"
+   ],
+   "time": 14
+  },
+  {
+   "id": "fullerton-walk",
+   "title": "Fullerton Promenade toward the Merlion",
+   "cam": [
+    115.75,
+    5.61,
+    -258.75,
+    123.4,
+    5.01,
+    -277.23
+   ],
+   "fov": 60,
+   "refs": [
+    "fidelity/streetscape-fullerton-road/mapillary-172892674617770.jpg",
+    "people/people-walking/commons-133708625.jpg"
+   ],
+   "time": 14
+  }
+ ]
+}

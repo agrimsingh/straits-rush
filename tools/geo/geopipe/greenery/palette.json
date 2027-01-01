@@ -1,0 +1,982 @@
+{
+"species": {
+"Samanea saman": {
+"common": "Rain Tree",
+"kind": "rain-tree",
+"h": 14,
+"ratio": 1.35,
+"maxH": 22
+},
+"Pterocarpus indicus": {
+"common": "Angsana",
+"kind": "angsana",
+"h": 15,
+"ratio": 0.95,
+"maxH": 24
+},
+"Peltophorum pterocarpum": {
+"common": "Yellow Flame",
+"kind": "broadleaf",
+"h": 13,
+"ratio": 0.9,
+"maxH": 20
+},
+"Swietenia macrophylla": {
+"common": "Broad-leaf Mahogany",
+"kind": "broadleaf",
+"h": 16,
+"ratio": 0.65,
+"maxH": 25
+},
+"Khaya senegalensis": {
+"common": "Senegal Mahogany",
+"kind": "broadleaf",
+"h": 19,
+"ratio": 0.65,
+"maxH": 28
+},
+"Khaya grandifoliola": {
+"common": "Big-leaf Mahogany",
+"kind": "broadleaf",
+"h": 14,
+"ratio": 0.75,
+"maxH": 22
+},
+"Syzygium grande": {
+"common": "Sea Apple",
+"kind": "broadleaf",
+"h": 13,
+"ratio": 0.7,
+"maxH": 22
+},
+"Hopea odorata": {
+"common": "Chengal Pasir",
+"kind": "broadleaf",
+"h": 12,
+"ratio": 0.7,
+"maxH": 25
+},
+"Tabebuia rosea": {
+"common": "Trumpet Tree",
+"kind": "broadleaf",
+"h": 14,
+"ratio": 0.75,
+"maxH": 22
+},
+"Xanthostemon chrysanthus": {
+"common": "Golden Penda",
+"kind": "broadleaf",
+"h": 8,
+"ratio": 0.8,
+"maxH": 13
+},
+"Planchonella obovata": {
+"common": "Sea Gutta",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 0.7,
+"maxH": 16
+},
+"Mimusops elengi": {
+"common": "Tanjong Tree",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 0.8,
+"maxH": 15
+},
+"Arfeuillea arborescens": {
+"common": "Hop Tree",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 0.8,
+"maxH": 14
+},
+"Cyrtophyllum fragrans": {
+"common": "Tembusu",
+"kind": "broadleaf",
+"h": 16,
+"ratio": 0.75,
+"maxH": 25
+},
+"Cinnamomum iners": {
+"common": "Wild Cinnamon",
+"kind": "broadleaf",
+"h": 10,
+"ratio": 0.7,
+"maxH": 16
+},
+"Sterculia parviflora": {
+"common": "Common Sterculia",
+"kind": "broadleaf",
+"h": 11,
+"ratio": 0.65,
+"maxH": 18
+},
+"Cassia fistula": {
+"common": "Golden Shower",
+"kind": "broadleaf",
+"h": 10,
+"ratio": 0.85,
+"maxH": 15
+},
+"Delonix regia": {
+"common": "Flame of the Forest",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 1.3,
+"maxH": 14
+},
+"Terminalia catappa": {
+"common": "Sea Almond",
+"kind": "broadleaf",
+"h": 11,
+"ratio": 1.0,
+"maxH": 18
+},
+"Casuarina equisetifolia": {
+"common": "Casuarina",
+"kind": "broadleaf",
+"h": 15,
+"ratio": 0.5,
+"maxH": 24
+},
+"Calophyllum inophyllum": {
+"common": "Penaga Laut",
+"kind": "broadleaf",
+"h": 10,
+"ratio": 1.0,
+"maxH": 18
+},
+"Hibiscus tiliaceus": {
+"common": "Sea Hibiscus",
+"kind": "broadleaf",
+"h": 8,
+"ratio": 1.0,
+"maxH": 12
+},
+"Mangifera indica": {
+"common": "Mango",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 0.95,
+"maxH": 15
+},
+"Ficus benjamina": {
+"common": "Weeping Fig",
+"kind": "broadleaf",
+"h": 11,
+"ratio": 1.1,
+"maxH": 18
+},
+"Gnetum gnemon": {
+"common": "Belinjau",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 0.4,
+"maxH": 15
+},
+"Lagerstroemia speciosa": {
+"common": "Rose of India",
+"kind": "broadleaf",
+"h": 9,
+"ratio": 0.85,
+"maxH": 14
+},
+"Cratoxylum cochinchinense": {
+"common": "Yellow Cow Wood",
+"kind": "broadleaf",
+"h": 10,
+"ratio": 0.6,
+"maxH": 18
+},
+"Couroupita guianensis": {
+"common": "Cannonball Tree",
+"kind": "broadleaf",
+"h": 12,
+"ratio": 0.8,
+"maxH": 18
+},
+"Dyera costulata": {
+"common": "Jelutong",
+"kind": "broadleaf",
+"h": 20,
+"ratio": 0.5,
+"maxH": 35
+},
+"Alstonia angustiloba": {
+"common": "Common Pulai",
+"kind": "broadleaf",
+"h": 13,
+"ratio": 0.65,
+"maxH": 22
+},
+"Garcinia subelliptica": {
+"common": "Happiness Tree",
+"kind": "shrub-tree",
+"h": 4.5,
+"ratio": 0.55,
+"maxH": 7
+},
+"Melaleuca citrina": {
+"common": "Bottlebrush",
+"kind": "shrub-tree",
+"h": 5,
+"ratio": 0.8,
+"maxH": 7
+},
+"Cordia sebestena": {
+"common": "Geiger Tree",
+"kind": "shrub-tree",
+"h": 4,
+"ratio": 0.9,
+"maxH": 7
+},
+"Syzygium myrtifolium": {
+"common": "Red Lip",
+"kind": "shrub-tree",
+"h": 4,
+"ratio": 0.6,
+"maxH": 8
+},
+"Barringtonia racemosa": {
+"common": "Powder-puff Tree",
+"kind": "shrub-tree",
+"h": 6,
+"ratio": 0.8,
+"maxH": 9
+},
+"Bauhinia x blakeana": {
+"common": "Hong Kong Orchid Tree",
+"kind": "shrub-tree",
+"h": 6,
+"ratio": 0.9,
+"maxH": 9
+},
+"Plumeria obtusa": {
+"common": "Singapore Frangipani",
+"kind": "frangipani",
+"h": 4.5,
+"ratio": 1.0,
+"maxH": 7
+},
+"Plumeria rubra": {
+"common": "Red Frangipani",
+"kind": "frangipani",
+"h": 5,
+"ratio": 1.0,
+"maxH": 8
+},
+"Cyrtostachys renda": {
+"common": "Sealing Wax Palm",
+"kind": "palm",
+"h": 6,
+"ratio": 0.6,
+"maxH": 10
+},
+"Wodyetia bifurcata": {
+"common": "Foxtail Palm",
+"kind": "palm",
+"h": 8,
+"ratio": 0.55,
+"maxH": 12
+},
+"Roystonea regia": {
+"common": "Royal Palm",
+"kind": "palm",
+"h": 14,
+"ratio": 0.45,
+"maxH": 20
+},
+"Cocos nucifera": {
+"common": "Coconut",
+"kind": "palm",
+"h": 10,
+"ratio": 0.7,
+"maxH": 18
+},
+"Livistona rotundifolia": {
+"common": "Footstool Palm",
+"kind": "palm",
+"h": 8,
+"ratio": 0.45,
+"maxH": 15
+},
+"Bismarckia nobilis": {
+"common": "Bismarck Palm",
+"kind": "palm",
+"h": 7,
+"ratio": 0.8,
+"maxH": 12
+},
+"Ptychosperma macarthurii": {
+"common": "MacArthur Palm",
+"kind": "palm",
+"h": 5,
+"ratio": 0.7,
+"maxH": 8
+},
+"Dypsis lutescens": {
+"common": "Golden Cane Palm",
+"kind": "palm",
+"h": 4,
+"ratio": 0.8,
+"maxH": 6
+},
+"Ravenala madagascariensis": {
+"common": "Traveller's Palm",
+"kind": "palm",
+"h": 9,
+"ratio": 0.8,
+"maxH": 13
+},
+"Licuala grandis": {
+"common": "Ruffled Fan Palm",
+"kind": "palm",
+"h": 3,
+"ratio": 0.8,
+"maxH": 4
+},
+"Adonidia merrillii": {
+"common": "Christmas Palm",
+"kind": "palm",
+"h": 5,
+"ratio": 0.7,
+"maxH": 8
+},
+"Falcataria moluccana": {
+"common": "Albizia",
+"kind": "broadleaf",
+"h": 20,
+"ratio": 1.0,
+"maxH": 30
+},
+"Adinandra dumosa": {
+"common": "Tiup-tiup",
+"kind": "broadleaf",
+"h": 10,
+"ratio": 0.6,
+"maxH": 16
+},
+"Macaranga gigantea": {
+"common": "Elephant's Ear",
+"kind": "broadleaf",
+"h": 14,
+"ratio": 0.8,
+"maxH": 20
+},
+"Acacia auriculiformis": {
+"common": "Earleaf Acacia",
+"kind": "broadleaf",
+"h": 14,
+"ratio": 0.8,
+"maxH": 20
+},
+"Campnosperma auriculatum": {
+"common": "Terentang",
+"kind": "broadleaf",
+"h": 15,
+"ratio": 0.6,
+"maxH": 25
+},
+"Hevea brasiliensis": {
+"common": "Rubber Tree",
+"kind": "broadleaf",
+"h": 15,
+"ratio": 0.7,
+"maxH": 24
+},
+"Spathodea campanulata": {
+"common": "African Tulip",
+"kind": "broadleaf",
+"h": 15,
+"ratio": 0.7,
+"maxH": 22
+},
+"Durio zibethinus": {
+"common": "Durian",
+"kind": "broadleaf",
+"h": 18,
+"ratio": 0.7,
+"maxH": 28
+},
+"Avicennia alba": {
+"common": "Api-api Putih",
+"kind": "mangrove",
+"h": 10,
+"ratio": 0.7,
+"maxH": 16
+},
+"Avicennia rumphiana": {
+"common": "Api-api Bulu",
+"kind": "mangrove",
+"h": 7,
+"ratio": 0.9,
+"maxH": 12
+},
+"Rhizophora apiculata": {
+"common": "Bakau Minyak",
+"kind": "mangrove",
+"h": 10,
+"ratio": 0.6,
+"maxH": 18
+},
+"Rhizophora mucronata": {
+"common": "Bakau Kurap",
+"kind": "mangrove",
+"h": 8,
+"ratio": 0.65,
+"maxH": 15
+},
+"Bruguiera cylindrica": {
+"common": "Bakau Putih",
+"kind": "mangrove",
+"h": 10,
+"ratio": 0.55,
+"maxH": 16
+},
+"Sonneratia alba": {
+"common": "Perepat",
+"kind": "mangrove",
+"h": 9,
+"ratio": 0.9,
+"maxH": 15
+}
+},
+"mixes": {
+"expressway": {
+"Samanea saman": 48.0,
+"Peltophorum pterocarpum": 14,
+"Khaya senegalensis": 10,
+"Swietenia macrophylla": 12,
+"Syzygium grande": 8,
+"Hopea odorata": 9,
+"Khaya grandifoliola": 4,
+"Tabebuia rosea": 4,
+"Pterocarpus indicus": 4.8,
+"Sterculia parviflora": 3,
+"Cyrtophyllum fragrans": 3
+},
+"arterial": {
+"Samanea saman": 37.4,
+"Peltophorum pterocarpum": 13,
+"Swietenia macrophylla": 11.7,
+"Khaya senegalensis": 7.8,
+"Syzygium grande": 7,
+"Hopea odorata": 8,
+"Tabebuia rosea": 10.4,
+"Pterocarpus indicus": 8.5,
+"Xanthostemon chrysanthus": 5,
+"Planchonella obovata": 3,
+"Khaya grandifoliola": 3.9,
+"Mimusops elengi": 3,
+"Sterculia parviflora": 2,
+"Cratoxylum cochinchinense": 2,
+"Roystonea regia": 2.5,
+"Wodyetia bifurcata": 1.5
+},
+"local": {
+"Samanea saman": 23.4,
+"Peltophorum pterocarpum": 12,
+"Tabebuia rosea": 13.0,
+"Xanthostemon chrysanthus": 10,
+"Mimusops elengi": 8,
+"Arfeuillea arborescens": 7,
+"Planchonella obovata": 6,
+"Hopea odorata": 7,
+"Cinnamomum iners": 4,
+"Syzygium grande": 5,
+"Cassia fistula": 3,
+"Lagerstroemia speciosa": 3,
+"Pterocarpus indicus": 5.4,
+"Swietenia macrophylla": 5.2,
+"Wodyetia bifurcata": 2.4,
+"Adonidia merrillii": 1.2,
+"Garcinia subelliptica": 2
+},
+"median": {
+"Samanea saman": 33.6,
+"Tabebuia rosea": 10,
+"Peltophorum pterocarpum": 8,
+"Hopea odorata": 10,
+"Xanthostemon chrysanthus": 12,
+"Planchonella obovata": 6,
+"Mimusops elengi": 5,
+"Wodyetia bifurcata": 4.0,
+"Roystonea regia": 3.0,
+"Adonidia merrillii": 1.5,
+"Garcinia subelliptica": 4,
+"Syzygium grande": 4,
+"Arfeuillea arborescens": 4,
+"Pterocarpus indicus": 2.4
+},
+"median-narrow": {
+"Wodyetia bifurcata": 8.399999999999999,
+"Adonidia merrillii": 6.3,
+"Xanthostemon chrysanthus": 20,
+"Garcinia subelliptica": 15,
+"Mimusops elengi": 10,
+"Planchonella obovata": 10,
+"Melaleuca citrina": 10
+},
+"park": {
+"Samanea saman": 22.4,
+"Peltophorum pterocarpum": 7,
+"Tabebuia rosea": 6,
+"Syzygium grande": 6,
+"Swietenia macrophylla": 5,
+"Khaya senegalensis": 3,
+"Cyrtophyllum fragrans": 4,
+"Hopea odorata": 4,
+"Pterocarpus indicus": 4.2,
+"Delonix regia": 2,
+"Cassia fistula": 2,
+"Alstonia angustiloba": 3,
+"Dyera costulata": 1.5,
+"Cratoxylum cochinchinense": 3,
+"Ficus benjamina": 1.5,
+"Mangifera indica": 2,
+"Xanthostemon chrysanthus": 4,
+"Planchonella obovata": 3,
+"Couroupita guianensis": 0.7,
+"Gnetum gnemon": 1.5,
+"Cinnamomum iners": 2,
+"Plumeria obtusa": 3.5,
+"Plumeria rubra": 2.5,
+"Wodyetia bifurcata": 3,
+"Cyrtostachys renda": 3,
+"Livistona rotundifolia": 2.5,
+"Ptychosperma macarthurii": 2,
+"Bismarckia nobilis": 1.5,
+"Roystonea regia": 1.5,
+"Barringtonia racemosa": 2,
+"Bauhinia x blakeana": 1.5,
+"Garcinia subelliptica": 1
+},
+"waterfront": {
+"Cocos nucifera": 4,
+"Wodyetia bifurcata": 4.2,
+"Livistona rotundifolia": 3.0,
+"Roystonea regia": 2.4,
+"Bismarckia nobilis": 1.8,
+"Cyrtostachys renda": 1.8,
+"Terminalia catappa": 10,
+"Calophyllum inophyllum": 6,
+"Hibiscus tiliaceus": 5,
+"Planchonella obovata": 8,
+"Syzygium grande": 7,
+"Casuarina equisetifolia": 5,
+"Samanea saman": 13.7,
+"Tabebuia rosea": 5,
+"Peltophorum pterocarpum": 4,
+"Plumeria obtusa": 4,
+"Plumeria rubra": 2,
+"Cordia sebestena": 3,
+"Barringtonia racemosa": 3
+},
+"coastal": {
+"Cocos nucifera": 14,
+"Casuarina equisetifolia": 14,
+"Terminalia catappa": 14,
+"Calophyllum inophyllum": 8,
+"Hibiscus tiliaceus": 6,
+"Syzygium grande": 10,
+"Planchonella obovata": 8,
+"Samanea saman": 8,
+"Peltophorum pterocarpum": 6,
+"Cordia sebestena": 3,
+"Plumeria obtusa": 3,
+"Wodyetia bifurcata": 3
+},
+"courtyard": {
+"Wodyetia bifurcata": 3.6,
+"Cyrtostachys renda": 3.6,
+"Livistona rotundifolia": 2.25,
+"Ptychosperma macarthurii": 2.25,
+"Dypsis lutescens": 1.8,
+"Adonidia merrillii": 1.35,
+"Bismarckia nobilis": 0.9,
+"Ravenala madagascariensis": 0.68,
+"Licuala grandis": 0.68,
+"Plumeria obtusa": 7,
+"Plumeria rubra": 5,
+"Mangifera indica": 5,
+"Xanthostemon chrysanthus": 6,
+"Garcinia subelliptica": 4,
+"Bauhinia x blakeana": 3,
+"Melaleuca citrina": 2,
+"Syzygium myrtifolium": 2,
+"Tabebuia rosea": 5,
+"Samanea saman": 7.8,
+"Peltophorum pterocarpum": 4,
+"Mimusops elengi": 3,
+"Ficus benjamina": 2,
+"Cassia fistula": 2,
+"Arfeuillea arborescens": 2,
+"Hopea odorata": 2,
+"Syzygium grande": 2
+},
+"openland": {
+"Samanea saman": 19.6,
+"Peltophorum pterocarpum": 10,
+"Syzygium grande": 10,
+"Terminalia catappa": 8,
+"Acacia auriculiformis": 8,
+"Tabebuia rosea": 7,
+"Swietenia macrophylla": 7,
+"Hopea odorata": 6,
+"Cocos nucifera": 5,
+"Casuarina equisetifolia": 5,
+"Falcataria moluccana": 5,
+"Xanthostemon chrysanthus": 5,
+"Mimusops elengi": 5,
+"Hibiscus tiliaceus": 5
+},
+"palm-garden": {
+"Cocos nucifera": 10,
+"Wodyetia bifurcata": 12,
+"Cyrtostachys renda": 12,
+"Livistona rotundifolia": 12,
+"Ptychosperma macarthurii": 10,
+"Bismarckia nobilis": 10,
+"Roystonea regia": 10,
+"Licuala grandis": 6,
+"Dypsis lutescens": 6,
+"Ravenala madagascariensis": 4,
+"Adonidia merrillii": 8
+},
+"forest": {
+"Adinandra dumosa": 14,
+"Macaranga gigantea": 12,
+"Campnosperma auriculatum": 10,
+"Falcataria moluccana": 14,
+"Acacia auriculiformis": 8,
+"Hevea brasiliensis": 10,
+"Cinnamomum iners": 10,
+"Spathodea campanulata": 6,
+"Durio zibethinus": 5,
+"Syzygium grande": 11
+},
+"mangrove": {
+"Avicennia alba": 22,
+"Avicennia rumphiana": 18,
+"Rhizophora apiculata": 18,
+"Rhizophora mucronata": 12,
+"Bruguiera cylindrica": 15,
+"Sonneratia alba": 15
+},
+"canyon": {
+"Mimusops elengi": 12,
+"Hopea odorata": 12,
+"Xanthostemon chrysanthus": 10,
+"Cratoxylum cochinchinense": 8,
+"Planchonella obovata": 8,
+"Arfeuillea arborescens": 4,
+"Wodyetia bifurcata": 8,
+"Roystonea regia": 6
+},
+"canyon-palm": {
+"Wodyetia bifurcata": 14,
+"Roystonea regia": 8,
+"Adonidia merrillii": 6,
+"Mimusops elengi": 6,
+"Hopea odorata": 4
+}
+},
+"themes": [
+{
+"road": "Orchard Road",
+"lat": 1.302,
+"lon": 103.838,
+"radius": 2500,
+"species": "Pterocarpus indicus",
+"share": 0.75,
+"ref": "https://www.roots.gov.sg/-/media/Roots/Files/orchard-heritage-trail/nhb_orchard_trail-booklet_full.ashx"
+},
+{
+"road": "Connaught Drive",
+"lat": 1.2905,
+"lon": 103.853,
+"radius": 600,
+"species": "Samanea saman",
+"share": 1.0,
+"ref": "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2015-255/"
+},
+{
+"road": "Edinburgh Road",
+"lat": 1.305,
+"lon": 103.843,
+"radius": 800,
+"species": "Samanea saman",
+"share": 0.9,
+"ref": "https://www.roots.gov.sg/stories-landing/stories/iconic-trees-in-singapores-civic-district"
+},
+{
+"site": "Raffles Hotel",
+"lat": 1.2946,
+"lon": 103.8548,
+"radius": 70,
+"species": "Ravenala madagascariensis",
+"share": 0.5,
+"ref": "https://www.roots.gov.sg/stories-landing/stories/iconic-trees-in-singapores-civic-district"
+},
+{
+"site": "Civilian War Memorial",
+"lat": 1.2929,
+"lon": 103.8546,
+"radius": 50,
+"species": "Gnetum gnemon",
+"share": 0.6,
+"ref": "https://www.roots.gov.sg/stories-landing/stories/iconic-trees-in-singapores-civic-district"
+},
+{
+"site": "Esplanade Park",
+"lat": 1.2907,
+"lon": 103.8535,
+"radius": 120,
+"species": "Pterocarpus indicus",
+"share": 0.35,
+"ref": "https://www.roots.gov.sg/stories-landing/stories/iconic-trees-in-singapores-civic-district"
+},
+{
+"area": "World of Palms",
+"lat": 1.2835,
+"lon": 103.866,
+"radius": 1500,
+"mix": "palm-garden",
+"ref": "OSM name"
+},
+{
+"area": "East Coast Park",
+"lat": 1.3,
+"lon": 103.9,
+"radius": 9000,
+"mix": "coastal",
+"ref": "coastal park"
+}
+],
+"access": [
+{
+"area": "Domain of the Istana",
+"lat": 1.3073,
+"lon": 103.8429,
+"radius": 800,
+"access": "restricted"
+}
+],
+"palettes": {
+"verge": {
+"plants": [
+[
+"Bougainvillea 'Elizabeth Angus'",
+0.8
+],
+[
+"Phyllanthus myrtifolius",
+0.5
+],
+[
+"Ixora 'Super Pink'",
+0.5
+],
+[
+"Duranta erecta 'Gold Edge'",
+0.7
+],
+[
+"Ficus microcarpa 'Golden'",
+1.0
+],
+[
+"Acalypha siamensis",
+1.0
+]
+],
+"title": "clipped flowering verge shrubs"
+},
+"low": {
+"plants": [
+[
+"Phyllanthus myrtifolius",
+0.4
+],
+[
+"Ophiopogon jaburan",
+0.3
+],
+[
+"Philodendron 'Gold'",
+0.35
+],
+[
+"Ixora 'Dwarf Yellow'",
+0.4
+]
+],
+"title": "low shrubs and groundcover"
+},
+"hedge": {
+"plants": [
+[
+"Baphia nitida",
+1.5
+],
+[
+"Ficus microcarpa 'Golden'",
+1.3
+],
+[
+"Syzygium myrtifolium",
+1.8
+],
+[
+"Murraya paniculata",
+1.4
+]
+],
+"title": "trimmed screening hedge"
+},
+"tropical": {
+"plants": [
+[
+"Heliconia psittacorum",
+1.3
+],
+[
+"Cordyline fruticosa",
+1.2
+],
+[
+"Alpinia purpurata",
+1.5
+],
+[
+"Philodendron 'Xanadu'",
+0.6
+],
+[
+"Dracaena fragrans",
+1.4
+]
+],
+"title": "lush tropical bed"
+},
+"coastal": {
+"plants": [
+[
+"Scaevola taccada",
+1.2
+],
+[
+"Pandanus amaryllifolius",
+0.8
+],
+[
+"Crinum asiaticum",
+0.9
+],
+[
+"Hymenocallis speciosa",
+0.7
+]
+],
+"title": "salt-tolerant bed"
+},
+"natureway": {
+"plants": [
+[
+"Leea indica",
+2.0
+],
+[
+"Clerodendrum paniculatum",
+1.5
+],
+[
+"Dianella ensifolia",
+0.6
+],
+[
+"Asplenium nidus",
+0.8
+],
+[
+"Ardisia elliptica",
+1.8
+]
+],
+"title": "multi-tiered Nature Way understorey"
+},
+"garden": {
+"plants": [
+[
+"Guzmania lingulata",
+0.5
+],
+[
+"Heliconia rostrata",
+1.6
+],
+[
+"Canna indica",
+1.2
+],
+[
+"Ruellia simplex",
+0.8
+],
+[
+"Etlingera elatior",
+2.2
+]
+],
+"title": "ornamental garden bed"
+}
+},
+"refine": {
+"narrow": [
+{
+"road": "Robinson Road",
+"lat": 1.279,
+"lon": 103.8485,
+"radius": 1500,
+"mix": "canyon"
+},
+{
+"road": "Cecil Street",
+"lat": 1.2805,
+"lon": 103.8495,
+"radius": 1500,
+"mix": "canyon-palm"
+}
+],
+"keep": [
+"Shenton Way"
+],
+"avenues": [
+{
+"road": "Saint Andrew's Road",
+"lat": 1.291,
+"lon": 103.852,
+"radius": 800,
+"h": 14,
+"crown": 16
+},
+{
+"road": "Bras Basah Road",
+"lat": 1.296,
+"lon": 103.852,
+"radius": 2000,
+"h": 13,
+"crown": 14
+},
+{
+"road": "Orchard Road",
+"lat": 1.302,
+"lon": 103.838,
+"radius": 2500,
+"h": 14,
+"crown": 14
+}
+]
+}
+}

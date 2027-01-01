@@ -1,0 +1,179 @@
+{
+ "id": "chinatown-sprint",
+ "metrics": {
+  "music/chinatown-sprint.mp3": {
+   "dur": 71.751,
+   "lufs": -16.0,
+   "lufsMaxM": -13.3,
+   "lra": 3.5,
+   "truePeak": -3.13,
+   "crest": 15.1,
+   "clipped": 0,
+   "dc": -1e-05,
+   "centroid": 830,
+   "flatness": 0.1793,
+   "corr": 0.69,
+   "bands": {
+    "sub": -7.8,
+    "low": -3.6,
+    "lowmid": -8.4,
+    "mid": -7.9,
+    "highmid": -13.2,
+    "high": -14.0
+   },
+   "seam": 0.12
+  },
+  "music/chinatown-sprint-final.mp3": {
+   "dur": 65.185,
+   "lufs": -16.0,
+   "lufsMaxM": -13.9,
+   "lra": 2.2,
+   "truePeak": -3.68,
+   "crest": 14.4,
+   "clipped": 0,
+   "dc": -1e-05,
+   "centroid": 841,
+   "flatness": 0.2058,
+   "corr": 0.7,
+   "bands": {
+    "sub": -6.7,
+    "low": -3.6,
+    "lowmid": -9.4,
+    "mid": -8.7,
+    "highmid": -12.7,
+    "high": -13.8
+   },
+   "seam": 0.22
+  },
+  "music/chinatown-sprint-overlay.mp3": {
+   "dur": 6.886,
+   "lufs": -22.8,
+   "lufsMaxM": -21.4,
+   "lra": 0.2,
+   "truePeak": -9.88,
+   "crest": 16.4,
+   "clipped": 0,
+   "dc": -1e-05,
+   "centroid": 2607,
+   "flatness": 0.207,
+   "corr": 0.81,
+   "bands": {
+    "sub": -48.1,
+    "low": -13.5,
+    "lowmid": -3.9,
+    "mid": -5.2,
+    "highmid": -11.5,
+    "high": -7.7
+   },
+   "seam": 0.12
+  },
+  "music/chinatown-sprint-intro.mp3": {
+   "dur": 3.077,
+   "lufs": -18.0,
+   "lufsMaxM": -16.1,
+   "lra": 0.0,
+   "truePeak": -5.29,
+   "crest": 15.3,
+   "clipped": 0,
+   "dc": 2e-05,
+   "centroid": 514,
+   "flatness": 0.0496,
+   "corr": 0.72,
+   "bands": {
+    "sub": -10.4,
+    "low": -3.6,
+    "lowmid": -8.4,
+    "mid": -5.6,
+    "highmid": -14.5,
+    "high": -21.4
+   }
+  },
+  "music/chinatown-sprint-finalLap.mp3": {
+   "dur": 3.476,
+   "lufs": -17.9,
+   "lufsMaxM": -16.0,
+   "lra": 0.0,
+   "truePeak": -5.88,
+   "crest": 15.1,
+   "clipped": 0,
+   "dc": -2e-05,
+   "centroid": 652,
+   "flatness": 0.0873,
+   "corr": 0.72,
+   "bands": {
+    "sub": -9.6,
+    "low": -3.5,
+    "lowmid": -10.6,
+    "mid": -5.2,
+    "highmid": -14.1,
+    "high": -18.2
+   }
+  }
+ },
+ "def": {
+  "main": {
+   "file": "music/chinatown-sprint.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 71.551354,
+   "dur": 71.351354
+  },
+  "final": {
+   "file": "music/chinatown-sprint-final.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 64.985271,
+   "dur": 64.785271
+  },
+  "overlay": {
+   "file": "music/chinatown-sprint-overlay.mp3",
+   "loopStart": 0.2,
+   "loopEnd": 6.686479,
+   "dur": 6.486479
+  },
+  "bpm": 148,
+  "finalBpm": 163,
+  "beatsPerBar": 4,
+  "key": 66,
+  "finalKey": 67,
+  "scale": "minor",
+  "gain": -4.0,
+  "mood": "heritage",
+  "stingers": {
+   "intro": {
+    "file": "music/chinatown-sprint-intro.mp3",
+    "dur": 3.0771
+   },
+   "finalLap": {
+    "file": "music/chinatown-sprint-finalLap.mp3",
+    "dur": 3.4764
+   }
+  }
+ },
+ "sets": [
+  "balafon",
+  "bass",
+  "clave",
+  "conga",
+  "crash",
+  "crash2",
+  "hat",
+  "kick",
+  "rimshot",
+  "shaker",
+  "slap",
+  "snare",
+  "solo_vln",
+  "stick",
+  "tom_hi",
+  "tom_lo",
+  "tri",
+  "tumba",
+  "vc_pizz",
+  "vibes",
+  "vln_pizz",
+  "vln_spic",
+  "vln_sus",
+  "wood",
+  "zither",
+  "zither_trem"
+ ]
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Shader program count test</title>
+<style>
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 20px; max-width: 900px; }
+  label { margin-right: 14px; white-space: nowrap; }
+  input[type=number] { width: 5em; }
+  pre { background: #f3f3f3; padding: 12px; overflow: auto; }
+  canvas { width: 320px; height: 180px; display: block; margin: 10px 0; }
+</style>
+<h2>Frame time against distinct shader programs</h2>
+<p>Draws a fixed number of small tiles that share the same textures and geometry, spread over N separately compiled programs.
+A sudden jump in frame time marks a limit on programs per frame. Compiling the large shaders can take a minute.</p>
+<div>
+  <label>Shader size <select id="size"><option value="4">small</option><option value="16">medium</option><option value="40" selected>large</option><option value="80">huge</option></select></label>
+  <label>Uniform blocks <input id="ubo" type="number" value="0" min="0" max="8"></label>
+  <label>Loose vec4 uniforms <input id="uni" type="number" value="64" min="1" max="200"></label>
+  <label>Draws <input id="draws" type="number" value="256" min="16" max="4096"></label>
+  <label>Max programs <input id="max" type="number" value="128" min="8" max="512"></label>
+  <label><input id="inter" type="checkbox"> Interleave programs</label>
+  <label><input id="vary" type="checkbox" checked> Change a uniform per draw</label>
+  <button id="go">Run</button>
+</div>
+<canvas id="c" width="1280" height="720"></canvas>
+<pre id="out">Ready.</pre>
+<script>
+// Options can be passed in the URL, e.g. ?size=16&ubo=4&inter=1&auto=1. Results land in window.result.
+const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search);
+for (const [k, v] of Q) { const e = $(k); if (e) { if (e.type === 'checkbox') e.checked = v === '1'; else e.value = v; } }
+const gl = $('c').getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
+const par = gl && gl.getExtension('KHR_parallel_shader_compile');
+const tq = gl && gl.getExtension('EXT_disjoint_timer_query_webgl2');
+const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+const out = (s) => { $('out').textContent += s + '\n'; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const TEX = 8;
+
+const VS = `#version 300 es
+in vec2 p; uniform vec4 place; out vec2 uv;
+void main() { uv = p * 0.5 + 0.5; gl_Position = vec4(place.xy + p * place.zw, 0.0, 1.0); }`;
+
+function fs(i, size, ubo, uni) {
+  let s = `#version 300 es\nprecision highp float;\nin vec2 uv; out vec4 o;\nuniform vec4 U[${uni}];\n`;
+  for (let t = 0; t < TEX; t++) s += `uniform sampler2D T${t};\n`;
+  for (let b = 0; b < ubo; b++) s += `layout(std140) uniform B${b} { vec4 b${b}[16]; };\n`;
+  s += `float h(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
+float n(vec2 q) { vec2 c = floor(q), f = fract(q); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h(c), h(c + vec2(1, 0)), f.x), mix(h(c + vec2(0, 1)), h(c + 1.0), f.x), f.y); }
+vec3 lit(vec3 N, vec3 V, vec3 L, vec3 alb, float r) {
+  vec3 H = normalize(L + V); float nl = max(dot(N, L), 0.0), nh = max(dot(N, H), 0.0), a = r * r, a2 = a * a;
+  float d = nh * nh * (a2 - 1.0) + 1.0; vec3 F = mix(vec3(0.04), vec3(1.0), pow(1.0 - max(dot(V, H), 0.0), 5.0));
+  return (alb / 3.14159 + F * a2 / (3.14159 * d * d) * 0.25) * nl; }
+void main() {
+  vec3 acc = vec3(0.0); vec2 q = uv * ${(1 + i * 0.013).toFixed(4)};
+  vec3 V = normalize(vec3(uv - 0.5, 1.0));
+`;
+  for (let k = 0; k < size; k++) {
+    const c = ((k * 7 + i * 13) % 97 / 97 + 0.2).toFixed(4);
+    s += `  { vec4 t = texture(T${k % TEX}, q * ${(1 + k * 0.37).toFixed(3)}); vec4 u = U[${k % uni}];
+    float m = n(q * ${(3 + k).toFixed(1)} + ${c});
+    if (m > 0.35) { vec3 N = normalize(t.xyz * 2.0 - 1.0 + vec3(0.0, 0.0, 0.6)); acc += lit(N, V, normalize(u.xyz + vec3(${c})), t.rgb, 0.2 + 0.6 * m) * u.w; }
+    else acc = mix(acc, t.bgr * ${c}, 0.1);
+    q += (t.xy - 0.5) * 0.05; }\n`;
+  }
+  for (let b = 0; b < ubo; b++) s += `  acc += b${b}[int(uv.x * 15.0)].rgb * 0.01;\n`;
+  return s + `  o = vec4(acc / ${size}.0, 1.0);\n}`;
+}
+
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+
+let setup = null;
+function init() {
+  if (setup) return setup;
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const px = new Uint8Array(256 * 256 * 4);
+  for (let t = 0; t < TEX; t++) {
+    for (let i = 0; i < px.length; i++) px[i] = (Math.random() * 255) | 0;
+    gl.activeTexture(gl.TEXTURE0 + t); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  const data = new Float32Array(800).map(() => Math.random());
+  for (let b = 0; b < 8; b++) { const buf = gl.createBuffer(); gl.bindBuffer(gl.UNIFORM_BUFFER, buf); gl.bufferData(gl.UNIFORM_BUFFER, data.slice(0, 64), gl.STATIC_DRAW); gl.bindBufferBase(gl.UNIFORM_BUFFER, b, buf); }
+  return (setup = { data, vs: sh(gl.VERTEX_SHADER, VS), px: new Uint8Array(4) });
+}
+
+async function build(n, size, ubo, uni) {
+  const S = init(), list = [];
+  for (let i = 0; i < n; i++) {
+    const p = gl.createProgram(), f = sh(gl.FRAGMENT_SHADER, fs(i, size, ubo, uni));
+    gl.attachShader(p, S.vs); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+    list.push({ p, f });
+    if (i % 16 === 15) await sleep(0);
+  }
+  if (par) for (const x of list) while (!gl.getProgramParameter(x.p, par.COMPLETION_STATUS_KHR)) await sleep(20);
+  for (const x of list) {
+    if (!gl.getProgramParameter(x.p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(x.f) || gl.getProgramInfoLog(x.p));
+    gl.useProgram(x.p);
+    for (let t = 0; t < TEX; t++) gl.uniform1i(gl.getUniformLocation(x.p, 'T' + t), t);
+    for (let b = 0; b < ubo; b++) gl.uniformBlockBinding(x.p, gl.getUniformBlockIndex(x.p, 'B' + b), b);
+    gl.uniform4fv(gl.getUniformLocation(x.p, 'U'), S.data, 0, uni * 4);
+    x.loc = gl.getUniformLocation(x.p, 'place');
+  }
+  return list;
+}
+
+const sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, setup.px);
+function frame(list, n, draws, inter, vary) {
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  const cols = Math.ceil(Math.sqrt(draws)), w = 1 / cols; let cur = -1;
+  for (let d = 0; d < draws; d++) {
+    const k = inter ? d % n : Math.floor((d * n) / draws);
+    if (k !== cur) { gl.useProgram(list[k].p); cur = k; }
+    if (vary || d === 0 || !inter && Math.floor(((d - 1) * n) / draws) !== k) gl.uniform4f(list[k].loc, -1 + w + 2 * w * (d % cols), -1 + w + 2 * w * Math.floor(d / cols), w * 0.5, w * 0.5);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+}
+const med = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
+async function time(list, n, o) {
+  const F = 10, wall = [], gpu = [];
+  for (let i = 0; i < 3; i++) frame(list, n, o.draws, o.inter, o.vary);
+  sync();
+  for (let r = 0; r < 5; r++) {
+    let q = null; if (tq) { q = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, q); }
+    const t = performance.now();
+    for (let i = 0; i < F; i++) frame(list, n, o.draws, o.inter, o.vary);
+    if (q) gl.endQuery(tq.TIME_ELAPSED_EXT);
+    sync(); wall.push((performance.now() - t) / F);
+    await sleep(5);
+    if (q) { for (let i = 0; i < 50 && !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE); i++) await sleep(5); gpu.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6 / F); gl.deleteQuery(q); }
+  }
+  return { n, wall: +med(wall).toFixed(2), gpu: gpu.length ? +med(gpu).toFixed(2) : null };
+}
+
+async function run() {
+  const o = { size: +$('size').value, ubo: +$('ubo').value, uni: +$('uni').value, draws: +$('draws').value, max: +$('max').value, inter: $('inter').checked, vary: $('vary').checked };
+  o.draws = Math.max(o.draws, o.max); // every program needs a draw
+  window.result = null; $('go').disabled = true;
+  const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  $('out').textContent = ''; out(renderer); out(JSON.stringify(o)); out(`fragment source ${(fs(0, o.size, o.ubo, o.uni).length / 1024).toFixed(0)} KB`);
+  let list = [];
+  try {
+    const t0 = performance.now(); list = await build(o.max, o.size, o.ubo, o.uni); out(`compiled in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    out('programs   wall ms   gpu ms');
+    const rows = [];
+    for (const n of [1, 8, 16, 24, 32, 48, 56, 64, 72, 80, 88, 96, 112, 128, 160, 192, 256, 384, 512].filter((n) => n <= o.max)) {
+      const r = await time(list, n, o); rows.push(r);
+      out(`${String(n).padStart(8)} ${r.wall.toFixed(2).padStart(9)} ${(r.gpu ?? 0).toFixed(2).padStart(8)}  ${'#'.repeat(Math.min(80, Math.round(r.wall * 4)))}`);
+    }
+    // A cliff: one step that raises frame time by over 80% and adds over 2 ms.
+    const j = rows.findIndex((r, i) => i > 0 && r.wall > rows[i - 1].wall * 1.8 && r.wall - rows[i - 1].wall > 2);
+    const cliff = j > 0 ? [rows[j - 1].n, rows[j].n] : null;
+    out(cliff ? `Jump between ${cliff[0]} and ${cliff[1]} programs.` : 'No sudden jump found.');
+    window.result = { renderer, ...o, rows, cliff };
+  } catch (e) { out('Error: ' + e.message); window.result = { error: e.message }; }
+  for (const x of list) { gl.deleteProgram(x.p); gl.deleteShader(x.f); }
+  $('go').disabled = false;
+}
+if (!gl) $('out').textContent = 'WebGL2 is not available.';
+else { $('go').onclick = run; if (Q.get('auto') === '1') run(); }
+</script>
+</html>

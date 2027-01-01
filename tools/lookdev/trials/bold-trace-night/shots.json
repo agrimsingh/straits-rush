@@ -1,0 +1,81 @@
+{
+ "track": "marina-night",
+ "defaultTime": 20,
+ "shots": [
+  {
+   "id": "marina-1060",
+   "title": "Esplanade Drive at One Fullerton",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    95.1,
+    -372.2
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "mapillary-4756026368005637"
+  },
+  {
+   "id": "marina-1100",
+   "title": "Fullerton Road",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    86,
+    -333
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "mapillary-1614799753742227"
+  },
+  {
+   "id": "marina-1172",
+   "title": "Fullerton Road past the hop",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    60.6,
+    -265.5
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "mapillary-1687354552790284"
+  },
+  {
+   "id": "marina-1205",
+   "title": "Fullerton Road toward the Clifford corner",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    48.2,
+    -235.4
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "mapillary-1110855958668626"
+  },
+  {
+   "id": "marina-1238",
+   "title": "Fullerton Road into the Clifford corner",
+   "kind": "chase",
+   "track": "marina-night",
+   "area": "marina-night",
+   "near": [
+    35.7,
+    -204.8
+   ],
+   "drive": 1,
+   "time": 20,
+   "weather": "clear",
+   "ref": "mapillary-1507776988121532"
+  }
+ ]
+}

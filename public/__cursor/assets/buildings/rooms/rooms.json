@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "file": "rooms.ktx2",
+ "high": "rooms-high.ktx2",
+ "ids": [
+  "office-executive",
+  "office-project",
+  "office-team",
+  "office-partner",
+  "open-corporate",
+  "open-branded",
+  "open-collab",
+  "open-loft",
+  "meeting-marble",
+  "meeting-board",
+  "meeting-red",
+  "meeting-square",
+  "lobby-gates",
+  "lobby-concierge",
+  "lobby-sandstone",
+  "lobby-cream",
+  "boutique-quiet",
+  "tea-merchant",
+  "phone-kiosk",
+  "bag-store",
+  "cafe-roastery",
+  "cafe-mall",
+  "cafe-chain",
+  "lounge-heritage",
+  "trattoria",
+  "sushi-counter",
+  "diner-casual",
+  "chinese-formal",
+  "hotel-business",
+  "hotel-classic",
+  "hotel-twin",
+  "hotel-grand",
+  "plant-switch",
+  "plant-chiller",
+  "plant-pump",
+  "plant-riser",
+  "dark-office",
+  "dark-open",
+  "dark-stall",
+  "dark-home",
+  "home-peranakan",
+  "home-dining",
+  "home-living",
+  "home-bridal",
+  "kopi-old",
+  "kopi-hawker",
+  "kopi-neighbourhood",
+  "kopi-toast",
+  "goldsmith",
+  "jeweller-modern",
+  "florist",
+  "tcm-hall",
+  "tailor",
+  "salon",
+  "clinic",
+  "minimart",
+  "pharmacy",
+  "bar",
+  "bakery",
+  "fast-food",
+  "drinks-kiosk",
+  "zichar",
+  "indian-eatery",
+  "fashion-store",
+  "optician",
+  "bookshop",
+  "gift-shop",
+  "homeware",
+  "gallery",
+  "bank-branch",
+  "money-changer",
+  "gym",
+  "laundry",
+  "provisions",
+  "studio-office",
+  "vacant-unit",
+  "hotel-lobby-grand",
+  "hotel-lobby-boutique",
+  "condo-lobby",
+  "condo-lobby-small",
+  "korean-grill",
+  "reflexology",
+  "clan-hall",
+  "craft-shop",
+  "tcm-modern",
+  "goldsmith-white",
+  "bakery-cafe",
+  "barber",
+  "dried-goods",
+  "pub",
+  "noodle-house",
+  "dessert-cafe",
+  "bak-kwa"
+ ],
+ "rooms": [
+  {
+   "name": "office",
+   "first": 0,
+   "count": 4,
+   "aspect": 1.552,
+   "depth": 5.5,
+   "avg": [
+    0.3097,
+    0.3006,
+    0.2873
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "office-open",
+   "first": 4,
+   "count": 4,
+   "aspect": 2.333,
+   "depth": 9.0,
+   "avg": [
+    0.3006,
+    0.3014,
+    0.3007
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "meeting",
+   "first": 8,
+   "count": 4,
+   "aspect": 1.552,
+   "depth": 5.2,
+   "avg": [
+    0.2885,
+    0.3031,
+    0.3176
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "lobby",
+   "first": 12,
+   "count": 4,
+   "aspect": 1.6,
+   "depth": 10.0,
+   "avg": [
+    0.2989,
+    0.3019,
+    0.302
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "shop",
+   "first": 16,
+   "count": 4,
+   "aspect": 1.562,
+   "depth": 6.0,
+   "avg": [
+    0.3099,
+    0.3005,
+    0.281
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "cafe",
+   "first": 20,
+   "count": 4,
+   "aspect": 1.562,
+   "depth": 6.0,
+   "avg": [
+    0.3333,
+    0.2971,
+    0.2638
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "restaurant",
+   "first": 24,
+   "count": 4,
+   "aspect": 1.818,
+   "depth": 7.0,
+   "avg": [
+    0.3616,
+    0.2901,
+    0.2437
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "hotel",
+   "first": 28,
+   "count": 4,
+   "aspect": 1.571,
+   "depth": 5.4,
+   "avg": [
+    0.308,
+    0.2997,
+    0.2961
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "plant",
+   "first": 32,
+   "count": 4,
+   "aspect": 1.471,
+   "depth": 6.0,
+   "avg": [
+    0.2906,
+    0.3063,
+    0.3069
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "dark",
+   "first": 36,
+   "count": 4,
+   "aspect": 1.5,
+   "depth": 4.8,
+   "avg": [
+    0.1206,
+    0.12,
+    0.1184
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "home",
+   "first": 40,
+   "count": 4,
+   "aspect": 1.394,
+   "depth": 6.0,
+   "avg": [
+    0.2959,
+    0.3013,
+    0.3057
+   ],
+   "gain": 1.0
+  },
+  {
+   "name": "kopitiam",
+   "first": 44,
+   "count": 4,
+   "aspect": 1.5,
+   "depth": 8.0,
+   "avg": [
+    0.3096,
+    0.3002,
+    0.2827
+   ],
+   "gain": 1.0
+  }
+ ],
+ "depth": {
+  "first": 93,
+  "layout": 2,
+  "layers": 42
+ }
+}

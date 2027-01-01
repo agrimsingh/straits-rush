@@ -1,0 +1,20 @@
+{
+ "name": "accelerate",
+ "world": "flat",
+ "spawns": [
+  {
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "heading": 0
+  }
+ ],
+ "karts": [
+  [
+   { "ticks": 720, "input": { "throttle": 1 } },
+   { "ticks": 240, "input": {} },
+   { "ticks": 360, "input": { "throttle": 1 } },
+   { "ticks": 420, "input": { "brake": 1 } }
+  ]
+ ]
+}

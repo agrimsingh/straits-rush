@@ -1,0 +1,13 @@
+{
+ "name": "glide",
+ "world": "glide",
+ "spawns": [{"x":0,"y":25,"z":0,"heading":0}],
+ "startSpeed": [28],
+ "karts": [[
+   {"ticks": 120, "input": {"throttle":1}},
+   {"ticks": 180, "input": {"throttle":1,"steer":1}},
+   {"ticks": 120, "input": {"throttle":1,"pitch":-1}},
+   {"ticks": 180, "input": {"throttle":1,"pitch":1,"steer":-1}},
+   {"ticks": 720, "input": {"throttle":1}}
+ ]]
+}
