@@ -2,6 +2,8 @@
 
 Straits Rush is an arcade kart racer set in a 3D recreation of central Singapore. It runs in the browser and is built with Three.js. Teams of AI agents made it between 29 and 31 December 2026.
 
+**[Play Straits Rush in your browser](https://straits-rush.agrim-singh.workers.dev)**
+
 ![Two karts race along the Supertree skyway at dusk, with Marina Bay Sands lit up behind them](docs/media/hero.jpg)
 
 You race through Marina Bay, the business district, Chinatown, Gardens by the Bay and along the Singapore River. Karts drift, boost, glide, ride walls and drive on water. Outside races you can explore 22 km² of the city by kart or on foot, walk into a few buildings and ride the MRT.
@@ -10,7 +12,9 @@ Each team of agents owned one part of the code, such as handling, landmarks or l
 
 ## Play
 
-You need Node.js 22.12 or later, about 3 GB of free disk space and a desktop browser with WebGL 2, such as Chrome. Clone the repository and run:
+Open <https://straits-rush.agrim-singh.workers.dev> in a desktop browser with WebGL 2, such as Chrome.
+
+To run it locally, you need Node.js 22.12 or later and about 3 GB of free disk space. Clone the repository and run:
 
 ```sh
 npm install
