@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "atlases": {
+  "canopy/bark": {
+   "src": "4l-8l7uiv-gj6rtu",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "canopy/leaves": {
+   "src": "6y8-ergjso-8xy7wz",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "palms/bark": {
+   "src": "mm-4ig0p7-14sxvgl",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "palms/leaves": {
+   "src": "5a0-m1g2ms-15ti3g0",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "understory/leaves": {
+   "src": "fyc-137hok9-g5rjej",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}

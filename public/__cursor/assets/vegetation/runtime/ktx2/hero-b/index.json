@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "atlases": {
+  "hero-b/bark": {
+   "src": "4n-q9x6s7-eqteni",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-b/leaves": {
+   "src": "7fz-1f4jtc6-h74jbd",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-b/far": {
+   "src": "9hb-bsvx7w-1ketomv",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-b/frangibark": {
+   "src": "9g-i0wk00-13ukvo7",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-b/frangipani": {
+   "src": "1zj-2gv8o4-z7b63f",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-b/palms": {
+   "src": "1al-1c46pen-1pojoqu",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}

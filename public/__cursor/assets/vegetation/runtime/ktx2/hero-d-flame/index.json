@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "atlases": {
+  "hero-d-flame/bark": {
+   "src": "4q-10mrf53-2vqlb4",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-d-flame/leaves": {
+   "src": "46y-1ew6s8g-1thol6",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}

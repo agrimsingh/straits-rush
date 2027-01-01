@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "atlases": {
+  "hero-d-corridor/bark": {
+   "src": "4r-1508il-1j1wllu",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-d-corridor/leaves": {
+   "src": "33r-vw4xd3-ad560n",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}

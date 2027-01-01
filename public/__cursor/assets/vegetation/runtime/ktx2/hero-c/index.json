@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "atlases": {
+  "hero-c/leaves": {
+   "src": "712-sl6x65-13qxa4j",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-c/city": {
+   "src": "gfc-1cwvuse-uo400m",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-c/shrubs": {
+   "src": "bx0-11gmuga-1wzlusd",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-c/high": {
+   "src": "e3j-1v8z358-co6jik",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}

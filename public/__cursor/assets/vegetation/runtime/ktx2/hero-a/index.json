@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "atlases": {
+  "hero-a/bark": {
+   "src": "4g-f17ish-9o8moi",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-a/leaves": {
+   "src": "2t2-zzkvbz-m1qbel",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-a/fine": {
+   "src": "2s2-14epw55-1y8qsbk",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-a/grove": {
+   "src": "2tj-2vyf8d-j95ump",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-a/tufts": {
+   "src": "2wj-c74a73-9lxaqm",
+   "albedo": 2048,
+   "surface": 1024
+  },
+  "hero-a/bark-flame": {
+   "src": "4l-k7jy1u-a8g2q2",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-a/fronds": {
+   "src": "2w0-5fc9ea-5u5jlm",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}

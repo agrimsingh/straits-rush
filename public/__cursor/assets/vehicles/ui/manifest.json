@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "racer": [
+  "boro",
+  "brine",
+  "dev",
+  "kilo",
+  "kip",
+  "lumi",
+  "mika",
+  "nadia",
+  "reserve_a",
+  "reserve_b",
+  "shufen",
+  "vela"
+ ],
+ "kart": [
+  "breezeblock",
+  "channel-gt",
+  "hauler",
+  "louvre",
+  "quayside",
+  "tongkang"
+ ],
+ "combo": [
+  "boro",
+  "brine",
+  "dev",
+  "kilo",
+  "kip",
+  "lumi",
+  "mika",
+  "nadia",
+  "reserve_a",
+  "reserve_b",
+  "shufen",
+  "vela"
+ ],
+ "item": [
+  "kopi_boost",
+  "kopi_x3",
+  "takraw_ball",
+  "takraw_x3",
+  "homing_kite",
+  "kite_x3",
+  "durian_trap",
+  "durian_x3",
+  "sky_toll",
+  "showtime",
+  "chope_lane",
+  "guli_tin",
+  "ice_kacang",
+  "tow_line",
+  "guli",
+  "tingkat",
+  "skip"
+ ],
+ "updated": "2026-12-29T17:07:52+08:00"
+}

@@ -1,0 +1,1 @@
+{"id": "hero-b/frangibark", "kind": "bark", "size": [512, 512], "roughness": 0.85, "tiling": true, "tileM": [1, 4], "cells": {"grey": {"rect": [0.015625, 0, 0.734375, 1], "pivot": [0.5, 0], "sizeM": [0.8, 1.5]}, "rachis": {"rect": [0.765625, 0, 0.984375, 1], "pivot": [0.5, 0], "sizeM": [0.3, 1.5]}}, "meanAlbedo": [0.2241, 0.2169, 0.1741]}

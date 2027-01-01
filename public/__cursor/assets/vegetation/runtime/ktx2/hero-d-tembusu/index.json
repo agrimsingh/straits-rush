@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "atlases": {
+  "hero-d-tembusu/bark": {
+   "src": "4q-nilyg3-1ccwtdg",
+   "albedo": 1024,
+   "surface": 512
+  },
+  "hero-d-tembusu/leaves": {
+   "src": "2zr-1g2wj59-jbrtt3",
+   "albedo": 2048,
+   "surface": 1024
+  }
+ }
+}
