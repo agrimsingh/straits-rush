@@ -1,3 +1,4 @@
+import { skiesLoading, skiesReady } from '../perf/mem/boot/skies';
 import type { App } from './app';
 import { geoCamera, parseCam, parseTime, parseWeather } from '../core/params';
 import { toLat, toLon, headingToBearing } from '../core/geo';
@@ -79,6 +80,7 @@ export function installDebugApi(app: App, ready: Promise<void>) {
     async setEnv(e: Partial<EnvState> | { time?: string | number; weather?: string }) {
       const { time, weather, ...rest } = e as any;
       app.ctx.setEnv({ ...rest, ...(time !== undefined ? { timeOfDay: parseTime(String(time)) } : {}), ...(weather ? { weather: parseWeather(weather) } : {}) });
+      if (skiesLoading()) await skiesReady();
       app.renderNow(3);
     },
     async setQuality(q: QualityTier) { app.ctx.setQuality(q); await app.settle(); },

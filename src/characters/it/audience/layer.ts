@@ -1,4 +1,5 @@
 /** Draws the seated Event Plaza audience beside the promenade layer. `?audience=0` leaves the plaza as it was. */
+import { freeMesh } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import type { WorldContext } from '../../../core/world-types';
 import type { CrowdBuffer, CrowdRenderFrame } from '../../../world/crowds/shared/contract';
@@ -25,7 +26,9 @@ export function audienceBodies(ctx: WorldContext, M0: Manifest, D0: Decoded) {
   const { M, D } = repose(M0, D0);
   if (M.bodies.length === M0.bodies.length) return null;
   if (ctx.env.night > 0.2) void measured(ctx);
-  return { level, M, G: store(M, D) };
+  const G = store(M, D);
+  freeMesh(D0, 'promenade');
+  return { level, M, G };
 }
 
 /** Returns a function that attaches an audience to a layer. */

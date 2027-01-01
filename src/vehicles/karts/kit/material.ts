@@ -9,6 +9,7 @@ import { shadeAware } from '../../core/inShade';
 import { PHYSICAL_PARS, physical } from '../../core/physical';
 import { HERO_SURF } from './hero';
 import { makeDecalTexture, makeDetailTexture } from './textures';
+import { fixed } from '../../../perf/mem/vehicles/fixed';
 
 /** Bone slots that carry per-instance shading data. */
 export const DATA_BONE = 0;
@@ -618,9 +619,9 @@ function compile(t: Tier) {
 
 /** Shared material for a LOD tier. Never mutate it. `compileOnly` skips the hero textures, for compiling its shader. */
 export function kartMaterial(tier: Tier, svc?: MaterialService, compileOnly = false): THREE.MeshStandardMaterial {
-  tex ??= { kDetail: { value: makeDetailTexture() }, kDecal: { value: makeDecalTexture() } };
+  tex ??= { kDetail: { value: fixed(makeDetailTexture(), 'kart kit') }, kDecal: { value: fixed(makeDecalTexture(), 'kart kit') } };
   const bare = compileOnly && tier === 'hero' && !heroTex, key = bare ? 'hero-bare' : tier;
-  if (tier === 'hero' && !bare) heroTex ??= { kDetail: { value: makeDetailTexture(512, true) }, kDecal: tex.kDecal };
+  if (tier === 'hero' && !bare) heroTex ??= { kDetail: { value: fixed(makeDetailTexture(512, true), 'kart kit') }, kDecal: tex.kDecal };
   let m0 = cache.get(svc ?? NO_SVC);
   if (!m0) cache.set(svc ?? NO_SVC, (m0 = new Map()));
   let m = m0.get(key);

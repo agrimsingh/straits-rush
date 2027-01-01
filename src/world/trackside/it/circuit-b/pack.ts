@@ -1,6 +1,8 @@
 // Loads the circuit modules modelled and baked offline in Blender (tools/circuit-b).
 import * as THREE from 'three';
 import { assetIO } from '../../../../core/assets-io';
+import type { WorldContext } from '../../../../core/world-types';
+import { earlyAtlas } from '../../../../perf/mem/dressing/atlas';
 
 export const PACK = 'tracks/circuit-b3.pack.bin/';
 /** Floats per vertex: position, normal, uv, role, occlusion. */
@@ -15,11 +17,13 @@ async function pixels(buf: ArrayBuffer, n: number) {
   return g.getImageData(0, 0, n, n).data;
 }
 
-async function load(): Promise<Pack | null> {
+async function load(ctx?: WorldContext): Promise<Pack | null> {
   const m = await assetIO.tryJson<{ size: number; bytes: number; models: Record<string, Model> }>(PACK + 'props.json');
   if (!m) return null;
   const [mesh, ...imgs] = await Promise.all(['meshes.bin', 'albedo.webp', 'surface.webp', 'mask.webp', 'boards.webp'].map((f) => assetIO.read(PACK + f)));
   const h = new DataView(mesh!), nv = h.getUint32(4, true), ni = h.getUint32(8, true), n = m.size, L = n * n * 4;
+  const early = await earlyAtlas(ctx, 'cbTex', 'circuit-b-solid', { kind: 'masked', files: imgs, size: n }, (t) => { t.anisotropy = 8; });
+  if (early) return { models: m.models, verts: new Float32Array(mesh!, 12, nv * STRIDE), index: new Uint32Array(mesh!, 12 + nv * STRIDE * 4, ni), tex: early.tex, bytes: m.bytes };
   const [a, s, k, b] = await Promise.all(imgs.map((f) => pixels(f, n)));
   // Layers: colour and mask, normal roughness and occlusion, printed boards.
   const data = new Uint8Array(L * 3);
@@ -31,4 +35,4 @@ async function load(): Promise<Pack | null> {
 }
 
 let shared: Promise<Pack | null> | null = null;
-export const loadPack = () => (shared ??= load().catch((e) => { console.warn('[circuit-b] modules unavailable', e); return null; }));
+export const loadPack = (ctx?: WorldContext) => (shared ??= load(ctx).catch((e) => { console.warn('[circuit-b] modules unavailable', e); return null; }));

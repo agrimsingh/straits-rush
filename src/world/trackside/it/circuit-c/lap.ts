@@ -378,7 +378,7 @@ export function buildLap(ctx: WorldContext, race: RaceSession, t: Track, ts: Tra
     for (const c of W.chunks.values()) {
       if (!c.near.n) continue;
       const nm = put(c.near, solid), fm = put(c.far, solid), vm = c.veil.n ? put(c.veil, veil, 3) : null;
-      tris += c.near.idx.length / 3; far += c.far.idx.length / 3;
+      tris += c.near.tris; far += c.far.tris;
       parts.push({ near: nm, far: fm, veil: vm, box: nm.geometry.boundingBox! });
     }
     stats[z.id] = { span: [z.s0, z.s1], host: !!host, tris, far, cut: gone, lamps: L.length, cues: cues.length, found: F.cues.filter((c) => c.n > 1).map((c) => `${c.side > 0 ? 'L' : 'R'}${Math.round(c.s)}`).join(' '), peak: Math.round(peak), ...count, ms: Math.round(performance.now() - t0) };

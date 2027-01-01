@@ -1,4 +1,5 @@
 /** Every body's geometry in textures, so all bodies of one level share a draw. */
+import { crowdSave, disposer, fixed, freeArray, freeMesh } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { lightFor } from '../trim/bodylight';
 import type { Decoded, Manifest } from './data';
@@ -18,7 +19,7 @@ function table(data: Uint32Array | Uint16Array, per: number) {
   const t = new THREE.DataTexture(full, ROW, rows, per === 4 ? THREE.RGBAIntegerFormat : THREE.RedIntegerFormat, short ? THREE.UnsignedShortType : THREE.UnsignedIntType);
   t.internalFormat = per === 4 ? 'RGBA32UI' : short ? 'R16UI' : 'R32UI';
   t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
-  return t;
+  return fixed(t, 'promenade');
 }
 
 export function store(M: Manifest, D: Decoded) {
@@ -49,6 +50,11 @@ export function store(M: Manifest, D: Decoded) {
   const verts = table(V, 4), index = table(I, 1);
   const R = new THREE.DataTexture(rig, 4, M.bodies.length, THREE.RGBAFormat, THREE.FloatType);
   R.minFilter = R.magFilter = THREE.NearestFilter; R.needsUpdate = true;
+  if (crowdSave()) {
+    const bytes = V.byteLength + I.byteLength;
+    freeArray(V, 'promenade'); freeArray(I, 'promenade'); freeMesh(D, 'promenade');
+    return { ranges, uniforms: { prVerts: { value: verts }, prIndex: { value: index }, prRig: { value: R } }, bytes, dispose: disposer(verts, index, R) };
+  }
   return { ranges, uniforms: { prVerts: { value: verts }, prIndex: { value: index }, prRig: { value: R } }, bytes: V.byteLength + I.byteLength, dispose() { verts.dispose(); index.dispose(); R.dispose(); } };
 }
 

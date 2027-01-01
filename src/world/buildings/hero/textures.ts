@@ -1,7 +1,9 @@
+import { sharedTexture } from '../../../perf/mem/buildings/shed';
 // Loads the hero material library and interior images described by mats.json.
 import { releaseAfterUpload } from '../../../core/releaseCopy';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../perf/mem/loaders/trim';
 import { assetIO } from '../../../core/assets-io';
 import { HERO_MATS, HERO_ROOMS } from './api';
 import { HERO_DIR } from './format';
@@ -61,7 +63,7 @@ export async function decodePixels(buf: ArrayBuffer | Uint8Array, type = 'image/
 async function loadArray(dir: string, ref: TexRef, layers: number, srgb: boolean, repeat: boolean, aniso: number, max: number, ktx: () => KTX2Loader): Promise<THREE.Texture> {
   const buf = await assetIO.read(dir + ref.file);
   if (ref.file.endsWith('.ktx2')) {
-    const t = await new Promise<THREE.CompressedArrayTexture>((ok, no) => ktx().parse(buf, (x) => ok(x as THREE.CompressedArrayTexture), no));
+    const t = await new Promise<THREE.CompressedArrayTexture>((ok, no) => ktx().parse(pretrimKtx(buf, max, true), (x) => ok(x as THREE.CompressedArrayTexture), no));
     if (!t.isCompressedArrayTexture || t.image.depth < layers) throw new Error(`${ref.file}: expected an array of ${layers} layers`);
     let mips = t.mipmaps as { data: Uint8Array; width: number; height: number }[];
     while (mips.length > 1 && mips[0].width > max) mips = mips.slice(1);
@@ -165,7 +167,9 @@ async function loadLibrary(renderer: THREE.WebGLRenderer | null, level: number):
 }
 
 /** Tileable noise: r, b fbm; g vertical streaks; a fine. */
-export function noiseTexture(n = 256) {
+export function noiseTexture(n = 256) { return sharedTexture(`noise${n}`, () => makeNoise(n)); }
+
+function makeNoise(n: number) {
   let s = 9; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const layer = (px: number, py: number) => {
     const g = Float32Array.from({ length: px * py }, rnd), o = new Float32Array(n * n);

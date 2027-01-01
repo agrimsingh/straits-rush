@@ -176,7 +176,7 @@ export async function buildBrine(env: VehicleEnv, o: BuildOpts): Promise<RacerIn
   if (!env.renderer) return proxyRacer.build(env, o);
   let a: CreatureAsset;
   try {
-    a = await loadCreature(env, BRINE_ASSET, !!o.rival || o.minLod > 0);
+    a = await loadCreature(env, BRINE_ASSET, !!o.rival || o.minLod > 0, o.minLod > 0);
   } catch (e) {
     if (env.studio) throw e;
     console.warn(`brine: ${(e as Error).message}; using proxy`);
@@ -195,7 +195,7 @@ export async function buildBrine(env: VehicleEnv, o: BuildOpts): Promise<RacerIn
     object, rig, style: { ...BRINE_STYLE, handForward: x.handForward, handThumb: x.handThumb },
     portrait: { target: [0, 0.76, -0.04], distance: 1.9 },
     setLod(l) {
-      mesh.geometry = a.lods[l];
+      mesh.geometry = a.lods[l] ?? a.lods[1];
       mesh.castShadow = l === 0;
       mesh.receiveShadow = l < 2;
     },

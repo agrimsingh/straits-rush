@@ -1,4 +1,5 @@
 /** Every fitted body and piece of rain gear in one draw. */
+import { fixed } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { extendMaterial, inject } from '../../../render/lighting/shared';
 import { B_BAG, BIND } from '../../../world/crowds/people/rig';
@@ -83,7 +84,7 @@ export class Batch {
     for (const [k, p] of more) add(k, p, (i) => [p.bone[i]!, p.bone2[i]!, p.w[i]!, p.mode[i]!, p.col[i]!, p.uv[i * 2]!, p.uv[i * 2 + 1]!]);
 
     this.store = new THREE.DataTexture(W, 2048, rows, THREE.RGBAIntegerFormat, THREE.UnsignedIntType);
-    this.store.internalFormat = 'RGBA32UI'; this.store.needsUpdate = true;
+    this.store.internalFormat = 'RGBA32UI'; this.store.needsUpdate = true; fixed(this.store, 'rain');
     this.inst = new Float32Array(ROW * 4 * cap);
     this.instTex = new THREE.DataTexture(this.inst, ROW, cap, THREE.RGBAFormat, THREE.FloatType); this.instTex.needsUpdate = true;
     this.material = material({ pfVerts: { value: this.store }, pfInst: { value: this.instTex }, pfMap: { value: map }, pfMask: { value: mask }, rnLook: this.look, rnLook2: this.look2, rnTime: this.time });

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paintedOnce } from '../../../../perf/mem/gputex/once';
 import { GAME_TITLE } from '../../../../core/brand';
 import { loadHeroTextures, noiseTexture } from '../../../buildings/hero/textures';
 import { Rng, type Rect } from '../../stretch/dress/geo';
@@ -81,7 +82,7 @@ export async function makeKit(renderer: THREE.WebGLRenderer, level: number): Pro
     g.fillStyle = '#f2f2ee'; fit(g, GAME_TITLE.toUpperCase(), w / 2, h / 2 - 6, 560, 84);
     g.fillStyle = '#e8a21c'; fit(g, 'ESPLANADE', 130, h / 2 - 6, 200, 34); fit(g, 'DRIVE', 894, h / 2 - 6, 200, 34);
   }, false);
-  const atlas = new THREE.CanvasTexture(cv); atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 8;
+  const atlas = paintedOnce(new THREE.CanvasTexture(cv)); atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 8;
   const noise = noiseTexture();
   return {
     tex, atlas, rects, noise, grain: noise,

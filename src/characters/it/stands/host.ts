@@ -1,4 +1,6 @@
 /** Draws the crowd of every grandstand as one packed mass in place of the simulation's spectators. */
+import { freeArray, freePack } from '../../../perf/mem/crowds/free';
+import { holdStands } from '../../../perf/mem/crowds/stands';
 import { wrap } from '../../../core/wrap';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
@@ -81,6 +83,7 @@ export async function loadStands(ctx: WorldContext, race: RaceSession, asked: st
   const per = STRIDE / 4, V = new Uint32Array(man.nv * 8);
   for (let i = 0; i < man.nv; i++) for (let k = 0; k < per; k++) V[i * 8 + k] = raw[i * per + k]!;
   const verts = table(V, 4), index = table(raw.subarray(man.nv * per), 1);
+  freeArray(V, 'stands'); freeArray(raw, 'stands'); freePack(pk, 'stands');
   const P = new Float32Array(man.bodies.length * 16);
   man.bodies.forEach((b, i) => P.set([...b.hip, b.mo, ...b.neck, b.h, ...b.piv[0]!, 0, ...b.piv[1]!, 0], i * 16));
   const poses = new THREE.DataTexture(P, 4, man.bodies.length, THREE.RGBAFormat, THREE.FloatType);
@@ -95,6 +98,7 @@ export async function loadStands(ctx: WorldContext, race: RaceSession, asked: st
     ...tone.uniforms,
   };
   const mat = massMaterial(col, U);
+  const letGo = holdStands(U, ctx, col, [verts, index, poses, cloth]);
   const caster = new Caster(man.bodies);
 
   return (inner: CrowdRenderer, sim: CrowdSim) => {
@@ -260,6 +264,7 @@ export async function loadStands(ctx: WorldContext, race: RaceSession, asked: st
         gone = true; info.on = false; info.visible = info.draws = info.triangles = 0; info.perLod.fill(0);
         wU.off(); wS.off();
         group.removeFromParent(); for (const B of batches) B.geo.dispose();
+        letGo();
         mat.dispose(); for (const t of [verts, index, poses, col, cloth]) t.dispose();
         if (W.__stands === info) delete W.__stands;
       },

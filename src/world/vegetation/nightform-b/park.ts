@@ -107,7 +107,7 @@ class Leaves {
   }
   /** Leaf area crossed on the way from p along unit d. */
   depth(x: number, y: number, z: number, d: V, max: number) {
-    const c = this.cell, [nx, ny, nz] = this.n, [lx, ly, lz] = this.lo;
+    const c = this.cell, nx = this.n[0], ny = this.n[1], nz = this.n[2], lx = this.lo[0], ly = this.lo[1], lz = this.lo[2];
     let tau = 0;
     for (let t = c * 0.5; t < max; t += c) {
       const i = Math.floor((x + d[0] * t - lx) / c), j = Math.floor((y + d[1] * t - ly) / c), k = Math.floor((z + d[2] * t - lz) / c);

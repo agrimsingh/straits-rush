@@ -403,5 +403,12 @@ export class CloudDome {
     return fading && (this.batch === 1 || this.strip % 12 === 0);
   }
 
+  /** Free the dome targets while something else covers them. The next update rebuilds. */
+  park(): void {
+    if (!this.last) return;
+    this.from.dispose(); this.to.dispose(); this.work.dispose();
+    this.last = null; this.settled = false;
+  }
+
   dispose(): void { this.from.dispose(); this.to.dispose(); this.work.dispose(); this.march.dispose(); this.resolveP.dispose(); }
 }

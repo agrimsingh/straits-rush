@@ -15,6 +15,7 @@ export function markdown(r) {
   if (d.browser?.cases?.length) o.push('', '## Browser matrix', '', `${d.browser.renderer ?? ''} · ${d.browser.server ?? ''}`, '', table(['Case', 'Status', 'fps', 'p95 ms', 'Max ms', 'Long', 'Draws', 'Tris', 'Time s'], d.browser.cases.map((c) => [c.shot ? `[${c.name}](${c.shot})` : c.name, c.status, c.timing?.fps, c.timing?.p95Ms, c.timing?.maxMs, c.timing?.long, c.perf?.drawCalls, c.perf?.triangles, c.ms !== undefined ? (c.ms / 1000).toFixed(1) : ''])));
   const leak = d.browser?.cases?.find((c) => c.leak)?.leak;
   if (leak) o.push('', '### Restart samples', '', table(Object.keys(leak[0]), leak.map(Object.values)));
+  if (d.memory?.runs?.length) o.push('', '## Process memory', '', table(['Run', 'Tier', 'Track', 'Peak MiB', 'Renderer MiB', 'GPU MiB', 'Race avg MiB', 'Result'], d.memory.runs.map((r) => [r.warmup ? 'warm-up' : r.n, r.tier, r.track, r.peak, r.peakRenderer, r.peakGpu, r.raceAvg, r.error ?? 'ok'])));
   if (d.size) o.push('', '## Size', '', `${(d.size.gzipBytes / 1048576).toFixed(2)} MB gzipped, ${(d.size.rawBytes / 1048576).toFixed(2)} MB raw, ${d.size.files} files. Largest: ${d.size.largest.map((f) => `\`${f.file}\` ${(f.bytes / 1024).toFixed(0)} KB`).join(', ')}.`);
   if (d.modules?.length) o.push('', '## Discovered modules', '', table(['Kind', 'Id', 'Slot', 'Stub', 'Team', 'File'], d.modules.map((m) => [m.kind, m.id ?? m.types?.join(','), m.slot, m.stub ? 'yes' : '', m.owner, code(m.file)])));
   return o.join('\n') + '\n';

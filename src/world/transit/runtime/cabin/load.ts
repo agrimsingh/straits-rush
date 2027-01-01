@@ -1,6 +1,6 @@
 /** Loads baked cabins, one per stock type. Resolves to null when the assets are absent or unusable. */
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../../perf/mem/loaders/ktx2';
 import { assetIO, type AssetIO } from '../../../../core/assets-io';
 import { gpuHost } from '../../../../core/gpuHost';
 import { readCabinGlb } from './glb';

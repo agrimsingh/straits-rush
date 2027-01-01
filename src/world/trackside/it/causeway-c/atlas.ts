@@ -1,6 +1,7 @@
 // Printed matter for the event compounds: team liveries, boards, timing screens and stall signs.
 // Every name is invented. Drawn once into a canvas, so nothing is fetched.
 import * as THREE from 'three';
+import { paintedOnce } from '../../../../perf/mem/gputex/once';
 import { GAME_TITLE } from '../../../../core/brand';
 import { Rng, type Rect } from '../../../lookdev/stretch/dress/geo';
 
@@ -224,7 +225,7 @@ export function drawAtlas(wear: ImageBitmap | null = null): THREE.Texture {
   for (const list of Object.values(CELLS)) for (const k of list) {
     c.save(); c.beginPath(); c.rect(k.x, k.y, k.w, k.h); c.clip(); c.translate(k.x, k.y); k.draw(c, k.w, k.h, r); c.restore();
   }
-  const t = new THREE.CanvasTexture(cv);
+  const t = paintedOnce(new THREE.CanvasTexture(cv));
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 }

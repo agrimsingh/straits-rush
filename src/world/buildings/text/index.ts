@@ -20,7 +20,7 @@ export interface SharedTextAtlas extends TextAtlas {
 
 export function createTextAtlas(o: TextAtlasOptions): SharedTextAtlas {
   const core = new AtlasCore(o.size);
-  const tex = new THREE.DataTexture(core.data, o.size, o.size, THREE.RedFormat, THREE.UnsignedByteType);
+  const tex = new THREE.DataTexture(core.data, o.size, core.rows, THREE.RedFormat, THREE.UnsignedByteType);
   tex.unpackAlignment = 1; tex.generateMipmaps = true;
   tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.anisotropy = 4;
   tex.needsUpdate = true;

@@ -15,6 +15,7 @@ import type { Street } from '../bayfront-photo/scene';
 import { BEDS, BOLLARDS, ITEMS, RUNS, S0, S1, TREES, TUNES, bays, sizeOf, type Run, type Tune, type Variant, type XZ } from './layout';
 import { Spill } from './light';
 import { bakedMaterial, type Look } from './material';
+import { dressingSave } from '../../../../perf/mem/dressing/stats';
 import { DIR, merge, readPack, type Placement } from './pack';
 import { relight } from './roofs';
 
@@ -146,6 +147,7 @@ export async function prepare(ctx: WorldContext, race: RaceSession, t: Track, va
         root.add(m); undo.push(() => g.dispose()); return m;
       };
       const g = merge(pack, placed, spill.at), f = merge(pack, placed, spill.at, '_far');
+      if (dressingSave()) pack.models.clear();
       const pair = g && f ? { near: mesh(g), far: mesh(f), c: g.boundingSphere! } : null;
       race.root.add(root);
       const reach = hi ? 140 : 70;

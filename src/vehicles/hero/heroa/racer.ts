@@ -11,7 +11,7 @@ export function heroRacer(id: string, asset: string, o: CreatureOpts = {}): Race
     async build(env, opts) {
       if (!canLoad(env)) return fallback.build(env, opts);
       let a;
-      try { a = await loadCreature(env, asset, !!opts.rival || opts.minLod > 0); } catch (e) {
+      try { a = await loadCreature(env, asset, !!opts.rival || opts.minLod > 0, opts.minLod > 0); } catch (e) {
         console.warn(`hero racer ${id}: ${(e as Error).message}; using the standard model`);
         return fallback.build(env, opts);
       }

@@ -1,6 +1,7 @@
 // Replaces the edge hardware of chosen stretches of marina-night.
 import * as THREE from 'three';
 import { assetIO } from '../../../../core/assets-io';
+import { earlyAtlas, earlyRule } from '../../../../perf/mem/dressing/atlas';
 import type { RaceSession, WorldContext } from '../../../../core/world-types';
 import { trackOf, type Track } from '../../../../sim/track';
 import { cutTriangles } from '../../cut';
@@ -23,7 +24,13 @@ async function pixels(path: string) {
   c.drawImage(bmp, 0, 0); bmp.close();
   return { n, h, d: new Uint8Array(c.getImageData(0, 0, n, h).data.buffer) };
 }
-async function loadAtlas() {
+async function loadAtlas(ctx?: WorldContext) {
+  if (earlyRule(ctx, 'cTex', 'circuit-c-solid')) {
+    const [a, b] = await Promise.all([assetIO.tryRead(ASSET), assetIO.tryRead(ASSET2)]);
+    if (!a) return null;
+    const early = await earlyAtlas(ctx, 'cTex', 'circuit-c-solid', { kind: 'stack', files: b ? [a, b] : [a] }, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; });
+    if (early) return { t: early.tex, more: early.used > 1 };
+  }
   const [a, b] = await Promise.all([pixels(ASSET), pixels(ASSET2)]);
   if (!a) return null;
   const more = b && b.n === a.n ? b : null, d = new Uint8Array(a.d.length + (more?.d.length ?? 0));
@@ -55,7 +62,7 @@ function locator(t: Track, L: Line) {
 export async function build(ctx: WorldContext, race: RaceSession, variant: string): Promise<Live | null> {
   const t = trackOf(race.track), ts = ctx.services.get('trackside') as Trackside | undefined;
   if (!t || !ts?.cut) return null;
-  const [atlas] = await Promise.all([loadAtlas(), ts.ready]);
+  const [atlas] = await Promise.all([loadAtlas(ctx), ts.ready]);
   if (!atlas) return null;
   const tex = atlas.t;
   const { u, solid, veil } = materials(tex);
@@ -142,7 +149,7 @@ export async function build(ctx: WorldContext, race: RaceSession, variant: strin
     const put = (b: Mesh, mat: THREE.Material, order = 0) => {
       if (!b.n) return;
       const o = new THREE.Mesh(b.geometry(), mat); o.name = `${mat.name}-${st.id}`; o.matrixAutoUpdate = false; o.renderOrder = order; o.userData.noReflection = true;
-      root.add(o); parts.push({ o, c: o.geometry.boundingSphere! }); tris += b.idx.length / 3;
+      root.add(o); parts.push({ o, c: o.geometry.boundingSphere! }); tris += b.tris;
     };
     for (const b of B.solid) put(b, solid);
     put(B.veil, veil, 3);

@@ -1,5 +1,6 @@
 // Printed vinyl and signage, painted at load. All names are invented.
 import * as THREE from 'three';
+import { paintedOnce } from '../../../../perf/mem/gputex/once';
 import { Rng, type Rect } from '../../../lookdev/stretch/dress/geo';
 
 type C = CanvasRenderingContext2D;
@@ -115,7 +116,7 @@ export function paintAtlas() {
   plate('med', 7, '#e8e6e0', '#b3261e', '+', 'MEDICAL');
   plate('hv', 8, '#d8b01c', '#16181c', '!', 'HIGH VOLTAGE');
   plate('timing', 9, '#101216', '#f0a030', '1:32.4', 'SECTOR 1');
-  const t = new THREE.CanvasTexture(cv);
+  const t = paintedOnce(new THREE.CanvasTexture(cv));
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
   return { t, rects };
 }

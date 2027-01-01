@@ -51,11 +51,12 @@ function faceWeights(h: CreatureHeader): Float32Array {
   return Float32Array.from([...SKELETON, ...h.bones], (b) => w[b.name] ?? 0);
 }
 
-export async function decodeLods(f: CreatureFile): Promise<THREE.BufferGeometry[]> {
+export async function decodeLods(f: CreatureFile, skip?: (i: number) => boolean): Promise<THREE.BufferGeometry[]> {
   await MeshoptDecoder.ready;
   const { header: h } = f;
   const face = faceWeights(h);
-  return h.lods.map((l) => {
+  return h.lods.map((l, n) => {
+    if (skip?.(n)) return undefined!;
     const dec = (s: Span, size: number) => {
       const out = new Uint8Array(l.count * size);
       MeshoptDecoder.decodeVertexBuffer(out, l.count, size, span(f, s));

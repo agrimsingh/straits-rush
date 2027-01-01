@@ -1,4 +1,6 @@
 /** Draws nearby adult pedestrians by day as fitted photographic bodies, and fills busy places with people doing things together. */
+import { crowdSave } from '../../../perf/mem/crowds/free';
+import { fittedAgain } from '../../../perf/mem/crowds/peds';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
 import type { QualitySettings } from '../../../core/quality';
@@ -144,7 +146,8 @@ export async function createPedfit(host: SeamHost, fallback: () => Promise<NearL
   const lean = save && await lighterReady().catch(() => false) ? leanPeds(batch.reader(), batch.bodies, capture) : null;
   let px = 1;
   host.root.add(batch.mesh, batch.caster, feet.mesh);
-  lend(ctx, { man, geo, map: A.tex, mask: M.tex });
+  if (!lean) batch.settle();
+  lend(ctx, crowdSave() ? { man, geo, map: A.tex, mask: M.tex, again: fittedAgain(PACK) } : { man, geo, map: A.tex, mask: M.tex });
   if (!capture && ctx.params?.raw && !prewarmBlock(ctx)) await prewarm(batch.mesh, { timeoutMs: 3000 }).catch(() => null);
 
   const solver = new PoseSolver(host.bank), pose = new Float32Array(POSE_SIZE), blend = new Float32Array(POSE_SIZE), tuck = [0, 0], tuck2 = [0, 0];

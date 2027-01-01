@@ -27,7 +27,8 @@
     "headless": "node scripts/headless.mjs",
     "qa": "node scripts/qa/gate.mjs",
     "qa:quick": "node scripts/qa/gate.mjs --quick",
-    "qa:ready": "node scripts/qa/readiness.mjs"
+    "qa:ready": "node scripts/qa/readiness.mjs",
+    "qa:memory": "node scripts/qa/memory.mjs"
   },
   "dependencies": {
     "meshoptimizer": "1.3.0",

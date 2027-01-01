@@ -35,7 +35,7 @@ class Grid {
   }
   /** Light left after travelling from p along unit d. */
   through(x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number, skip = 0.5) {
-    const c = this.cell, step = c * 0.9, [nx, ny, nz] = this.n;
+    const c = this.cell, step = c * 0.9, nx = this.n[0], ny = this.n[1], nz = this.n[2];
     let tau = 0;
     for (let t = skip; t < max; t += step) {
       const i = Math.floor((x + dx * t - this.lo[0]) / c), j = Math.floor((y + dy * t - this.lo[1]) / c), k = Math.floor((z + dz * t - this.lo[2]) / c);

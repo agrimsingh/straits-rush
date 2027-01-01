@@ -1,3 +1,4 @@
+import '../perf/mem/softcanvas/boot';
 import { GAME_TITLE } from '../core/brand';
 import { parseParams } from '../core/params';
 import { hasTrackView, loadStandalone } from '../core/registry';

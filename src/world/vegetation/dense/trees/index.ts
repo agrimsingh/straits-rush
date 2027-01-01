@@ -1,6 +1,6 @@
 /** Alternative tree kit: de-lit photographs of whole trees on an inflated core with lobes anchored around it. */
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../../perf/mem/loaders/ktx2';
 import { AssetPack, assetIO } from '../../../../core/assets-io';
 import type { WorldContext } from '../../../../core/world-types';
 import { registeredLights } from '../../../../render/lighting/shared/hooks';

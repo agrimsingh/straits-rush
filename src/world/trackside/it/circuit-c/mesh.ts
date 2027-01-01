@@ -1,5 +1,8 @@
 // Small mesh builder for edge hardware. Every vertex carries its own baked light.
 import * as THREE from 'three';
+import { listLength, parkBuilder, parkNow } from '../../../../perf/mem/dressing/park';
+import { Blocks } from '../../../../perf/mem/dressing/scratch';
+import { dressingSave } from '../../../../perf/mem/dressing/stats';
 
 export type V = [number, number, number];
 export const add = (a: V, b: V, k = 1): V => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
@@ -30,7 +33,8 @@ export const brake = (i: number): Pic => ({ layer: 10, u0: (i * 170 + 3) / 512, 
 const STRIDE = 16; // pos3 nrm3 uv2 col3 surf3 light2
 
 export class Mesh {
-  a = new Float32Array(STRIDE * 2048); n = 0; idx: number[] = [];
+  blocks: Blocks | null = dressingSave() ? new Blocks(STRIDE) : null;
+  a: Float32Array = new Float32Array(this.blocks ? 0 : STRIDE * 2048); n = 0; idx: number[] = [];
   kind: number = S.flat; col: V = [1, 1, 1]; layer = 0; par = 0; pic: Pic | null = null;
   /** Light reaching a point, in exposed units. */
   light: (p: V, n: V) => number = () => 1;
@@ -46,8 +50,13 @@ export class Mesh {
   unit(p: Pic, hex: number, k = 1) { this.kind = S.unit; this.pic = p; this.layer = p.layer; this.par = 0; this.col = rgb(hex, k / MEAN[0]!); return this; }
 
   v(p: V, n: V, u: number, w: number, ao = 1) {
-    if ((this.n + 1) * STRIDE > this.a.length) { const b = new Float32Array(this.a.length * 2); b.set(this.a); this.a = b; }
-    const a = this.a, o = this.n * STRIDE, sc = this.kind < 6 ? 1 / SCALE[this.kind]! : 1;
+    let a: Float32Array, o: number;
+    if (this.blocks) { a = this.blocks.block(this.n); o = this.blocks.at(this.n); }
+    else {
+      if ((this.n + 1) * STRIDE > this.a.length) { const b = new Float32Array(this.a.length * 2); b.set(this.a); this.a = b; }
+      a = this.a; o = this.n * STRIDE;
+    }
+    const sc = this.kind < 6 ? 1 / SCALE[this.kind]! : 1;
     a[o] = p[0]; a[o + 1] = p[1]; a[o + 2] = p[2]; a[o + 3] = n[0]; a[o + 4] = n[1]; a[o + 5] = n[2];
     a[o + 6] = u * sc; a[o + 7] = w * sc;
     a[o + 8] = this.col[0]; a[o + 9] = this.col[1]; a[o + 10] = this.col[2];
@@ -95,12 +104,18 @@ export class Mesh {
     }
     for (let i = 0; i < sides; i++) { const q0 = ring(i), q1 = ring(i + 1); this.quad(add(a, q0, r), add(a, q1, r), add(b, q1, r2), add(b, q0, r2), ao); }
   }
+  get tris() { return listLength(this) / 3; }
   geometry() {
-    const g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(this.a.slice(0, this.n * STRIDE), STRIDE);
+    let src: Float32Array; const own = !!this.blocks;
+    if (this.blocks) { src = this.blocks.take(this.n); this.blocks = null; }
+    else src = this.a.slice(0, this.n * STRIDE);
+    const g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(src, STRIDE);
     const at = (k: string, n: number, o: number) => g.setAttribute(k, new THREE.InterleavedBufferAttribute(ib, n, o));
     at('position', 3, 0); at('normal', 3, 3); at('cUv', 2, 6); at('cCol', 3, 8); at('cSurf', 3, 11); at('cLit', 2, 14);
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(this.idx), 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
+    if (own) parkNow(this, 'a', g, 'circuit-c builder');
+    parkBuilder(this, g, own ? null : 'a', 'circuit-c builder', 'list');
     return g;
   }
 }

@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { growLevels, resizeTexture, rowLevels } from '../../../perf/mem/buildings/grow';
 import type { AtlasCore, Rect } from './atlas';
 
 interface Level { data: Uint8Array; width: number; height: number }
@@ -18,6 +19,7 @@ export function bands(rs: readonly Rect[]): Rect[] {
 export class MipChain {
   readonly levels: Level[] = [];
   constructor(base: Uint8Array, size: number) {
+    if (base.length < size * size) { this.levels.push(...rowLevels(base, size, base.length / size)); return; }
     this.levels.push({ data: base, width: size, height: size });
     for (let s = size >> 1; s >= 1; s >>= 1) this.levels.push({ data: new Uint8Array(s * s), width: s, height: s });
   }
@@ -56,6 +58,11 @@ export class AtlasUpload {
   bind(r: Uploader | undefined) { if (r?.getContext && r.properties && r.state && !this.gl.includes(r)) this.gl.push(r); }
 
   flush() {
+    const L = this.chain.levels;
+    if (L[0].data !== this.core.data) {
+      const next = growLevels(L, this.core.data, this.core.size, this.core.rows);
+      L.splice(0, L.length, ...next); resizeTexture(this.tex, this.core.data, this.core.size, this.core.rows);
+    }
     const rs = this.core.takeDirty();
     if (!rs.length) return;
     const live: { r: Uploader; t: WebGLTexture }[] = [];

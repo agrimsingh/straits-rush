@@ -1,5 +1,7 @@
 // Replaces large static landmark textures with block-compressed copies made in a worker.
 import * as THREE from 'three';
+import { isShed, shedLater, unshed } from '../../../../perf/mem/loaders/shed';
+import { atMost, dropPacked, dropped, Lanes, leanPack, lmCache, lmLoad, lmStats, repaint, repaintable } from '../../../../perf/mem/loaders/lmpack';
 import { findUber, uberRecipe } from '../material';
 import type { Packed } from './bc';
 import type { PackJob } from './pack.worker';
@@ -19,8 +21,8 @@ export const CREDIT = { ratio: 0.2, minRatio: 0.125, maxRatio: 0.25, learnAfter:
 let credit = false, opened = false, fails = 0, moved = 0;
 const clock = () => performance.now();
 
-interface Slot { get(): THREE.Texture | null; set(t: THREE.Texture): void }
-interface Entry { done: Promise<THREE.Texture | null>; out?: THREE.Texture | null }
+interface Slot { get(): THREE.Texture | null; set(t: THREE.Texture): void; at?: object }
+interface Entry { done: Promise<THREE.Texture | null>; out?: THREE.Texture | null; slots?: Slot[] }
 /** The same entries by texture source, which is what memory counts are keyed on. */
 const bySource = new WeakMap<object, Entry>();
 
@@ -69,6 +71,15 @@ let track: ((p: Promise<unknown>) => void) | null = null;
 const open = new Set<Promise<unknown>>();
 let chain: Promise<unknown> = Promise.resolve();
 
+/** With savings on, compression starts while loading, on several workers, so most raw textures never reach the GPU. */
+let lean = false, trackEarly: ((p: Promise<unknown>) => void) | null = null;
+/** Longest that loading waits for one level's compression. */
+const WAIT_MS = 5000;
+const wide = Math.max(2, Math.min(4, ((globalThis as any).navigator?.hardwareConcurrency ?? 4) - 2));
+const early = () => lean && (!opened || lmLoad.busy());
+const lanes = new Lanes<PackJob, Packed>(() => new Worker(new URL('./pack.worker.ts', import.meta.url), { type: 'module' }), () => (early() ? wide : 1), IDLE_MS);
+lanes.onDeath = () => { fails = CREDIT.maxFails; };
+
 /** `after` delays the work, so that it stays out of the way of loading. `track` hears of jobs once they may run. */
 export function setTexPack(r: THREE.WebGLRenderer | null, o: { wait?: boolean; after?: Promise<void>; track?: (p: Promise<unknown>) => void; credit?: boolean } = {}) {
   gate = o.after ?? Promise.resolve();
@@ -81,10 +92,13 @@ export function setTexPack(r: THREE.WebGLRenderer | null, o: { wait?: boolean; a
     && r.extensions.has('WEBGL_compressed_texture_s3tc') && r.extensions.has('WEBGL_compressed_texture_s3tc_srgb');
   renderer = ok ? r : null; wait = !!o.wait;
   credit = ok && !wait && !!o.credit;
+  lean = ok && !wait && leanPack();
+  trackEarly = lean ? o.track ?? null : null;
 }
 
 function eligible(t: any): boolean {
   const img = t?.image;
+  if (t?.source && isShed(t)) return false;
   if (!t?.isTexture || !img || t.isCompressedTexture || t.isRenderTargetTexture || t.isDataArrayTexture || t.isData3DTexture || t.isCubeTexture) return false;
   if (t.userData?.keepRaw || t.userData?.shared || t.premultiplyAlpha || t.internalFormat || t.mipmaps?.length) return false;
   if (t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || !t.generateMipmaps || t.minFilter !== THREE.LinearMipmapLinearFilter) return false;
@@ -109,6 +123,7 @@ async function run(t: any): Promise<Packed> {
     job.exact = !t.isCanvasTexture;
     move.push(job.image);
   }
+  if (lean) return lanes.post(job, move);
   clearTimeout(idle);
   if (!worker) {
     worker = new Worker(new URL('./pack.worker.ts', import.meta.url), { type: 'module' });
@@ -144,21 +159,51 @@ function entry(t: THREE.Texture): Entry {
   const version = t.version, made: Entry = (e = { done: null! });
   if (!packStats.pending) moved = clock();
   packStats.pending++;
-  // One at a time keeps a single copy of the pixels in flight.
-  const job = chain.then(() => gate).then(() => run(t));
-  chain = job.catch(() => undefined);
+  let job: Promise<Packed>;
+  if (lean) {
+    if (early()) lmStats.early++;
+    made.slots = [];
+    job = lanes.run(() => run(t));
+  } else {
+    // One at a time keeps a single copy of the pixels in flight.
+    job = chain.then(() => gate).then(() => run(t));
+    chain = job.catch(() => undefined);
+  }
   made.done = job.then((p) => {
     if (t.version !== version) return (made.out = null);
     const c = compressedCopy(t, p);
     renderer?.initTexture(c);
     packStats.textures++; packStats.rawBytes += textureBytes(t); packStats.savedBytes += textureBytes(t) - textureBytes(c);
     fails = 0;
+    if (made.slots) {
+      const slots = made.slots;
+      shedLater(t, c, p.alpha, early() ? 0 : 2000, () => entries.get(t) === made);
+      dropPacked(c);
+      const gone = () => {
+        if (isShedding()) return;
+        t.removeEventListener('dispose', gone);
+        forget(t, c, made, slots);
+      };
+      t.addEventListener('dispose', gone);
+    } else shedLater(t, c, p.alpha);
     return (made.out = c);
   }, (err) => { packStats.failed++; fails++; console.warn('[landmark] texture left uncompressed', err?.message ?? err); return (made.out = null); })
     .finally(() => { packStats.pending--; moved = clock(); open.delete(made.done); });
-  open.add(made.done); track?.(made.done);
+  open.add(made.done);
+  if (!made.slots || opened) track?.(made.done);
   entries.set(t, made); bySource.set(t.source, made);
   return made;
+}
+
+/** The original was disposed for real: its compressed copy is gone, so a later use starts over. */
+function forget(t: THREE.Texture, c: THREE.Texture, e: Entry, used: Slot[]) {
+  if (entries.get(t) !== e) return;
+  entries.delete(t); bySource.delete(t.source);
+  lmStats.forgotten++;
+  for (const s of used) if (s.get() === c) s.set(t);
+  used.length = 0;
+  if (isShed(t) && repaintable(t) && repaint(t)) unshed(t);
+  else if (isShed(t) && dropped(c)) lmCache.drop(t);
 }
 
 function slots(root: THREE.Object3D): Slot[] {
@@ -170,7 +215,7 @@ function slots(root: THREE.Object3D): Slot[] {
     const u = extUniforms(m);
     if (u) for (const k in u) {
       const s = u[k];
-      if (s.value?.isTexture && !seen.has(s)) { seen.add(s); out.push({ get: () => s.value, set: (t) => { s.value = t; } }); }
+      if (s.value?.isTexture && !seen.has(s)) { seen.add(s); out.push({ get: () => s.value, set: (t) => { s.value = t; }, at: s }); }
     }
     for (const k of ['map', 'emissiveMap'] as const) if (m[k]) out.push({ get: () => m[k], set: (t) => { m[k] = t; } });
   });
@@ -185,10 +230,11 @@ export function packTextures(root: THREE.Object3D, after?: () => void): Promise<
     const t = s.get();
     if (!t || !(entries.has(t) || eligible(t))) continue;
     const e = entry(t);
-    const swap = (c: THREE.Texture | null | undefined) => { if (c && s.get() === t) { s.set(c); shedding = true; t.dispose(); shedding = false; } };
+    const swap = (c: THREE.Texture | null | undefined) => { if (c && s.get() === t && (!e.slots || entries.get(t) === e)) { s.set(c); if (e.slots && !(s.at && e.slots.some((x) => x.at === s.at))) e.slots.push(s); shedding = true; t.dispose(); shedding = false; } };
     if (e.out !== undefined) swap(e.out); else later.push(e.done.then(swap));
   }
   if (!later.length) return;
   const all = Promise.all(later).then(() => after?.());
   if (wait) return all;
+  if (!opened && trackEarly) trackEarly(atMost(all, WAIT_MS));
 }

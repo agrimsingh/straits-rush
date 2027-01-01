@@ -1,3 +1,5 @@
+import { lean } from '../../../perf/mem/workers/lean';
+import { SegGrid } from '../../../perf/mem/workers/segGrid';
 import type { City } from '../kit/city';
 import { asphaltAt } from '../kit/footway';
 import { bbox, Grid, hashStr, inPoly, rectsOverlap, segDist } from '../kit/geom';
@@ -22,7 +24,16 @@ import { zoneAt, type Zone } from './zones';
 interface RSeg { ax: number; az: number; bx: number; bz: number; hw: number; e: RoadEdge }
 /** Footprint of at-grade carriageways and their footways. */
 function roadIndex(city: City) {
-  return city.memo('ground.roads', () => {
+  return city.memo<{ cell(x: number, z: number): readonly Omit<RSeg, 'e'>[] }>('ground.roads', () => {
+    if (lean.on) {
+      const g = new SegGrid(32);
+      for (const e of city.data.edges) {
+        if (e.grade === 'tunnel' || e.grade === 'elevated') continue;
+        const hw = e.width / 2 + Math.min(Math.max(e.walkL, e.walkR), 3) * 0.8, p = e.pts;
+        for (let i = 0; i + 5 < p.length; i += 3) g.add(p[i], p[i + 2], p[i + 3], p[i + 5], hw);
+      }
+      return g.seal();
+    }
     const g = new Grid<RSeg>(32);
     for (const e of city.data.edges) {
       if (e.grade === 'tunnel' || e.grade === 'elevated') continue;

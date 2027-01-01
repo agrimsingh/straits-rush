@@ -2,6 +2,7 @@
  * Everyone in parks drawn with the batch and daylight shading of the fitted pedestrians. Sharing their shader
  * programs matters: some GPUs stall for milliseconds once a frame draws more than about 90 programs.
  */
+import { freeMesh } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { env } from '../../../render/lighting/shared';
 import { loadAtlas } from '../../trial/r2/textures';
@@ -39,6 +40,7 @@ export class Rigged {
   constructor(R: Awaited<ReturnType<typeof loadRigged>>, root: THREE.Object3D, cascades: boolean, private kq: number, private feet: Contact) {
     sharedLook();
     this.batch = new Batch(R.M, R.G, R.A.tex, R.K.tex, Math.ceil(80 * kq), Math.ceil(120000 * kq), cascades);
+    freeMesh(R.G, 'parks'); this.batch.settle();
     this.batch.mesh.name = 'parks-rigged'; this.batch.caster.name = 'parks-rigged-shadow';
     root.add(this.batch.mesh, this.batch.caster);
   }
@@ -76,6 +78,7 @@ export class Resting {
   constructor(private M: GroundManifest, D: Decoded, tex: THREE.Texture, root: THREE.Object3D, cascades: boolean, cap: number, tris: number) {
     const S = groundGeometry(M, D);
     this.batch = new Batch(S.M, S.G, tex, tex, cap, tris, cascades);
+    freeMesh(S.G, 'parks'); freeMesh(D, 'parks'); this.batch.settle();
     this.batch.mesh.name = 'parks-resting'; this.batch.caster.name = 'parks-resting-shadow';
     root.add(this.batch.mesh, this.batch.caster);
   }

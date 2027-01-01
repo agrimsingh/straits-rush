@@ -4,6 +4,7 @@ import { assetIO } from '../../../../core/assets-io';
 import { extendMaterial } from '../../../../render/lighting/shared';
 import { STRIDE, mergeBufs } from '../../stretch/dress/geo';
 import { glowMesh } from '../../stretches/causeway/fx';
+import { dropAfterUpload } from '../../../../perf/mem/dressing/textures';
 import { encodeMask } from '../../stretches/merchant/pack';
 import type { Hit, RunBuild, RunHooks } from '../fixtures/hooks';
 import { fixturesCore } from '../fixtures/install';
@@ -58,7 +59,7 @@ async function image(path: string, r: THREE.WebGLRenderer, o: { tile?: boolean; 
   }
   const t = new THREE.CompressedTexture(mips as unknown as ImageData[], mips[0].width, mips[0].height, THREE.RGB_S3TC_DXT1_Format as THREE.CompressedPixelFormat);
   t.generateMipmaps = false;
-  return [finish(t, !!o.tile, aniso), bytes];
+  return [dropAfterUpload(finish(t, !!o.tile, aniso), 'street dressing'), bytes];
 }
 
 function grid(parts: [number[], number, number][]) {
