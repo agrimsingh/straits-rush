@@ -3,7 +3,7 @@ import { parseParams } from '../../core/params';
 import type { QualityTier } from '../../core/quality';
 import {
   CACHE_KEY, CACHE_TTL_MS, cacheKey, classifyDevice, classifyGpu, featureGate, fuseScore, loadCache, loadPrefs,
-  preselectQuality, PREFS_KEY, resolveQuality, saveCache, savePrefs, selectStartupQuality, type GpuVendor, type KeyValueStore,
+  preselectQuality, PREFS_KEY, resolveQuality, SAFARI_CAP, saveCache, savePrefs, selectStartupQuality, type GpuVendor, type KeyValueStore,
 } from './index';
 
 const d3d = (v: string, n: string) => `ANGLE (${v}, ${n} (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)`;
@@ -33,9 +33,19 @@ const GPU_TABLE: [string, GpuVendor, QualityTier][] = [
   [d3d('Intel', 'Intel(R) Arc(TM) 140V GPU (16GB)'), 'intel', 'medium'],
   [d3d('Intel', 'Intel(R) Arc(TM) A370M Graphics'), 'intel', 'medium'],
   [d3d('Intel', 'Intel(R) Arc(TM) A750 Graphics'), 'intel', 'high'],
+  [d3d('Intel', 'Intel(R) Arc(TM) B390 GPU'), 'intel', 'medium'],
+  [d3d('Intel', 'Intel(R) Arc(TM) B370 GPU'), 'intel', 'medium'],
+  ['Mesa Intel(R) Arc(tm) B390 (PTL)', 'intel', 'medium'],
+  [d3d('Intel', 'Intel(R) Arc(TM) B570 Graphics'), 'intel', 'high'],
   [d3d('Intel', 'Intel(R) Arc(TM) B580 Graphics'), 'intel', 'high'],
   [d3d('AMD', 'AMD Radeon(TM) Graphics'), 'amd', 'medium'],
   [d3d('AMD', 'AMD Radeon(TM) Vega 8 Graphics'), 'amd', 'low'],
+  [d3d('AMD', 'AMD Radeon(TM) RX Vega 10 Graphics'), 'amd', 'low'],
+  [d3d('AMD', 'AMD Radeon(TM) RX Vega 11 Graphics'), 'amd', 'low'],
+  [d3d('AMD', 'Radeon RX Vega'), 'amd', 'medium'],
+  ['AMD Radeon RX Vega 56', 'amd', 'medium'],
+  ['AMD Radeon RX Vega 64', 'amd', 'medium'],
+  ['AMD Radeon RX Vega (vega10, LLVM 15.0.7, DRM 3.49, 6.1.0)', 'amd', 'medium'],
   [d3d('AMD', 'AMD Radeon 660M'), 'amd', 'low'],
   [d3d('AMD', 'AMD Radeon(TM) 780M'), 'amd', 'medium'],
   [d3d('AMD', 'AMD Radeon 890M Graphics'), 'amd', 'medium'],
@@ -88,13 +98,54 @@ describe('GPU classification', () => {
   it('caps by RAM, cores, pixels and form factor', () => {
     const renderer = 'NVIDIA GeForce RTX 4080';
     expect(classifyDevice({ renderer, ...desk }).tier).toBe('ultra');
-    expect(classifyDevice({ renderer, ...desk, memoryGB: 4 }).tier).toBe('medium');
+    expect(classifyDevice({ renderer, ...desk, memoryGB: 4 }).tier).toBe('low');
     expect(classifyDevice({ renderer, ...desk, memoryGB: 2 }).tier).toBe('low');
     expect(classifyDevice({ renderer, ...desk, cores: 4 }).tier).toBe('medium');
     expect(classifyDevice({ renderer: 'Radeon 780M', ...desk, width: 3840, height: 2160 })).toMatchObject({ tier: 'medium', caps: [] });
     expect(classifyDevice({ renderer: 'Apple M4 Pro', width: 1728, height: 1117, dpr: 2, cores: 12 }).tier).toBe('high');
     expect(classifyDevice({ renderer: 'Apple GPU', mobile: true, probeScore: 0.5 }).tier).toBe('low');
-    expect(classifyDevice({ renderer: 'Apple M4', mobile: true }).tier).toBe('medium');
+    expect(classifyDevice({ renderer: 'Apple M4', mobile: true }).tier).toBe('low');
+  });
+
+  it('treats RX Vega 10/11 and Arc B3x0 as integrated and keeps their discrete namesakes', () => {
+    for (const r of ['AMD Radeon(TM) RX Vega 10 Graphics', 'AMD Radeon(TM) RX Vega 11 Graphics']) {
+      expect(classifyGpu(r)).toMatchObject({ kind: 'integrated', score: classifyGpu('AMD Radeon Vega 8 Graphics').score });
+      expect(classifyDevice({ renderer: r, ...desk, probeScore: 6 }).tier).toBe('low');
+    }
+    for (const r of ['Intel(R) Arc(TM) B390 GPU', 'Intel(R) Arc(TM) B370 GPU']) {
+      expect(classifyGpu(r).kind).toBe('integrated');
+      for (const probeScore of [undefined, 0.5, 2, 8]) expect(classifyDevice({ renderer: r, ...desk, probeScore }).tier).toBe('medium');
+    }
+    for (const r of ['Radeon RX Vega', 'Radeon RX Vega 56', 'Radeon RX Vega 64', 'Radeon RX Vega (VEGA10, DRM 3.27.0, 4.20.0, LLVM 8.0.0)']) expect(classifyGpu(r)).toMatchObject({ kind: 'discrete', score: 2.3 });
+    for (const r of ['Intel(R) Arc(TM) B570 Graphics', 'Intel(R) Arc(TM) B580 Graphics']) expect(classifyGpu(r)).toMatchObject({ kind: 'discrete', score: 3.6 });
+  });
+
+  it('caps 4 GB of RAM at low and leaves 8 GB open', () => {
+    for (const renderer of ['NVIDIA GeForce RTX 4080', 'WebKit WebGL', '']) {
+      for (const probeScore of [undefined, 6]) expect(classifyDevice({ renderer, ...desk, memoryGB: 4, probeScore })).toMatchObject({ tier: 'low', cap: 'low', caps: expect.arrayContaining(['ram<=low']) });
+    }
+    expect(classifyDevice({ renderer: 'NVIDIA GeForce RTX 4080', ...desk, memoryGB: 8 })).toMatchObject({ tier: 'ultra', cap: 'ultra', caps: [] });
+  });
+
+  it('caps WebKit without a memory figure', () => {
+    const safari = { renderer: 'Apple GPU', vendor: 'Apple Inc.', width: 1512, height: 982, dpr: 2, webkit: true };
+    for (const cores of [4, 8]) for (const probeScore of [undefined, 1.9, 3, 8]) {
+      expect(classifyDevice({ ...safari, cores, probeScore })).toMatchObject({ tier: SAFARI_CAP, cap: SAFARI_CAP, caps: expect.arrayContaining([`safari<=${SAFARI_CAP}`]) });
+    }
+    // Firefox and Chrome on the same Mac report no WebKit.
+    expect(classifyDevice({ ...safari, webkit: false, cores: 8, probeScore: 3 })).toMatchObject({ tier: 'high', caps: [] });
+    expect(classifyDevice({ ...safari, renderer: metal('Apple M4 Max'), webkit: false, cores: 8, memoryGB: 8 })).toMatchObject({ tier: 'ultra', caps: [] });
+  });
+
+  it('caps phones and tablets at low, also without a probe', () => {
+    for (const renderer of ['Apple GPU', 'Apple M4', 'Adreno (TM) 830', 'Immortalis-G925', '']) {
+      for (const probeScore of [undefined, 0, 6]) expect(classifyDevice({ renderer, mobile: true, cores: 8, probeScore })).toMatchObject({ tier: 'low', cap: 'low', caps: expect.arrayContaining(['mobile<=low']) });
+    }
+  });
+
+  it('leaves desktops with a mobile-class GPU as they were', () => {
+    expect(classifyDevice({ renderer: 'Adreno (TM) 830', ...desk, mobile: false })).toMatchObject({ tier: 'medium', cap: 'medium', caps: ['mobile<=medium'] });
+    expect(classifyDevice({ renderer: d3d('Qualcomm', 'Qualcomm(R) Adreno(TM) X1-85 GPU'), ...desk, mobile: false })).toMatchObject({ tier: 'medium', caps: [] });
   });
 
   it('trusts the probe for masked strings and tempers it for known ones', () => {

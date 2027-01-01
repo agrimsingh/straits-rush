@@ -10,6 +10,7 @@ import { h, toggle } from './dom';
 import { fixtureFor } from './fixtures';
 import { GameFlow } from './flow';
 import { installInputFilter } from './inputFilter';
+import { isTestRoute } from './knownParams';
 import { isNavAction } from './widgets';
 import { FocusScope, NavInput, navHandlers, navItem, type NavEvent } from './nav';
 import { RaceReader } from './raceView';
@@ -21,7 +22,6 @@ import { memoryStore, useStore } from './storage';
 import type { ConfirmOpts, Feature, Feed, Screen, ScreenDef, ScreenHandle, Ui } from './types';
 
 interface Entry { def: ScreenDef; screen: Screen | null; wrap: HTMLElement; handle: ScreenHandle; opened: number; closed: boolean }
-const MENU_PARAMS = new Set(['quality', 'hud', 'debug', 'time', 'weather', 'volume', 'mute', 'audio', 'playSettle', 'startLimit', 'shadercheck', 'compileBatch', 'menuWarm', 'ramp', 'linkahead', 'herowarm', 'warmext', 'feel', 'splash']);
 const DIRS = ['up', 'down', 'left', 'right'];
 
 export class Shell implements Ui {
@@ -44,8 +44,8 @@ export class Shell implements Ui {
     const opener = q.get('screen');
     this.demo = q.has('demo') || !!opener;
     // Test and review routes never touch the player's saved data.
-    // Any unrecognised parameter is treated as a test route for some other module.
-    if (P.menu && !q.has('menu') && !q.has('screen') && !q.has('demo') && [...q.keys()].some((k) => !MENU_PARAMS.has(k) && !/^(utm_|fbclid|gclid|ref$)/.test(k))) P.menu = false;
+    // A known parameter of another module is treated as a test route.
+    if (P.menu && !q.has('menu') && !q.has('screen') && !q.has('demo') && isTestRoute(q)) P.menu = false;
     if (!P.hud && !q.has('menu')) P.menu = false;
     if (this.demo || (!P.menu && !q.has('persist'))) useStore(memoryStore());
     this.menus = P.menu || !!opener || q.has('demo');

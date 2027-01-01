@@ -1,4 +1,5 @@
 import type { Camera, Mesh, Object3D } from 'three';
+import { glQueries } from '../../perf/readback';
 
 interface Hook { before: Object3D['onBeforeRender']; after: Object3D['onAfterRender'] }
 
@@ -14,7 +15,7 @@ export class WaterVisibility {
   /** Consecutive completed queries that saw nothing. */
   misses = 0;
 
-  attach(gl: WebGL2RenderingContext | null): void { this.gl = gl && typeof gl.createQuery === 'function' ? gl : null; }
+  attach(gl: WebGL2RenderingContext | null, queries = glQueries.on): void { this.gl = queries && gl && typeof gl.createQuery === 'function' ? gl : null; }
 
   watch(m: Mesh): void {
     if (!this.gl || this.hooks.has(m)) return;

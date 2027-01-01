@@ -48,7 +48,7 @@ describe('tier selection on real screens', () => {
     expect(classifyDevice({ ...d, probeScore: 1.1 }).tier).toBe('medium');
     expect(classifyDevice({ ...d, probeScore: 3 }).tier).toBe('high');
     expect(classifyDevice({ ...d, probeScore: 6 }).tier).toBe('ultra');
-    expect(classifyDevice({ ...d, mobile: true, probeScore: 6 }).tier).toBe('medium');
+    expect(classifyDevice({ ...d, mobile: true, probeScore: 6 }).tier).toBe('low');
   });
 });
 

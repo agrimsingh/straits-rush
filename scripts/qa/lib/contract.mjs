@@ -422,7 +422,7 @@ export function affectsGame(root, files, changed) {
   if (live.some((f) => !f.startsWith('src/') || !all.has(f))) return true;
   const read = (f) => (set.has(f) ? readFileSync(join(root, f), 'utf8') : '');
   const R = { resolveSpec: (from, spec) => { if (!/^(\.|\/src\/)/.test(spec)) return null; spec = spec.split('?')[0]; const b = spec.startsWith('/') ? spec.slice(1) : posix.join(posix.dirname(from), spec); return [b, `${b}.ts`, b.replace(/\.js$/, '.ts'), `${b}/index.ts`].find((c) => all.has(c)) ?? null; } };
-  const roots = ['src/app/main.ts', ...[...set].filter((f) => discoveryKind(f) && discoveryKind(f) !== 'stray-hook'), ...[...set].filter((f) => f.startsWith('src/world/engine/'))];
+  const roots = ['src/app/entry.ts', 'src/app/main.ts', ...[...set].filter((f) => discoveryKind(f) && discoveryKind(f) !== 'stray-hook'), ...[...set].filter((f) => f.startsWith('src/world/engine/'))];
   const reached = reachable(set, roots, read, R, all);
   return live.some((f) => reached.has(f));
 }

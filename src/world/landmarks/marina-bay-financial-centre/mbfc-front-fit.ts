@@ -3,6 +3,7 @@
 // interiors, the street the glass mirrors and the lettering. Runs inside the landmark's facade shader.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { findUber, surface, type Surface } from '../_kit/kit';
 import { F1, F2, ORIGIN } from './layout';
 import { RB_DAY } from './mbfc-rebuild-skin';
@@ -53,8 +54,8 @@ async function loadFront() {
     FF_UNIFORMS.uFfMap.value = makeTex(await createImageBitmap(new Blob([buf], { type: 'image/webp' })));
   } catch (e) { console.warn('mbfc frontage atlas unavailable', e); }
 }
-// Loaded before the material exists, so the first frame and the texture packer see the atlas.
-await loadFront();
+// Settles before the landmark builds, so the first frame and the texture packer see the atlas.
+moduleLoad(loadFront());
 
 const f = (v: number) => v.toFixed(5);
 const row = (y: number, h: number) => `vec2(${f(y / 2048)}, ${f(h / 2048)})`;

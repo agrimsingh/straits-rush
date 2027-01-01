@@ -1,4 +1,5 @@
 /** Short offscreen GPU probe and browser device readout. */
+import { isMobileDevice, isWebKit } from '../../core/browser';
 import { BUDGETS } from '../budgets';
 import type { DeviceInfo } from './classify';
 
@@ -25,7 +26,8 @@ export function createProbeContext(): WebGL2RenderingContext | null {
   try {
     const attrs: WebGLContextAttributes = { antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false };
     if (typeof OffscreenCanvas !== 'undefined') {
-      const gl = new OffscreenCanvas(8, 8).getContext('webgl2', attrs) as WebGL2RenderingContext | null;
+      let gl: WebGL2RenderingContext | null = null;
+      try { gl = new OffscreenCanvas(8, 8).getContext('webgl2', attrs) as WebGL2RenderingContext | null; } catch { /* try a canvas */ }
       if (gl) return gl;
     }
     return typeof document !== 'undefined' ? document.createElement('canvas').getContext('webgl2', attrs) : null;
@@ -114,13 +116,11 @@ export function runGpuProbe(gl: WebGL2RenderingContext, budgetMs = 100, now: () 
 }
 
 export function readDevice(gl: WebGL2RenderingContext | WebGLRenderingContext): DeviceInfo {
-  const nav = navigator as Navigator & { deviceMemory?: number; userAgentData?: { mobile?: boolean } };
-  const ua = nav.userAgent ?? '';
-  const mobile = !!nav.userAgentData?.mobile || /android|iphone|ipad|ipod|mobile/i.test(ua) || (/macintosh/i.test(ua) && nav.maxTouchPoints > 1);
+  const nav = navigator as Navigator & { deviceMemory?: number; userAgentData?: { mobile?: boolean; platform?: string } };
   return {
     ...readRenderer(gl),
     memoryGB: nav.deviceMemory, cores: nav.hardwareConcurrency || undefined,
     width: Math.max(innerWidth, (screen?.width ?? 0) * 0.9), height: Math.max(innerHeight, (screen?.height ?? 0) * 0.85), dpr: devicePixelRatio || 1,
-    mobile, maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE) as number,
+    mobile: isMobileDevice(nav), webkit: isWebKit(nav), maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE) as number,
   };
 }

@@ -3,6 +3,7 @@
 // of those reflections. Faces are found from the world position, so every LOD reads the same detail.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { surface, surfaceInput, type Surface, type UberExtension } from '../_kit/kit';
 
 const ATLAS = 'landmarks/one-raffles-quay/orq-mat-facade.webp';
@@ -32,8 +33,8 @@ async function load() {
     slot.value = t;
   } catch (e) { console.warn('one-raffles-quay facade atlas unavailable', e); }
 }
-// Loaded before the shared facade program exists, whichever of its three towers asks for it first.
-await load();
+// Settles before any tower that shares the facade program builds.
+moduleLoad(load());
 
 /** Mark a surface for the baked materials. 1: louvre band, 2: reveal, 3: spine. */
 export function orqTag(s: Surface, tag: number): Surface {

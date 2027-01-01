@@ -38,6 +38,8 @@ describe('occlusion policy', () => {
   });
   it('honours the URL and stays off for captures', () => {
     expect(occlusionBlock(parseParams(''))).toBeNull();
+    expect(occlusionBlock(parseParams(''), true)).toBe('webkit');
+    expect(occlusionBlock(parseParams('occlusion=1'), true)).toBeNull();
     expect(occlusionBlock(parseParams('occlusion=0'))).toBe('occlusion=0');
     expect(occlusionBlock(parseParams('manual=1'))).toBe('capture');
     expect(occlusionBlock(parseParams('manual=1&occlusion=1'))).toBe('capture');

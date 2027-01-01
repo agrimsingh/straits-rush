@@ -28,7 +28,7 @@ export class Offload {
   private gone = false;
   readonly stats = { built: 0, ahead: 0, workerMs: 0, adoptMs: 0, adoptMaxMs: 0, fallback: {} as Record<string, string> };
 
-  constructor(private size = 2, private create: () => WorkerPort = () => new Worker(new URL('./build.worker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerPort) {}
+  constructor(private size = 2, private create: () => WorkerPort = () => new Worker(new URL('./entry.worker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerPort) {}
 
   /** Whether this landmark builds in a worker. */
   handles(def: LandmarkDef) {

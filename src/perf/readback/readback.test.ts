@@ -1,7 +1,10 @@
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BitReader, GIVE_UP } from './bits';
-import { avoidsBlocking } from './index';
+import { isWebKit } from '../../core/browser';
+import { WaterVisibility } from '../../render/water/visibility';
+import { GpuTimer } from '../adaptive/gpuTimer';
+import { avoidsBlocking, queriesSafe } from './index';
 import { PinnedExposure, pinnedTarget } from './pinned';
 
 describe('readback mode', () => {
@@ -9,6 +12,29 @@ describe('readback mode', () => {
     expect(avoidsBlocking(null)).toBe(false);
     expect(avoidsBlocking('?menu=1&quality=medium')).toBe(true);
     for (const q of ['?manual=1', '?capture=1', '?cam=1,2,3', '?view=a', '?sandbox=x', '?readback=0']) expect(avoidsBlocking(q)).toBe(false);
+  });
+  it('issues no queries on WebKit unless forced', () => {
+    const safari = isWebKit({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15', vendor: 'Apple Computer, Inc.' });
+    const chrome = isWebKit({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', vendor: 'Google Inc.' });
+    expect(avoidsBlocking('', safari)).toBe(false);
+    expect(avoidsBlocking('?readback=1', safari)).toBe(true);
+    expect(avoidsBlocking('?readback=1&capture=1', safari)).toBe(false);
+    expect(avoidsBlocking('', chrome)).toBe(true);
+    expect(queriesSafe('', safari)).toBe(false);
+    expect(queriesSafe(null, safari)).toBe(false);
+    expect(queriesSafe('?readback=1', safari)).toBe(true);
+    expect(queriesSafe('?readback=0&capture=1', chrome)).toBe(true);
+  });
+  it('leaves water and GPU timing without queries when they are unsafe', () => {
+    const gl = { createQuery: vi.fn(() => ({})), beginQuery: vi.fn(), endQuery: vi.fn(), getExtension: () => ({ TIME_ELAPSED_EXT: 1, GPU_DISJOINT_EXT: 2 }) } as unknown as WebGL2RenderingContext;
+    const vis = new WaterVisibility(), m = new THREE.Mesh(), before = m.onBeforeRender;
+    vis.attach(gl, false); vis.watch(m); vis.poll();
+    expect(m.onBeforeRender).toBe(before);
+    expect(vis.misses).toBe(0);
+    vis.attach(gl, true); vis.watch(m);
+    expect(m.onBeforeRender).not.toBe(before);
+    expect(GpuTimer.create(gl, false)).toBeNull();
+    expect(GpuTimer.create(gl, true)).not.toBeNull();
   });
 });
 

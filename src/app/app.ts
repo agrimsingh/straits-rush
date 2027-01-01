@@ -8,7 +8,10 @@ import { DefaultMaterials } from '../core/materials';
 import { FixedLoop } from '../core/loop';
 import { QUALITY_PRESETS, type QualityTier } from '../core/quality';
 import type { GameParams } from '../core/params';
-import { cinematicSettings, FramePacer, wantsCinematic } from '../perf/cinematic';
+import { FramePacer } from '../perf/cinematic';
+import { bootQuality } from '../safeguards/bootQuality';
+import { installSafeguards } from '../safeguards/install';
+import { suspectStale } from '../safeguards/staleWatch';
 import * as reg from '../core/registry';
 import type { CameraPose, EntityVisual, EnvState, FrameInfo, GameControl, GameOptions, GameSystem, ModuleInstance, RaceSession, RawInput, Services, TrackView, Traversal, View, WorldContext } from '../core/world-types';
 import { createCityData } from '../generated/cityData';
@@ -32,6 +35,7 @@ import { guardLoads } from './loadError';
 import { guardContext } from './contextLoss';
 import { contextLoss } from '../core/contextLoss';
 import { Session } from './session';
+import { StartValve, wantsStartHold } from '../safeguards/startHold';
 
 const SANDBOX_SLOTS = new Set(['materials', 'weather', 'sky', 'lighting', 'post']);
 
@@ -68,9 +72,11 @@ export class App implements GameControl {
   private wasPause = false;
   private lastNow = 0;
   private starting = false;
-  private holdUntil = 0;
   /** Frames resumed during a start that ran long. */
   private overrun = false;
+  /** The simulation waits while a long start finishes. */
+  private holdSim = false;
+  private valve = new StartValve();
   private settles = false;
   private held = false;
   private bootSettle = false;
@@ -79,7 +85,7 @@ export class App implements GameControl {
   /** Set while a menu start loads behind its loading screen. */
   private trickle: FirstDraws | null = null;
   /** Extra time `settle(ms, true)` may take beyond `ms` to pace first draws. */
-  get rampMs() { return !this.manual && this.ctx.services.get('firstDraws') ? FIRST_DRAWS.menuMs * FIRST_DRAWS.stretch + (this.ctx.services.get('cameraRig')?.lookAhead?.(null) ? FIRST_DRAWS.aheadMs * FIRST_DRAWS.stretch : 0) + this.ctx.services.get('firstDraws')!.lateMs : 0; }
+  get rampMs() { return !this.manual && this.ctx.services.get('firstDraws') ? FIRST_DRAWS.menuMs * FIRST_DRAWS.stretch + (this.ctx.services.get('cameraRig')?.lookAhead?.(null) ? FIRST_DRAWS.aheadMs * FIRST_DRAWS.stretch : 0) + this.ctx.services.get('firstDraws')!.lateMs + this.ctx.services.get('firstDraws')!.extraMs : 0; }
   private queue: Promise<unknown> = Promise.resolve();
 
   constructor(private host: HTMLElement, private ui: HTMLElement, readonly params: GameParams) {
@@ -88,17 +94,18 @@ export class App implements GameControl {
     this.camOverride = params.cam ?? null;
     this.landmarks = new LandmarkManager(reg.landmarks());
     guardLoads(this);
+    installSafeguards(this);
   }
   get tracks() { return [...tracks.values()]; }
   get session() { return this.ctx.race; }
-  fail(source: string, err: unknown) { console.error(`[${source}]`, err); this.errors.push({ source, message: String((err as Error)?.message ?? err) }); }
+  fail(source: string, err: unknown) { console.error(`[${source}]`, err); this.errors.push({ source, message: String((err as Error)?.message ?? err) }); suspectStale(err); }
 
   private pixelRatio() { return Math.min(devicePixelRatio || 1, this.ctx.quality.pixelRatio); }
 
   async boot() {
     const P = this.params, sandbox = P.sandbox !== undefined;
     let t = enterPhase('renderer');
-    const quality = wantsCinematic(P.raw) ? cinematicSettings() : structuredClone(QUALITY_PRESETS[P.quality ?? 'medium']);
+    const quality = bootQuality(P);
     const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias, powerPreference: 'high-performance', stencil: false });
     setupGl(renderer, P);
     guardContext(this, renderer.domElement);
@@ -302,9 +309,11 @@ export class App implements GameControl {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const paced = !this.manual && timeoutMs > 5000 ? this.ctx.services.get('firstDraws') : undefined;
     // The menu flow stops waiting 2 s after timeoutMs + rampMs; end the ramps in time for the final frames.
+    paced?.begin();
     if (paced && forPlay) { this.trickle = paced; paced.deadline = performance.now() + timeoutMs + this.rampMs; }
     try { await Promise.race([wait(), new Promise((r) => (timer = setTimeout(r, timeoutMs)))]); }
     finally { clearTimeout(timer); if (forPlay) this.trickle = null; }
+    let failed = false;
     if (paced && !this.manual) {
       this.held = true;
       if (forPlay) this.settling.ramp(this.rampMs, () => paced.counts);
@@ -313,12 +322,14 @@ export class App implements GameControl {
         if (rig?.lookAhead && !this.camOverride && !this.traversal) await bootTrace.span('settle:aheadDraws', () => paced.rampAhead(() => this.renderNow(1), (u) => rig.lookAhead!(u)));
         await bootTrace.span('settle:firstDraws', () => paced.ramp(() => this.renderNow(1), forPlay ? FIRST_DRAWS.menuMs : FIRST_DRAWS.rampMs));
         if (forPlay && paced.lateMs) await bootTrace.span('settle:lateDraws', () => paced.rampLate(() => this.renderNow(1), rig?.lookAhead && !this.camOverride && !this.traversal ? (u) => rig.lookAhead!(u) : undefined));
+        if (forPlay && paced.extraMs) await bootTrace.span('settle:restDraws', () => paced.rampRest(() => this.renderNow(1), rig?.lookAhead && !this.camOverride && !this.traversal ? (u) => rig.lookAhead!(u) : undefined));
       }
-      catch (err) { console.warn('[app] paced first draws failed', err); }
+      catch (err) { failed = true; console.warn('[app] paced first draws failed', err); }
       finally { this.held = false; this.lastNow = 0; paced.deadline = Infinity; }
     }
     const t = performance.now();
     this.ctx.services.get<{ finish?: () => void }>('buildingsRuntime')?.finish?.();
+    if (paced && forPlay && !this.manual) paced.release(failed);
     this.renderNow(2);
     bootTrace.add('settle:render', t);
   }
@@ -328,7 +339,7 @@ export class App implements GameControl {
   start(opts: GameOptions, settles = false): Promise<RaceSession> {
     const run = this.queue.then(async () => {
       // Live frames would simulate and draw a half-built race, compiling its shaders on the spot.
-      this.starting = true; this.holdUntil = 0; this.overrun = false; this.settles = settles;
+      this.starting = true; this.valve.begin(wantsStartHold(this.params)); this.overrun = this.holdSim = false; this.settles = settles;
       const draws = this.ctx.services.get('firstDraws');
       if (draws) { draws.endLoading(); draws.loading = settles && !this.manual && !bootTrace.on && draws.lateEnabled; }
       // Capture keeps waiting for every step so its frames stay complete.
@@ -336,7 +347,7 @@ export class App implements GameControl {
       this.progress.limitMs = this.manual || this.params.manual ? Infinity : lim > 0 ? lim * 1000 : 30000;
       this.progress.budgetMs = Math.max(45000, this.progress.limitMs);
       this.progress.begin();
-      try { return await this.startNow(opts); } catch (err) { draws?.endLoading(); throw err; } finally { this.progress.end(); this.streamer.release(); if (this.starting) this.lastNow = 0; this.starting = false; this.overrun = false; }
+      try { return await this.startNow(opts); } catch (err) { draws?.endLoading(); throw err; } finally { this.progress.end(); this.streamer.release(); if (this.starting) this.lastNow = 0; this.starting = false; this.overrun = this.holdSim = false; }
     });
     this.queue = run.catch(() => {});
     return run;
@@ -587,10 +598,9 @@ export class App implements GameControl {
     if (this.manual || this.held || contextLoss.lost) { this.lastNow = 0; return; }
     if (this.starting) {
       // Safety valve: a start hook that waits for a frame must not hang forever.
-      if (!this.holdUntil) this.holdUntil = now + 20000;
-      if (now < this.holdUntil) { this.lastNow = 0; return; }
+      if (this.valve.holds(now, this.progress.step)) { this.lastNow = 0; return; }
       console.warn('[app] race start is taking over 20 s; resuming frames');
-      this.starting = false; this.overrun = true;
+      this.starting = false; this.overrun = true; this.holdSim = this.valve.on;
     }
     if (this.bootSettle && now < this.nextBootFrame) return;
     if (!this.pacer.ready(now, this.ctx.quality)) return;
@@ -628,7 +638,7 @@ export class App implements GameControl {
     f.dt = dt; f.frame++;
     if (live) this.clock(dt);
     const t0 = performance.now(), r = ctx.race;
-    if (r && live && dt > 0) { f.alpha = this.loop.advance(dt, this.simStep); r.interpolate(f.alpha); this.flush(); }
+    if (r && live && dt > 0 && !this.holdSim) { f.alpha = this.loop.advance(dt, this.simStep); r.interpolate(f.alpha); this.flush(); }
     const t1 = performance.now();
     const t = this.traversal;
     if (t) f.focus.set(t.focus.x, t.focus.y, t.focus.z);
@@ -655,10 +665,11 @@ export class App implements GameControl {
     const paced = live && (this.trickle ?? (this.overrun || this.bootSettle ? this.ctx.services.get('firstDraws') : null));
     if (paced) {
       try { paced.trickle(() => { ctx.renderer.info.reset(); ctx.services.get('pipeline')!.render(dt, ctx.views, f.time); }); return; }
-      catch (err) { console.warn('[app] paced first draws failed', err); this.trickle = null; this.overrun = false; }
+      catch (err) { console.warn('[app] paced first draws failed', err); if (paced.failed()) return; this.trickle = null; this.overrun = false; }
     }
     ctx.renderer.info.reset();
-    try { ctx.services.get('pipeline')!.render(dt, ctx.views, f.time); }
+    const tail = this.manual ? undefined : ctx.services.get('firstDraws');
+    try { if (tail?.tailing) tail.drawTail(() => ctx.services.get('pipeline')!.render(dt, ctx.views, f.time)); else ctx.services.get('pipeline')!.render(dt, ctx.views, f.time); }
     catch (err) { this.fail('pipeline', err); ctx.services.provide('pipeline', defaultPipeline(ctx)); this.resize(); }
     const progs = ctx.renderer.info.programs ?? [];
     if (progs.length !== this.seenPrograms || f.frame % 60 === 0) {

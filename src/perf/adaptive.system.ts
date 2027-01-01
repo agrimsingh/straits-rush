@@ -1,6 +1,7 @@
 import type { EventBus } from '../core/events';
 import type { QualityTier } from '../core/quality';
 import type { GameSystem, RenderPipeline, WorldContext } from '../core/world-types';
+import { heldChoice, releaseRecovery } from '../safeguards/recovery';
 import { budgetTier, isCinematic } from './budgets';
 import { applyCinematic } from './cinematic';
 import { ScaleApplier } from './adaptive/applyScale';
@@ -200,8 +201,8 @@ export default (): GameSystem => {
     apply(want.tier, forced);
     emit();
   });
-  /** Once the city is loaded a live switch is unsafe, so a player's pick reloads the page. */
-  const defers = () => !!next || ((cityLoaded || !!ctx.race || ctx.inCity) && typeof location !== 'undefined' && !game().manual && mayReload(ctx.params, sel.active, isAutomated(), store));
+  /** A player's pick reloads the page once the city is loaded, where a live switch is unsafe, and on low, where systems gated off at boot stay off. */
+  const defers = () => !!next || ((cityLoaded || !!ctx.race || ctx.inCity || ctx.quality.tier === 'low') && typeof location !== 'undefined' && !game().manual && mayReload(ctx.params, sel.active, isAutomated(), store));
   const defer = (tier: QualityTier | null, toCine: boolean, auto = false) => {
     const was = !!next;
     next = null; later.cancel();
@@ -215,6 +216,7 @@ export default (): GameSystem => {
   const service: AdaptiveService = {
     getState: state,
     setQuality(c, save = true) {
+      if (sel.active && (c === 'auto' || isTier(c)) && releaseRecovery(store) && !droppedFrom) sel.cache = undefined;
       if ((c === 'auto' || isTier(c)) && defers()) {
         const t = c === 'auto' ? sessionTier() ?? detect() : c;
         pendingTier = null; choice = c;
@@ -246,6 +248,7 @@ export default (): GameSystem => {
     },
     setCinematic(on, save = true) {
       if (evaluationGate(ctx.params)) return;
+      if (on && sel.active && releaseRecovery(store) && !droppedFrom) sel.cache = undefined;
       if (on && defers()) {
         pendingTier = null; choice = 'ultra'; sel.mode = 'manual'; sel.source = 'saved';
         savePrefs(store, { cinematic: true });
@@ -298,7 +301,7 @@ export default (): GameSystem => {
       catch (e) { console.warn('[perf] selection failed', e); sel = { tier: c.quality.tier, source: 'default', mode: 'manual', active: false, gate: 'error' }; }
       const gate = featureGate(c.params, 'dynres', isAutomated());
       const prefs = sel.active || gate.on ? loadPrefs(store) : {};
-      choice = sel.source === 'url' || (sel.source === 'saved' && !sel.cinematic) ? sel.tier : prefs.quality ?? 'auto';
+      choice = (sel.active && heldChoice()) || (sel.source === 'url' || (sel.source === 'saved' && !sel.cinematic) ? sel.tier : prefs.quality ?? 'auto');
       live = !evaluationGate(c.params) && (sel.active || gate.on);
       if (sel.cinematic) {
         cine = true; choice = 'ultra';

@@ -7,9 +7,11 @@ export interface LoadState {
   /** Frames are held while a race starts or settles. */
   starting?: boolean;
   held?: boolean;
+  /** A start that outlasted its safety valve. */
+  holdSim?: boolean;
 }
 
-export const isLoading = (g: LoadState | null | undefined): boolean => !!g && (g.bootTrace?.on === true || g.starting === true || g.held === true);
+export const isLoading = (g: LoadState | null | undefined): boolean => !!g && (g.bootTrace?.on === true || g.starting === true || g.held === true || g.holdSim === true);
 
 /**
  * Passes one sample per frame the engine ran. While loading, and on refreshes the engine skipped,

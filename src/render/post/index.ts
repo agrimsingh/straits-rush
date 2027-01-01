@@ -385,7 +385,7 @@ export function createPostPipeline(ctx: RenderContext, initial: Partial<PostOpti
         // Hold adaptation through lightning so the flash still reads as a flash.
         uAdapt.uC.value.set(base, bias, env.lightning > 0.05 ? 1 : 0, 0);
         fs.draw(adapt, expA);
-        if (readback.on && !env.capture) {
+        if ((readback.on || readback.cpu) && !env.capture) {
           const A = uAdapt.uA.value, B = uAdapt.uB.value;
           pinned.step(auto ? pinnedTarget(A.y, A.z, A.w, look.meter.uTrim.value) : NaN, B.x, B.w > 0.5, uAdapt.uC.value.z > 0.5);
         } else pinned.step(NaN, 0, false, false);

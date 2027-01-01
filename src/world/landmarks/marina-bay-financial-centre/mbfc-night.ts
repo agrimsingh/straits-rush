@@ -2,6 +2,7 @@
 // Each tower has four elevations in its own frame; walls, modelled shades and trim all read the same one.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { MR_ATLAS, MR_PARS } from './mbfc-relit';
 import { F1, F2, F3, ORIGIN, T1, T3, type TowerFrame } from './layout';
 
@@ -44,8 +45,8 @@ async function loadNight() {
     MN_UNIFORMS.uMnTex.value = makeTex(await createImageBitmap(new Blob([buf], { type: 'image/webp' })));
   } catch (e) { console.warn('mbfc night atlas unavailable', e); }
 }
-// Loaded before the material exists, so the first frame and the texture packer see the atlas.
-await loadNight();
+// Settles before the landmark builds, so the first frame and the texture packer see the atlas.
+moduleLoad(loadNight());
 
 const f = (v: number) => v.toFixed(4);
 const frameOf = (F: TowerFrame) => {
