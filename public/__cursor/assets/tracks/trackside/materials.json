@@ -1,0 +1,37 @@
+{
+ "mean": 0.18,
+ "sets": {
+  "tarmac": {
+   "metres": 2.0,
+   "rough": 0.8,
+   "source": "asphalt_track"
+  },
+  "concrete": {
+   "metres": 2.0,
+   "rough": 0.86,
+   "source": "concrete_wall_006"
+  },
+  "kerb": {
+   "metres": 2.5,
+   "rough": 0.7,
+   "source": "brushed_concrete"
+  },
+  "metal": {
+   "metres": 2.0,
+   "rough": 0.48,
+   "source": "metal_plate_02"
+  },
+  "rubber": {
+   "metres": 0.6,
+   "rough": 0.85,
+   "source": "rubberized_track"
+  }
+ },
+ "props": [
+  "concrete",
+  "kerb",
+  "metal",
+  "rubber"
+ ],
+ "bytes": 4712001
+}

@@ -1,0 +1,33 @@
+{
+ "mean": 0.18,
+ "sets": {
+  "gravel": {
+   "metres": 2.5,
+   "rough": 0.9,
+   "source": "gravelly_sand"
+  },
+  "litter": {
+   "metres": 1.8,
+   "rough": 0.88,
+   "source": "leaf_scattered_gravel"
+  },
+  "timber": {
+   "metres": 1.0,
+   "rough": 0.82,
+   "source": "rough_wood"
+  },
+  "stone": {
+   "metres": 1.6,
+   "rough": 0.78,
+   "source": "rock_surface"
+  }
+ },
+ "layers": [
+  "gravel",
+  "litter",
+  "timber",
+  "stone"
+ ],
+ "bytes": 2217565,
+ "wearBytes": 1744935
+}

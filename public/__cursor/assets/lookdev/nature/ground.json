@@ -1,0 +1,67 @@
+[
+ {
+  "name": "concrete",
+  "source": "gravel_embedded_concrete",
+  "metres": 2.0,
+  "authors": [
+   "Charlotte Baglioni"
+  ]
+ },
+ {
+  "name": "pavers",
+  "source": "brick_pavement_02",
+  "metres": 2.0,
+  "authors": [
+   "Charlotte Baglioni"
+  ]
+ },
+ {
+  "name": "pebble",
+  "source": "pebble_cemented_floor",
+  "metres": 1.56,
+  "authors": [
+   "Dario Barresi",
+   "Dimitrios Savva"
+  ]
+ },
+ {
+  "name": "grass",
+  "source": "leafy_grass",
+  "metres": 2.0,
+  "authors": [
+   "Charlotte Baglioni"
+  ]
+ },
+ {
+  "name": "bark",
+  "source": "japanese_zelkova_bark",
+  "metres": 1.8,
+  "authors": [
+   "Charlotte Baglioni"
+  ]
+ },
+ {
+  "name": "palm",
+  "source": "palm_bark",
+  "metres": 1.86,
+  "authors": [
+   "Charlotte Baglioni"
+  ]
+ },
+ {
+  "name": "rock",
+  "source": "marble_cliff_02",
+  "metres": 6.8,
+  "authors": [
+   "Amal Kumar"
+  ]
+ },
+ {
+  "name": "mulch",
+  "source": "wood_chips",
+  "metres": 2.0,
+  "authors": [
+   "eye-candy.xyz"
+  ]
+ }
+]

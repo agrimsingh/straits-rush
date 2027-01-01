@@ -1,0 +1,146 @@
+{
+ "schema": 1,
+ "courses": {
+  "marina-night": {
+   "id": "marina-night",
+   "version": "4-bfcb587e",
+   "hero": "marina-night.3ee0a1db.webp",
+   "thumb": "marina-night.3ee0a1db.thumb.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 229138,
+   "timeOfDay": 20,
+   "weather": "clear",
+   "view": {
+    "id": "hero",
+    "label": "Skyline Causeway",
+    "source": "track",
+    "pos": [
+     79.7,
+     9.7,
+     -149.7
+    ],
+    "target": [
+     850,
+     80,
+     -70
+    ],
+    "fov": 60
+   },
+   "captured": "2026-12-29T09:49:30.728Z"
+  },
+  "river-run": {
+   "id": "river-run",
+   "version": "2-f7f9d0b6",
+   "hero": "river-run.4a7156ed.webp",
+   "thumb": "river-run.4a7156ed.thumb.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 466972,
+   "timeOfDay": 10,
+   "weather": "clear",
+   "view": {
+    "id": "sunlit",
+    "label": "Boat Quay basin",
+    "source": "guide",
+    "pos": [
+     -355.4,
+     5,
+     -503.6
+    ],
+    "target": [
+     -362.4,
+     4.5,
+     -513.3
+    ],
+    "fov": 55
+   },
+   "captured": "2026-12-29T17:10:58.512Z"
+  },
+  "supertree-loop": {
+   "id": "supertree-loop",
+   "version": "1-6fd1b228",
+   "hero": "supertree-loop.1590e102.webp",
+   "thumb": "supertree-loop.1590e102.thumb.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 342562,
+   "timeOfDay": 19.6,
+   "weather": "clear",
+   "view": {
+    "id": "skyway",
+    "label": "Skyway Grind",
+    "source": "track",
+    "pos": [
+     1208.5,
+     32.1,
+     76
+    ],
+    "target": [
+     1180.2,
+     27.1,
+     104.5
+    ],
+    "fov": 60
+   },
+   "captured": "2026-12-29T09:34:15.457Z"
+  },
+  "skyline-glide": {
+   "id": "skyline-glide",
+   "version": "1-a2772ac",
+   "hero": "skyline-glide.86323f1d.webp",
+   "thumb": "skyline-glide.86323f1d.thumb.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 501178,
+   "timeOfDay": 16.25,
+   "weather": "clear",
+   "view": {
+    "id": "sunlit",
+    "label": "Bayfront Approach",
+    "source": "guide",
+    "pos": [
+     519.8,
+     9,
+     371.7
+    ],
+    "target": [
+     523.5,
+     8,
+     360.3
+    ],
+    "fov": 55
+   },
+   "captured": "2026-12-29T17:11:31.889Z"
+  },
+  "chinatown-sprint": {
+   "id": "chinatown-sprint",
+   "version": "1-9bd591a8",
+   "hero": "chinatown-sprint.04964854.webp",
+   "thumb": "chinatown-sprint.04964854.thumb.webp",
+   "width": 1920,
+   "height": 1080,
+   "bytes": 295080,
+   "timeOfDay": 19.3,
+   "weather": "clear",
+   "view": {
+    "id": "hall",
+    "label": "Lau Pa Sat",
+    "source": "track",
+    "pos": [
+     -296,
+     6.6,
+     289.4
+    ],
+    "target": [
+     -273.9,
+     4,
+     260.9
+    ],
+    "fov": 65
+   },
+   "captured": "2026-12-29T09:53:49.506Z"
+  }
+ },
+ "updated": "2026-12-29T17:11:31.889Z"
+}
