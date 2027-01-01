@@ -4,6 +4,7 @@
  * Call `await loadWorld()` before relying on it.
  */
 import { bootTrace } from '../core/bootTrace';
+import { phoneSkipsWorld } from '../phone/mode';
 import { Exclusions, type MaskDef } from '../core/masks';
 import { PLAY_AREA, unionRect, type Rect2, type Ring } from '../core/geo';
 import type { CollisionProvider } from './trackTypes';
@@ -75,6 +76,7 @@ export function loadWorld(onError: (id: string, e: unknown) => void = (id, e) =>
     const list = Object.keys(dataMods).sort().flatMap((k) => [dataMods[k].default ?? []].flat());
     world.entries = list.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     for (const e of list) {
+      if (phoneSkipsWorld(e.id)) continue;
       try { await bootTrace.span(`world:${e.id}`, () => e.load?.(world)); } catch (err) { onError(e.id, err); continue; }
       if (e.bounds) world.extendBounds(e.bounds);
       world.addMasks(e.id, { masks: e.masks, collisions: e.colliders });

@@ -1,4 +1,6 @@
 /** Which player settings something in this build actually honours. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import { QUALITY_TIERS, type QualityTier } from '../../core/quality';
 import { cap } from '../core/dom';
 import { gameplayOf } from '../core/raceView';
@@ -44,6 +46,7 @@ const CORE = new Set(['quality', 'showFps', 'steerSensitivity', 'invertPitch', '
  */
 export function honours(ui: Ui, key: string): boolean {
   if (CORE.has(key)) return true;
+  if (isPhone() && phoneHud.honours?.(ui, key)) return true;
   if (safe(() => declares(ui.ext('honouredSettings'), key) || declares(ui.svc('settingsTarget')?.supports, key))) return true;
   if (ui.demo && ui.ctx.params.raw.has('allsettings')) return true;
   const ki = ui.svc('kartInput');

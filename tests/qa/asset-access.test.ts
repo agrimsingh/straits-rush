@@ -8,6 +8,12 @@ import { expect, it } from 'vitest';
  */
 const ALLOWED: Record<string, string | null> = {
   'src/core/assets-io.ts': null,
+  'src/phone/menus/art.ts': null, // phone version
+  'src/phone/menus/backdrop.ts': null, // phone version
+  'src/phone/tex/desktop.ts': null, // phone version
+  'src/phone/tex/index.ts': null, // phone version
+  'src/phone/tex/loader.ts': null, // phone version
+  'src/phone/tex/pool.ts': null, // phone version
   'src/safeguards/staleBuild.ts': null, // build.json, fetched uncached with a timeout
   'src/world/engine/assets.ts': null,
   'src/world/engine/assets/textures.ts': null, // blob URLs and glTF side files

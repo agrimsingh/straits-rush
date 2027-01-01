@@ -7,6 +7,7 @@ const words = (s: string) => new Set(s.split(/\s+/).filter(Boolean));
 
 /** Keys that open a test or review route straight into the game. */
 export const KNOWN_PARAMS = words(`
+  ao dpr exposure glow phonecity phonelm post reflect relight shadows texcap texfmt texremap touchHints
   aa aadebug allsettings alpha alt asqfit assistPrompt audience audiomode audiorec audiotoggle autoplay autoq avatar
   avatarSet avenue avenue2 avenue3 aware bakedcore bakedhall baybaked baybaked.off baycluster baylook baytrack bclose
   bearing beds bn-pertower bob bold-trace-night bootPrefetch bscans cabin cam camera camstep capture cbdnight ccphoto

@@ -1,4 +1,6 @@
 import './driver.css';
+import { phoneThumb } from '../../phone/menus/art';
+import { isPhone } from '../../phone/mode';
 import { art, icon, modelledRacers } from '../brand';
 import { STATS } from '../core/catalog';
 import { cap, h, text, toggle } from '../core/dom';
@@ -74,11 +76,11 @@ export function driverScreen(ui: Ui, p: Record<string, any>, from: 'driver' | 'k
       for (const [id, t] of kT) {
         t.style.setProperty('--c', r.color);
         const drawn = () => art(ui, 'kart', id, { racerId: r.id });
-        t.firstElementChild!.replaceChildren(hasCombo(r.id, id) ? h('img', { src: url(`${r.id}.${id}.webp`), alt: '', loading: 'lazy', onerror: (e: Event) => (e.target as HTMLElement).replaceWith(drawn()) }) : drawn());
+        t.firstElementChild!.replaceChildren(hasCombo(r.id, id) ? h('img', { src: isPhone() ? phoneThumb(url(`${r.id}.${id}.webp`)) : url(`${r.id}.${id}.webp`), alt: '', loading: 'lazy', onerror: (e: Event) => (e.target as HTMLElement).replaceWith(drawn()) }) : drawn());
       }
     }
   }
-  const warm = (r: string, k: string, react = false) => { const fr = comboFrame(r, k, react); if (fr?.patch) void preload(fr.patch); };
+  const warm = (r: string, k: string, react = false) => { if (isPhone()) return; const fr = comboFrame(r, k, react); if (fr?.patch) void preload(fr.patch); };
   let shown = 0;
   function stage(move: Move, react = false) {
     const n = ++shown, { r, k } = look, fr = comboFrame(r, k, react);

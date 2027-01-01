@@ -1,4 +1,6 @@
 /** What each settings tab offers. Rows nothing honours are dropped. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import { feelAny, feelForced } from '../../core/feel';
 import { QUALITY_PRESETS, QUALITY_TIERS, type QualitySettings, type QualityTier } from '../../core/quality';
 import { DEFAULT_SETTINGS } from '../core/settings';
@@ -56,7 +58,7 @@ export function assistOpts(ui: Ui): OptDef[] {
     a('cruiseThrottle', 'Cruise throttle', 'speed', 'Holds the accelerator for you. Brake whenever you need to slow down.'),
     a('autoItems', 'Auto item use', 'item', 'Uses items on simple rules. You can still use them yourself. Off in Clock Runs.'),
     a('wideStart', 'Forgiving Jump Start', 'bolt', 'Widens the Jump Start window and removes the stall for starting early. Off in Clock Runs.'),
-  ].filter((o) => honours(ui, o.key));
+  ].filter((o) => honours(ui, o.key)).map((o) => (isPhone() && phoneHud.assist ? phoneHud.assist(o) : o));
 }
 
 export function tabs(ui: Ui): TabDef[] {

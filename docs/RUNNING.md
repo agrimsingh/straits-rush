@@ -13,6 +13,8 @@ npm run dev
 
 Then open <http://127.0.0.1:5173>.
 
+Phones and tablets get a lighter version with touch controls. See [MOBILE.md](MOBILE.md).
+
 ### Game assets
 
 The city data, models, textures and audio (about 2,700 files, roughly 1 GB) are committed in `public/__cursor/assets/` as ordinary files. A plain `git clone` or a downloaded zip includes them, and nothing else needs to be downloaded. The game loads them from `/__cursor/assets/`.

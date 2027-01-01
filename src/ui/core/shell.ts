@@ -1,4 +1,6 @@
 import { EventBus } from '../../core/events';
+import { createPhoneFeature, dropScreen, phoneScreens, screensChanged } from '../../phone/menus/shell';
+import { isPhone } from '../../phone/mode';
 import type { FrameInfo, RaceSession, WorldContext } from '../../core/world-types';
 import { createTrackRuntime } from '../../sim/registry';
 import type { UiService, UiToast } from '../api';
@@ -31,7 +33,7 @@ export class Shell implements Ui {
   feed: Feed = { prompts: new Map(), markers: new Map(), objective: null, waypoint: null, version: 0 };
   race: RaceSession | null = null; reader: RaceReader | null = null;
   menus: boolean; demo: boolean;
-  private defs = screenDefs();
+  private defs = isPhone() ? phoneScreens(screenDefs()) : screenDefs();
   private stack: Entry[] = [];
   private features: { id: string; f: Feature; errs: number }[] = [];
   private bus = new EventBus<Record<string, any>>();
@@ -84,7 +86,7 @@ export class Shell implements Ui {
     installInputFilter(ctx, this.settings.value, () => this.capturing);
 
     for (const d of featureDefs()) try {
-      const f = d.create(this);
+      const f = isPhone() ? createPhoneFeature(d, this) : d.create(this);
       this.features.push({ id: d.id, f, errs: 0 });
       const layer = f.el?.dataset.layer;
       if (f.el) layer === 'back' ? this.root.insertBefore(f.el, this.hudRoot) : (layer === 'overlay' ? this.overlayRoot : this.hudRoot).appendChild(f.el);
@@ -157,7 +159,7 @@ export class Shell implements Ui {
     for (const e of this.stack.splice(0)) this.drop(e);
     if (id) this.open(id, params); else this.layout(prev);
   }
-  private drop(e: Entry) { e.closed = true; this.call(() => e.screen?.dispose?.()); (document.activeElement as HTMLElement | null)?.blur?.(); e.wrap.remove(); }
+  private drop(e: Entry) { e.closed = true; this.call(() => e.screen?.dispose?.()); (document.activeElement as HTMLElement | null)?.blur?.(); e.wrap.remove(); if (isPhone()) { dropScreen(e.wrap); e.screen = null; } }
   private remove(e: Entry) {
     const i = this.stack.indexOf(e); if (i < 0) return;
     const prev = this.top;
@@ -185,6 +187,7 @@ export class Shell implements Ui {
       else { this.call(() => this.release?.()); this.release = null; }
     }
     if (prev !== this.top) { const p = { screen: this.top, previous: prev, depth: this.stack.length }; this.ctx.events.emit('ui:screen', p); this.emit('screen', p); }
+    if (isPhone()) screensChanged(this, this.stack.length);
   }
   refreshHints() {
     const hints = this.call(() => this.topEntry?.screen?.hints?.()) ?? [];

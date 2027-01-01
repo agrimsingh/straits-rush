@@ -1,11 +1,15 @@
 /** Whole-course minimap: static outline baked once, markers redrawn on top. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import type { RaceSession } from '../../core/world-types';
 import type { EdgeService } from '../../sim/race/edge/types';
 import { fitOutline, h } from '../core/dom';
 import { gameplayOf, type RaceView } from '../core/raceView';
 
 type Pt = { x: number; y: number; z: number };
-const N = 320, K = 2;
+const N = 320, K = isPhone() ? 1 : 2;
+/** Heavier strokes keep a small map readable. */
+const wt = () => (isPhone() ? phoneHud.mapWeight ?? 1 : 1);
 
 /** Index ranges of the outline that pass clearly above another stretch. */
 export function overpasses(pts: Pt[], loop: boolean, span = 5): [number, number][] {
@@ -59,7 +63,7 @@ export class Minimap {
     const g = this.base.getContext('2d')!;
     g.setTransform(K, 0, 0, K, 0, 0); g.lineJoin = 'round'; g.lineCap = 'round';
     const path = (p: Pt[], a = 0, b = p.length - 1, close = false) => { g.beginPath(); for (let i = a; i <= b; i++) g.lineTo(f.X(p[i].x), f.Y(p[i].z)); if (close) g.closePath(); };
-    const line = (c: string, w: number, alpha = 1) => { g.globalAlpha = alpha; g.strokeStyle = c; g.lineWidth = w; g.stroke(); g.globalAlpha = 1; };
+    const line = (c: string, w: number, alpha = 1) => { g.globalAlpha = alpha; g.strokeStyle = c; g.lineWidth = w * wt(); g.stroke(); g.globalAlpha = 1; };
     const shape = (r.sim.services?.edge as EdgeService | undefined)?.shape;
     if (shape?.rings.length) {
       // Out-of-bounds surround, then the edge. The surround follows the course so the view stays open.
@@ -127,6 +131,7 @@ export class Minimap {
     const warn = (r.sim.services?.edge as EdgeService | undefined)?.warning(me);
     if (warn) { g.globalAlpha = 0.35 + 0.5 * warn.level; g.beginPath(); g.arc(f.X(k.pos.x), f.Y(k.pos.z), 27, 0, 7); g.strokeStyle = this.loss; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1; }
     g.save(); g.translate(f.X(k.pos.x), f.Y(k.pos.z)); g.rotate(-k.heading);
+    if (isPhone()) g.scale(wt(), wt());
     g.beginPath(); g.moveTo(0, -20); g.lineTo(15, 14); g.lineTo(0, 7); g.lineTo(-15, 14); g.closePath();
     g.strokeStyle = this.edge; g.lineWidth = 10; g.stroke(); g.strokeStyle = this.sail; g.lineWidth = 4; g.stroke();
     g.fillStyle = this.beacon; g.fill(); g.restore();
@@ -143,7 +148,7 @@ export class Minimap {
     g.restore();
   }
   private dot(x: number, y: number, rad: number, c: string, lead: boolean) {
-    const g = this.g; g.beginPath(); g.arc(x, y, rad, 0, 6.3);
+    const g = this.g; g.beginPath(); g.arc(x, y, rad * wt(), 0, 6.3);
     g.strokeStyle = this.edge; g.lineWidth = lead ? 10 : 5; g.stroke();
     if (lead) { g.strokeStyle = this.sail; g.lineWidth = 4; g.stroke(); }
     g.fillStyle = c; g.fill();

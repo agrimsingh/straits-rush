@@ -1,11 +1,12 @@
 import { defineConfig } from 'vitest/config';
+import { phoneBuildPlugin } from './tools/phone/load/build.mjs';
 import { assetIndexPlugin } from './scripts/assets/vite-plugin.mjs';
 import { buildIdPlugin } from './scripts/build-id.mjs';
 
 export default defineConfig({
   // Root-relative asset URLs (/__cursor/assets/...) are part of the contract.
   base: '/',
-  plugins: [assetIndexPlugin(), buildIdPlugin()],
+  plugins: [phoneBuildPlugin(), assetIndexPlugin(), buildIdPlugin()],
   server: { port: 5173, host: '127.0.0.1', fs: { strict: true } },
   preview: { port: 4173, host: '127.0.0.1' },
   worker: { format: 'es' },

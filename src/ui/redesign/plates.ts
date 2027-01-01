@@ -1,5 +1,8 @@
 /** Full-bleed stage behind the menus, with distinct moves for entering, browsing and confirming. */
 import { assetImageUrl } from '../../core/assets-io';
+import { phoneArt } from '../../phone/menus/art';
+import { freeTree, ImageShelf, onMenuRelease } from '../../phone/menus/release';
+import { isPhone } from '../../phone/mode';
 import { coursePhotos, loadCourses } from '../brand/courseArt';
 import { h } from '../core/dom';
 import type { Ui } from '../core/types';
@@ -10,12 +13,18 @@ export interface PlateInfo { file: string; place: string; x: number; z: number; 
 interface Manifest { plates: Record<string, PlateInfo>; crop: number[]; combos: Record<string, string[]>; reactions: string[]; hero?: string[]; heroCrop?: number[]; /** Patches are transparent cut-outs. */ cutout?: boolean; /** Crop of the road cut-outs. */ roadCrop?: number[]; /** File prefix of the road cut-outs. */ roadSet?: string; /** Prefixes that replace `roadSet` for one light. */ roadSets?: Partial<Record<NonNullable<PlateInfo['light']>, string>> }
 export const M = manifest as unknown as Manifest;
 const BASE = '/__cursor/assets/ui/impact/';
-export const url = (f: string) => BASE + f;
+export const url = (f: string) => (isPhone() ? phoneArt(BASE + f) : BASE + f);
 export const plate = (id: string): PlateInfo | undefined => M.plates[id];
 export const hasCombo = (r: string, k: string) => !!M.combos[r]?.includes(k);
 
 const loaded = new Map<string, Promise<boolean>>();
+let shelf: ImageShelf | null = null;
+const discard = (e: Element) => { if (isPhone()) freeTree(e); e.remove(); };
 export function preload(src: string) {
+  if (isPhone()) {
+    if (!shelf) { const s = (shelf = new ImageShelf((u, i) => assetImageUrl(u, i).then(() => true))); onMenuRelease(() => s.clear()); }
+    return shelf.get(src).done;
+  }
   let p = loaded.get(src);
   if (!p) { const i = new Image(); p = assetImageUrl(src, i).then(() => true, () => false); loaded.set(src, p); }
   return p;
@@ -113,10 +122,10 @@ export class Stage {
       // The incoming kart is opaque from the first frame and covers the outgoing one, which leaves behind it.
       const olds = [...host.querySelectorAll<HTMLElement>('.im-patch')];
       olds.forEach((old, i) => {
-        if (still || i < olds.length - 1) { old.remove(); return; }
+        if (still || i < olds.length - 1) { discard(old); return; }
         old.getAnimations().forEach((x) => x.cancel());
         const o = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, offset: 0.3 }, { opacity: 0, transform: `translateX(${d * -8}%)` }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
-        o.onfinish = () => old.remove();
+        o.onfinish = () => discard(old);
       });
       host.appendChild(patch); prev.f = fr;
       if (!still) patch.animate([{ transform: `translateX(${d * (move === 'swap' ? 5 : 10)}%)` }, { transform: 'none' }], { duration: 280, easing: GLIDE });
@@ -129,8 +138,15 @@ export class Stage {
     this.cur = { f: fr, el }; this.held = null;
     this.el.dataset.look = fr.look ?? 'day';
     this.el.insertBefore(el, this.grade);
-    if (move === 'cut') { for (const e of this.el.querySelectorAll('.im-frame')) if (e !== el) e.remove(); return true; }
-    if (this.calm) { prev?.el.remove(); return true; }
+    if (move === 'cut') { for (const e of this.el.querySelectorAll('.im-frame')) if (e !== el) discard(e); return true; }
+    if (this.calm) { if (prev) discard(prev.el); return true; }
+    if (isPhone()) {
+      // One short fade: no clip-path wipe or zoom over a full-screen picture.
+      for (const e of this.el.querySelectorAll('.im-frame')) if (e !== el && e !== prev?.el) discard(e);
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
+      if (prev) setTimeout(() => discard(prev.el), 190);
+      return true;
+    }
     if (cut && patch && (move === 'in' || move === 'out')) patch.animate([{ transform: 'translateX(16%)' }, { transform: 'none' }], { duration: 380, easing: GLIDE });
     if (!prev) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return true; }
     if (same) { const a = prev.el.firstElementChild!.getAnimations()[0], b = inner.getAnimations()[0]; if (a && b) b.currentTime = a.currentTime; }
@@ -158,7 +174,7 @@ export class Stage {
     return true;
   }
   /** Empty the stage, leaving its plain ground. */
-  clear() { this.token = {}; this.want = ''; this.cur = null; this.el.querySelectorAll('.im-frame').forEach((e) => e.remove()); delete this.el.dataset.look; }
+  clear() { this.token = {}; this.want = ''; this.cur = null; this.el.querySelectorAll('.im-frame').forEach(discard); delete this.el.dataset.look; }
   private held: Animation | null = null;
   /** Ease back out of a held push or kick. */
   private settle() {
@@ -167,11 +183,11 @@ export class Stage {
     this.release();
     if (!this.calm) this.cur.el.animate([{ transform: from, transformOrigin: '65% 55%' }, { transform: 'none', transformOrigin: '65% 55%' }], { duration: 320, easing: GLIDE });
   }
-  push() { if (this.calm) return; this.held = this.cur?.el.animate([{ transform: 'none', transformOrigin: '65% 55%' }, { transform: 'scale(1.12)', transformOrigin: '65% 55%' }], { duration: 300, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }) ?? null; }
-  kick() { if (this.calm) return; this.held = this.cur?.el.animate([{ transform: 'none', transformOrigin: '65% 55%' }, { transform: 'scale(1.08)', transformOrigin: '65% 55%' }], { duration: 260, easing: SNAP, fill: 'forwards' }) ?? null; }
+  push() { if (this.calm || isPhone()) return; this.held = this.cur?.el.animate([{ transform: 'none', transformOrigin: '65% 55%' }, { transform: 'scale(1.12)', transformOrigin: '65% 55%' }], { duration: 300, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }) ?? null; }
+  kick() { if (this.calm || isPhone()) return; this.held = this.cur?.el.animate([{ transform: 'none', transformOrigin: '65% 55%' }, { transform: 'scale(1.08)', transformOrigin: '65% 55%' }], { duration: 260, easing: SNAP, fill: 'forwards' }) ?? null; }
   /** A short confirmation punch that settles back. */
   bump() {
-    if (this.calm || !this.cur) return;
+    if (this.calm || !this.cur || isPhone()) return;
     this.cur.el.animate([{ transform: 'scale(1.04)', transformOrigin: '65% 55%' }, { transform: 'none', transformOrigin: '65% 55%' }], { duration: 280, easing: SNAP });
   }
   release() { this.held = null; this.cur?.el.getAnimations().forEach((a) => a.cancel()); }

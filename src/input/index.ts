@@ -1,10 +1,11 @@
+import { isPhone } from '../phone/mode';
 import { tuning } from '../sim/kart/tuning';
 import { neutralInput, type KartInput, type KartMode } from '../sim/kart/types';
 import { BINDING_PRESETS, DEFAULT_BINDINGS, FREEROAM_RESERVED_PAD, buildHints, isMeta, type Binding, type Bindings, type DriveAction, type InputAction } from './bindings';
 import { Axis, Digital, isEditableTarget } from './controls';
 import { PadSlots, Rumble, browserPads, buttonDown, type PadLike } from './gamepad';
 import { DriftKeys, clamp01, rampAxis, shapeStick } from './shaping';
-import type { ControlHint, InputDevice, InputSettings, InputSource, KartContext, MetaAction } from './types';
+import type { ControlHint, InputDevice, InputSettings, InputSource, KartContext, MetaAction, TouchPort } from './types';
 
 export * from './types';
 export * from './bindings';
@@ -71,6 +72,7 @@ class PlayerInput implements InputSource {
   lookBack = false;
   device: InputDevice;
   autoAccel = false;
+  readonly touch?: TouchPort;
 
   private enabled = true;
   private disposed = false;
@@ -137,6 +139,17 @@ class PlayerInput implements InputSource {
 
     this.pollPad();
     this.device = this.pad || slot > 0 ? 'gamepad' : 'keyboard';
+    if (slot === 0 && isPhone()) {
+      const self = this;
+      this.touch = {
+        feed: null, onRelease: null,
+        get focused() { return self.focused; },
+        get sensitivity() { return self.sensitivity; },
+        get invertPitch() { return self.invertPitch; },
+        get rumble() { return self.rumbleOn; },
+        action: (a) => this.emit(a),
+      };
+    }
 
     const target = o.target !== undefined ? o.target : typeof window !== 'undefined' ? window : null;
     if (target) {
@@ -212,6 +225,7 @@ class PlayerInput implements InputSource {
     this.stick.steer = this.stick.pitch = 0;
     this.recoverTime = 0;
     this.lookBack = false;
+    this.touch?.onRelease?.();
   }
 
   private onBlur(): void {
@@ -387,6 +401,7 @@ class PlayerInput implements InputSource {
     out.brake = brake || padBrake ? 1 : 0;
     out.throttle = accel || padAccel ? 1 : 0;
     if (this.autoAccel && this.focused && out.brake === 0 && this.mode !== 'countdown' && (this.slot === 0 || this.pad)) out.throttle = 1;
+    if (this.touch?.feed) this.touch.feed(out, step);
     return out;
   }
 

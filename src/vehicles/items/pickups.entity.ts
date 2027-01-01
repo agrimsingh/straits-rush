@@ -1,4 +1,5 @@
 import type { EntityVisual } from '../../core/world-types';
+import { isPhone } from '../../phone/mode';
 import type { SimEntity } from '../../sim/types';
 import { PICKUP_TYPES, placeholder, session, trackPickup } from './session';
 
@@ -11,4 +12,5 @@ const vis: EntityVisual = {
     if (session.ents.delete(e)) session.world?.removePickup(e.id);
   },
 };
-export default vis;
+const hidden: EntityVisual = { types: PICKUP_TYPES, create: () => placeholder(), dispose() {} };
+export default isPhone() ? hidden : vis;

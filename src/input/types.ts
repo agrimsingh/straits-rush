@@ -20,6 +20,20 @@ export interface InputSettings {
   invertPitch?: boolean;
 }
 
+/** On-screen controls layered over keys and pad. Exists only in the phone version. */
+export interface TouchPort {
+  /** Merges touch intent into each sample taken while driving input is enabled. */
+  feed: ((out: KartInput, dt: number) => void) | null;
+  /** Driving input was switched off or lost focus. */
+  onRelease: (() => void) | null;
+  readonly focused: boolean;
+  readonly sensitivity: number;
+  readonly invertPitch: boolean;
+  readonly rumble: boolean;
+  /** Queue a meta action as if its key had been pressed. */
+  action(a: MetaAction): void;
+}
+
 export interface InputSource {
   /** Sample once per sim tick. Returns a fresh snapshot. Short taps between samples are latched. */
   sample(dt: number): KartInput;
@@ -50,5 +64,6 @@ export interface InputSource {
   applySettings?(settings: InputSettings): void;
   /** In free roam, leave the pad buttons claimed by the map and exploration alone. */
   setFreeRoam?(on: boolean): void;
+  readonly touch?: TouchPort;
   dispose(): void;
 }

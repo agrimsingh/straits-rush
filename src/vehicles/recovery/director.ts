@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { FIT, type V3 } from '../core/fit';
 import type { VehicleEnv, VehicleView } from '../core/types';
+import { isPhone } from '../../phone/mode';
 import { SkipModel } from './index';
 
 /** A recovery in progress. `t` and `duration` in seconds. */
@@ -21,7 +22,10 @@ export interface RescueHost {
   range: number;
   ground(p: THREE.Vector3): number | null;
   burst(p: THREE.Vector3, scale: number, kart: number): void;
+  /** Phone version: builds a lighter tug. */
+  model?(): RescueModel;
 }
+export type RescueModel = Pick<SkipModel, 'object' | 'mood' | 'phase' | 'setShadow' | 'stow' | 'rig' | 'update' | 'dispose'> & { readonly body: THREE.Object3D };
 type View = VehicleView & { pivot?: THREE.Object3D };
 
 const { clamp, smoothstep: ss, lerp } = THREE.MathUtils;
@@ -71,7 +75,7 @@ class Rescue {
   private readonly corners = [0, 1, 2, 3].map(() => new THREE.Vector3());
   private readonly clamps = [0, 1, 2, 3].map(() => new THREE.Vector3());
   private pts: readonly V3[] = FIT.liftPoints;
-  constructor(readonly m: SkipModel) {}
+  constructor(readonly m: RescueModel) {}
 
   begin(v: View, slot: number, nth: number, c: Carry | null) {
     this.view = v; this.slot = slot; this.instant = !c; this.waggle = nth > 1;
@@ -221,7 +225,7 @@ export class RescueDirector {
   rescued(slot: number) { return this.counts.get(slot) ?? 0; }
 
   private make() {
-    const r = new Rescue(new SkipModel(this.host.env));
+    const r = new Rescue(this.host.model && isPhone() ? this.host.model() : new SkipModel(this.host.env));
     r.m.object.visible = false; this.root.add(r.m.object); this.pool.push(r);
   }
   private find(slot: number) { return this.active.find((r) => r.slot === slot); }

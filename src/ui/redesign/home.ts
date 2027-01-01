@@ -1,4 +1,5 @@
 import './home.css';
+import { isPhone } from '../../phone/mode';
 import { art, icon } from '../brand';
 import type { ModeInfo } from '../core/catalog';
 import { fmtTime, h, toggle } from '../core/dom';
@@ -10,7 +11,7 @@ import { clock, courseFrame, courseShot, frameOf, plate, preload, url, type Move
 export function titleScreen(ui: Ui): Screen {
   const K = kit(ui, 'title');
   void K.st.show(frameOf('title') ?? courseFrame(ui, ui.catalog.tracks[0]?.id ?? ''), 'out');
-  for (const m of ui.catalog.modes) { const p = plate('mode-' + m.mode); if (p) void preload(url(p.file)); }
+  if (!isPhone()) for (const m of ui.catalog.modes) { const p = plate('mode-' + m.mode); if (p) void preload(url(p.file)); }
   const press = h('span', null, 'Press any key');
   const say = () => { const d = ui.input.device; press.textContent = d === 'touch' ? 'Tap to start' : d === 'gamepad' ? 'Press any button' : 'Press any key'; };
   say();

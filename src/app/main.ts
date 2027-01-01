@@ -1,5 +1,6 @@
 import { GAME_TITLE } from '../core/brand';
 import { parseParams } from '../core/params';
+import { preparePhone } from '../phone/core/boot';
 import { hasTrackView, loadStandalone } from '../core/registry';
 import { tracks } from '../sim/registry';
 import { App } from './app';
@@ -17,6 +18,7 @@ async function main() {
   const alone = want || (!location.search && !realTrack) ? await loadStandalone() : [];
   const pick = want ? alone.find((a) => a.id === want) : !location.search && !realTrack ? alone.find((a) => a.fallbackDefault) : undefined;
   if (pick) { splash.done(true); return pick.mount(host, params); }
+  await preparePhone(params);
   const app = new App(host, ui, params);
   const ready = app.boot();
   // Registered before the debug API so the hand-off starts ahead of `isReady`.

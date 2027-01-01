@@ -1,5 +1,8 @@
 /** Optional in-game course previews, published under /__cursor/assets/ui/courses/ by src/ui/menus/dev/capture.mjs. */
-import { fetchAssetUrl, setImageSrc } from '../../core/assets-io';
+import { assetImageUrl, fetchAssetUrl, setImageSrc } from '../../core/assets-io';
+import { phoneArt } from '../../phone/menus/art';
+import { ImageShelf, onMenuRelease } from '../../phone/menus/release';
+import { isPhone } from '../../phone/mode';
 import type { TrackInfo } from '../core/catalog';
 import type { Ui } from '../core/types';
 
@@ -46,7 +49,8 @@ export function loadCourses(ui: Ui): Promise<void> {
 export const coursesSettled = () => settled;
 export function whenCourses(fn: () => void) { if (settled) fn(); else waiting.add(fn); }
 
-const file = (f: unknown) => (typeof f === 'string' && f ? (/^(https?:|data:|blob:|\/)/.test(f) ? f : resolveUrl(DIR + f)) : undefined);
+const desktopFile = (f: unknown) => (typeof f === 'string' && f ? (/^(https?:|data:|blob:|\/)/.test(f) ? f : resolveUrl(DIR + f)) : undefined);
+const file = (f: unknown) => { const u = desktopFile(f); return u && isPhone() ? phoneArt(u) : u; };
 
 /** Candidate images, best first. An explicit preview on the track wins over a captured one. */
 export function coursePhotos(t: Pick<TrackInfo, 'id' | 'version' | 'preview' | 'def'>, hero: boolean, extra?: string | null): CoursePhoto[] {
@@ -66,7 +70,12 @@ export function coursePhotos(t: Pick<TrackInfo, 'id' | 'version' | 'preview' | '
 
 // Decoded images stay referenced so rebuilding a panel never shows an empty frame.
 const cache = new Map<string, { img: HTMLImageElement; done: Promise<boolean>; ok?: boolean }>();
-export function fetchPhoto(src: string) {
+let shelf: ImageShelf | null = null;
+export function fetchPhoto(src: string): { done: Promise<boolean>; ok?: boolean } {
+  if (isPhone()) {
+    if (!shelf) { const s = (shelf = new ImageShelf((u, i) => assetImageUrl(u, i).then(() => true), 8)); onMenuRelease(() => s.clear()); }
+    return shelf.get(src);
+  }
   let e = cache.get(src);
   if (e) return e;
   const img = new Image();

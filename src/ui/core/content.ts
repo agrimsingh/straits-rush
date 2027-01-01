@@ -1,3 +1,5 @@
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import type { UiContent } from '../api';
 import type { TrackDef } from '../../sim/trackTypes';
 import samples from './sampleTracks.json';
@@ -21,8 +23,8 @@ const gpMods = import.meta.glob<any>(['../../sim/race/cup/index.ts', '../../sim/
 export const gpCup: any = gpMods['../../sim/race/cup/index.ts']?.startCup ? gpMods['../../sim/race/cup/index.ts'] : null;
 const gpClasses: any[] | undefined = gpMods['../../sim/race/classes/index.ts']?.CLASSES;
 export const uiContent = (): UiContent[] => [...(gpClasses ? [{ speedClasses: gpClasses.map((c) => ({ id: c.id, name: c.name, pips: c.pips, scale: c.scale })) }] : []), ...all(content)];
-export const screenDefs = () => new Map(all(screens).map((s) => [s.id, s]));
-export const featureDefs = () => all(features).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+export const screenDefs = () => new Map(all(screens).filter((s) => !isPhone() || (phoneHud.screen?.(s.id) ?? true)).map((s) => [s.id, s]));
+export const featureDefs = () => all(features).filter((f) => !isPhone() || (phoneHud.feature?.(f.id) ?? true)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
 /** Stand-in courses for reviewing menus with `?extras=1` before real tracks exist. */
 export const sampleTracks = (): TrackDef[] => samples.map((s) => ({

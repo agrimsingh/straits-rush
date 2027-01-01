@@ -1,4 +1,6 @@
 /** Settings overlay. Params: tab=<id>, layout=keyboard|gamepad, focus=<row id>. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import { GAME_TITLE } from '../../core/brand';
 import { icon } from '../brand';
 import { append, h, text, toggle } from '../core/dom';
@@ -48,7 +50,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const countText = (n: { runs: number; wins: number }) => [n.runs && plural(n.runs, 'time'), n.wins && `${plural(n.wins, 'cup')} won`].filter(Boolean).join(' · ');
 
 export function settingsScreen(ui: Ui, p: Record<string, any>, hd: ScreenHandle): Screen {
-  const all = tabs(ui).map((t) => ({ ...t, list: t.opts().filter((o) => honours(ui, o.key)) }));
+  const all = (isPhone() && phoneHud.tabs ? phoneHud.tabs(ui, tabs(ui)) : tabs(ui)).map((t) => ({ ...t, list: t.opts().filter((o) => honours(ui, o.key)) }));
   const T = all.filter((t) => t.list.length || t.id === 'controls' || t.id === 'interface');
   let tab = T.find((t) => t.id === p.tab) ?? T.find((t) => t.id === (ui.demo ? 'graphics' : lastTab)) ?? T[0];
   let view: 'keyboard' | 'gamepad' = p.layout === 'gamepad' || p.layout === 'keyboard' ? p.layout : ui.input.device === 'gamepad' ? 'gamepad' : 'keyboard';
@@ -166,6 +168,7 @@ export function settingsScreen(ui: Ui, p: Record<string, any>, hd: ScreenHandle)
   }
 
   function controlList() {
+    if (isPhone() && phoneHud.controls?.(ui, list, (t, d, k) => show(t, d, undefined, k))) return;
     const mapPad = Object.entries(ui.input.padPlay).find(([, a]) => a === 'map');
     const groups: ControlGroup[] = controlGroups({ bindings: liveBindings(ui), style: ui.input.padStyle, explore: exploreInstalled || !!ui.svc('explore'), map: ui.has('map'), mapPad: mapPad ? Number(mapPad[0]) : 8, extra: ui.catalog.controls });
     const pad = view === 'gamepad';

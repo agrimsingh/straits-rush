@@ -1,4 +1,6 @@
 /** Auto-discovery of presentation modules. Nothing here needs editing to add content. */
+import { phoneModules, phoneView } from '../phone/core/boot';
+import { isPhone } from '../phone/mode';
 import { loadGuard, reportLoadFailure, retryImport } from './loadGuard';
 import type { EntityVisual, GameSystem, LandmarkModule, SandboxModule, StandaloneModule, TrackView, WorldLayer } from './world-types';
 
@@ -44,7 +46,7 @@ export function resolveSlots<T extends { id: string; slot?: string; stub?: boole
 export const systemOrder = (s: GameSystem) => s.order ?? SLOT_ORDER[s.slot ?? s.id] ?? 0;
 /** `keep` filters before slots resolve, so a disabled system does not take its fallbacks with it. */
 export async function loadSystems(fallbacks: GameSystem[] = [], onError = logErr, keep: (s: GameSystem) => boolean = () => true): Promise<GameSystem[]> {
-  const mods = await loadAll(systemMods, onError);
+  const mods = await loadAll(phoneModules(systemMods, true), onError);
   const all: GameSystem[] = [];
   for (const m of mods) {
     try { const s = typeof m === 'function' ? m() : m; if (s && keep(s)) all.push(s); } catch (e) { onError('system factory', e); }
@@ -52,7 +54,7 @@ export async function loadSystems(fallbacks: GameSystem[] = [], onError = logErr
   all.push(...fallbacks.filter(keep));
   return resolveSlots(all).sort((a, b) => systemOrder(a) - systemOrder(b));
 }
-export const loadLayers = async (onError = logErr, replaced: string[] = []) => resolveSlots((await loadAll(layerMods, onError)).filter((l) => !(l.stub && (replaced.includes(l.slot ?? '') || replaced.includes(l.id)))), false);
+export const loadLayers = async (onError = logErr, replaced: string[] = []) => resolveSlots((await loadAll(phoneModules(layerMods), onError)).filter((l) => !(l.stub && (replaced.includes(l.slot ?? '') || replaced.includes(l.id)))), false);
 export function landmarks(includeStubs = false): LandmarkModule[] {
   // Tolerate index files that export something other than a LandmarkModule.
   const all = Object.keys(landmarkMods).sort().flatMap((k) => flat(landmarkMods[k])).filter((l) => l && typeof l.build === 'function' && l.id && l.origin);
@@ -61,10 +63,13 @@ export function landmarks(includeStubs = false): LandmarkModule[] {
 export const loadSandboxes = (onError = logErr) => loadAll(sandboxMods, onError);
 export async function loadEntityVisuals(onError = logErr): Promise<Map<string, EntityVisual>> {
   const map = new Map<string, EntityVisual>();
-  for (const v of await loadAll(entityMods, onError)) for (const t of v.types) if (!map.has(t) || !v.stub) map.set(t, v);
+  for (const v of await loadAll(phoneModules(entityMods), onError)) for (const t of v.types) if (!map.has(t) || !v.stub) map.set(t, v);
   return map;
 }
-export async function loadTrackView(id: string): Promise<TrackView | null> {
+export function loadTrackView(id: string): Promise<TrackView | null> {
+  return isPhone() ? phoneView(id, () => desktopView(id)) : desktopView(id);
+}
+async function desktopView(id: string): Promise<TrackView | null> {
   for (const [k, load] of Object.entries(viewMods)) {
     const d = trackDefs[k.replace(/view\.ts$/, 'track.ts')]?.default as { id: string } | undefined;
     if ((d?.id ?? k.split('/')[2]) === id) return flat(await load())[0] ?? null;
@@ -75,7 +80,7 @@ const standaloneMods = import.meta.glob<Mod<StandaloneModule>>('../**/*.standalo
 export const loadStandalone = async () => loadAll(standaloneMods, logErr);
 /** Fetch and evaluate modules that boot will need shortly. Errors surface when they are loaded for real. */
 export function prefetchModules(track?: string) {
-  for (const f of [...Object.values(entityMods), ...Object.values(layerMods)]) f().catch(() => {});
+  for (const f of [...Object.values(phoneModules(entityMods)), ...Object.values(phoneModules(layerMods))]) f().catch(() => {});
   if (track) loadTrackView(track).catch(() => {});
 }
 export const hasTrackView = (id: string) => Object.keys(viewMods).some((k) => ((trackDefs[k.replace(/view\.ts$/, 'track.ts')]?.default as { id: string } | undefined)?.id ?? k.split('/')[2]) === id);
