@@ -102,7 +102,7 @@ Press `` ` `` (backtick) for the performance overlay, or add `?debug=stats,colli
 
 ### Build and host
 
-`npm run build` writes a complete static site to `dist/`. Serve it from the root of a domain. It suits Cloudflare Workers static assets. The [deploy workflow](.github/workflows/deploy.yml) publishes it there when started by hand and needs a `CLOUDFLARE_API_TOKEN` secret in GitHub Actions.
+`npm run build` writes a complete static site to `dist/`. Serve it from the root of a domain. It suits Cloudflare Workers static assets. The [deploy workflow](.github/workflows/deploy.yml) publishes it there on every push to `main`, or when started by hand, and needs a `CLOUDFLARE_API_TOKEN` secret in GitHub Actions.
 
 [Running Straits Rush](docs/RUNNING.md) has the details on running, assets and deployment.
 

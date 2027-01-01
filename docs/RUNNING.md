@@ -109,9 +109,9 @@ Any static host can serve `dist/`. Build with `npm ci && npm run build` and publ
 `wrangler.jsonc` configures an assets-only Cloudflare Worker named `straits-rush` that serves `dist/` on a `workers.dev` address. Missing files return 404. `run_worker_first` and Workers Caching are off, which keeps static asset requests free.
 
 1. Add the repository secret `CLOUDFLARE_API_TOKEN` (a token allowed to edit Workers) under Settings, Secrets and variables, Actions. It is the only secret needed. The workflow sets `CLOUDFLARE_ACCOUNT_ID` directly.
-2. Open Actions, choose **Deploy to Cloudflare** and select **Run workflow**, or run `gh workflow run deploy.yml`.
+2. Push to `main`. To deploy without a push, open Actions, choose **Deploy to Cloudflare** and select **Run workflow**, or run `gh workflow run deploy.yml`.
 
-The workflow in `.github/workflows/deploy.yml` runs only when started by hand. It builds the site and stops before deploying if game assets are missing, if `dist/` holds more than 20,000 files, or if any file is larger than 25 MiB. `node scripts/check-dist.mjs` runs the same check locally.
+The workflow in `.github/workflows/deploy.yml` runs on every push to `main` and when started by hand. It builds the site and stops before deploying if game assets are missing, if `dist/` holds more than 20,000 files, or if any file is larger than 25 MiB. `node scripts/check-dist.mjs` runs the same check locally.
 
 ## Development
 
