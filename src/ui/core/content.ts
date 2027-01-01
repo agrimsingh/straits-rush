@@ -6,6 +6,9 @@ import type { FeatureDef, ScreenDef } from './types';
 type G<T> = Record<string, { default?: T | T[] }>;
 const all = <T,>(g: G<T>): T[] => Object.keys(g).sort().flatMap((k) => [g[k].default ?? []].flat()) as T[];
 
+// Fixes the cascade order of the UI's stylesheets. The bundler places glob imports ahead of plain ones,
+// so this has to be a glob, and the first one, to come before every screen and feature.
+import.meta.glob('./styles.ts', { eager: true });
 const content = import.meta.glob<{ default?: UiContent | UiContent[] }>('../../**/*.ui.ts', { eager: true });
 const screens = import.meta.glob<{ default?: ScreenDef | ScreenDef[] }>('../**/*.screen.ts', { eager: true });
 const features = import.meta.glob<{ default?: FeatureDef | FeatureDef[] }>('../**/*.feature.ts', { eager: true });

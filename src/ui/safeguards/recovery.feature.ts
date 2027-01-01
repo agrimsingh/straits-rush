@@ -1,5 +1,4 @@
 /** Tells the player that quality was lowered after a failed load, and offers that after a failed launch. */
-import '../redesign/impact.css';
 import './recovery.css';
 import { splash } from '../../app/splash';
 import { clearRecovery, recoveryNotice, type RecoveryNotice } from '../../safeguards/recovery';

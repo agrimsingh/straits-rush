@@ -1,4 +1,4 @@
-/* Crash recovery notice, in the open right side of the title and home screens. */
+/* Crash recovery notice, in the open right side of the title and home screens. Tokens come from redesign/impact.css. */
 .rc { --r: clamp(.72px, var(--d), 1.5px); --cut: calc(var(--r) * 26); --tone: var(--im-yel); position: absolute; right: calc(var(--d) * 56); bottom: calc(var(--d) * 214); width: calc(var(--r) * 500); color: var(--im-chalk); font: 600 calc(var(--r) * 21)/1.25 var(--im-sans); pointer-events: auto; filter: drop-shadow(calc(var(--r) * 8) calc(var(--r) * 8) 0 rgba(10, 8, 6, .55)); animation: rc-in .45s var(--im-snap) backwards; }
 .sr-root[data-screen='title'] .rc { bottom: calc(var(--d) * 104); }
 .rc[data-same] { --tone: #FF6A4D; }

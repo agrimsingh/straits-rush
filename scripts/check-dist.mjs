@@ -26,6 +26,12 @@ if (missing.length) errors.push(`${missing.length} game asset(s) missing from ${
 const index = join(out, 'asset-index.json');
 if (!existsSync(index)) errors.push(`${index} is missing`);
 else if (!JSON.parse(readFileSync(index, 'utf8')).total?.files) errors.push(`${index} lists no assets`);
+// The shared menu styles must precede the screen styles that refine them (see src/ui/core/styles.ts).
+for (const f of files) if (/^assets\/[^/]+\.css$/.test(f.rel)) {
+  const css = readFileSync(join(dist, f.rel), 'utf8');
+  const shared = css.search(/--im-snap\s*:/), screen = css.search(/\.im-garage b\s*\{\s*font\s*:/);
+  if (shared >= 0 && screen >= 0 && shared > screen) errors.push(`${f.rel} has impact.css after home.css; check src/ui/core/styles.ts`);
+}
 if (files.length > MAX_FILES) errors.push(`${files.length} files exceed the limit of ${MAX_FILES}`);
 for (const f of files) if (f.size > MAX_BYTES) errors.push(`${f.rel} is ${f.size} bytes, over the 25 MiB limit`);
 
