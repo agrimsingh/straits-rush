@@ -1,3 +1,4 @@
+import { phoneHud } from '../../phone/hud/hooks';
 import { art, icon } from '../brand';
 import { cityScene } from '../brand/scenes';
 import type { ModeInfo, TrackInfo } from '../core/catalog';
@@ -36,6 +37,7 @@ export const TRIAL_TIPS: [string, string][] = [
   ['echo', 'Your best run returns as an Echo, so you can see exactly where you lost time.'],
   TIPS[0], TIPS[1], TIPS[2], TIPS[5],
 ];
+phoneHud.tips?.(TIPS);
 
 export function loadingScreen(ui: Ui, p: Record<string, any>): Screen {
   const c = ui.catalog;

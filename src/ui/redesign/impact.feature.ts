@@ -1,4 +1,6 @@
 import './impact.css';
+import { onMenuRelease } from '../../phone/menus/release';
+import { isPhone } from '../../phone/mode';
 import { loadCourses } from '../brand/courseArt';
 import { loadArt } from '../brand/vehicleArt';
 import type { FeatureDef } from '../core/types';
@@ -31,6 +33,7 @@ export default { id: 'impact', order: -90, create(ui) {
     if (on) st.el.dataset.for = base?.dataset.screen ?? ''; else delete st.el.dataset.for;
   };
   const off = ui.on('screen', sync), later = () => queueMicrotask(sync);
+  const offRelease = isPhone() ? onMenuRelease((when) => { if (when === 'closed') { st.clear(); held = undefined; } }) : null;
   // `reset` onto the same id and late mounts emit no screen event.
   let seen = '';
   const update = () => {
@@ -39,5 +42,5 @@ export default { id: 'impact', order: -90, create(ui) {
     if (k !== seen || (last && last !== held)) { seen = k; held = last; sync(); }
   };
   let held: Element | undefined;
-  return { el: st.el, update, onRaceStart: later, onRaceEnd: later, dispose: off };
+  return { el: st.el, update, onRaceStart: later, onRaceEnd: later, dispose: offRelease ? () => { off(); offRelease(); } : off };
 } } satisfies FeatureDef;

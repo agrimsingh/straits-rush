@@ -14,6 +14,8 @@ import { installSafeguards } from '../safeguards/install';
 import { suspectStale } from '../safeguards/staleWatch';
 import * as reg from '../core/registry';
 import type { CameraPose, EntityVisual, EnvState, FrameInfo, GameControl, GameOptions, GameSystem, ModuleInstance, RaceSession, RawInput, Services, TrackView, Traversal, View, WorldContext } from '../core/world-types';
+import { phoneAdmits, phoneQuality, setupPhone } from '../phone/core/boot';
+import { isPhone } from '../phone/mode';
 import { createCityData } from '../generated/cityData';
 import { createRace, fallbackRoam, getTrackDef, tracks } from '../sim/registry';
 import type { RaceConfig } from '../sim/sim';
@@ -92,7 +94,7 @@ export class App implements GameControl {
     this.input = new Input(host);
     this.manual = params.manual;
     this.camOverride = params.cam ?? null;
-    this.landmarks = new LandmarkManager(reg.landmarks());
+    this.landmarks = new LandmarkManager(isPhone() ? [] : reg.landmarks());
     guardLoads(this);
     installSafeguards(this);
   }
@@ -105,7 +107,7 @@ export class App implements GameControl {
   async boot() {
     const P = this.params, sandbox = P.sandbox !== undefined;
     let t = enterPhase('renderer');
-    const quality = bootQuality(P);
+    const quality = isPhone() ? phoneQuality(P) : bootQuality(P);
     const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias, powerPreference: 'high-performance', stencil: false });
     setupGl(renderer, P);
     guardContext(this, renderer.domElement);
@@ -151,6 +153,7 @@ export class App implements GameControl {
     const ctx = this.ctx;
     this.streamer.ctx = this.landmarks.ctx = ctx;
     svc.set('pipeline', defaultPipeline(ctx));
+    await setupPhone(ctx);
     cityRoot.add(this.streamer.root, this.landmarks.root); scene.add(cityRoot);
 
     const allowed = (m: { id: string; slot?: string }) => {
@@ -163,7 +166,7 @@ export class App implements GameControl {
       if (!world.meta.has(l.id)) world.addMasks(l.id, l);
     }
     const eligible = (s: GameSystem) => {
-      if (!allowed(s)) return false;
+      if (!allowed(s) || !phoneAdmits(s, ctx)) return false;
       if (sandbox && !(s.inSandbox ?? SANDBOX_SLOTS.has(s.slot ?? s.id)) && !P.with.has(s.slot ?? s.id) && !P.with.has(s.id)) return false;
       try { return !s.enabled || s.enabled(ctx); } catch (err) { this.fail(s.id, err); return false; }
     };
@@ -201,7 +204,7 @@ export class App implements GameControl {
     try { await this.settle(); } finally { this.bootSettle = false; this.lastNow = 0; }
     leavePhase('settle', t);
     bootTrace.on = false;
-    if (!sandbox && !this.spectating()) try {
+    if (!sandbox && !this.spectating() && !isPhone()) try {
       this.menuWarm = MenuWarm.create({ ctx, streamer: this.streamer, landmarks: this.landmarks, setCity: (on, only) => this.setCity(on, only) });
     } catch (err) { console.warn('[app] menu warming unavailable', err); }
   }
@@ -248,6 +251,7 @@ export class App implements GameControl {
     this.ctx.events.emit('resize', { width: innerWidth, height: innerHeight });
   }
   private setQuality(t: QualityTier) {
+    if (isPhone()) return;
     Object.assign(this.ctx.quality, structuredClone(QUALITY_PRESETS[t]));
     this.ctx.renderer.shadowMap.enabled = this.ctx.quality.shadows;
     (this.ctx.assets as Assets).setQuality?.(this.ctx.quality);

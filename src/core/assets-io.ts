@@ -605,8 +605,12 @@ function assetPathOf(url: string): string | null {
 const mayPack = () => !state.custom && (!state.loaded || state.mapped.size > 0 || !!state.idx);
 const packedResponse = async (k: string) => new Response(await assetIO.read(k), { headers: { 'content-type': mime(k) } });
 
+/** Set only by the phone version: swaps an asset URL for its lighter copy. */
+export const assetUrlRemap: { fn: ((url: string) => string) | null } = { fn: null };
+
 /** Drop-in for `fetch(url)` that serves files inside release packs. Anything else goes to plain fetch. */
 export function fetchAssetUrl(url: string): Promise<Response> {
+  if (assetUrlRemap.fn) url = assetUrlRemap.fn(url);
   const p = mayPack() ? assetPathOf(url) : null;
   if (!p) return fetch(url);
   return packedKey(p).then(async (k) => {
@@ -644,6 +648,7 @@ async function movedImage(url: string): Promise<string | null> {
  * and rejects when the image cannot be shown.
  */
 export function assetImageUrl(url: string, img?: HTMLImageElement): Promise<string> {
+  if (assetUrlRemap.fn) url = assetUrlRemap.fn(url);
   if (img) return assetImageUrl(url).then(async (u) => {
     img.src = u;
     try { await img.decode(); return u; } catch (e) {
@@ -681,6 +686,7 @@ export async function prepareAssetUrls(prefix: string): Promise<void> {
 }
 /** The URL prepared for `url`, or `url` itself. */
 export function readyAssetUrl(url: string): string {
+  if (assetUrlRemap.fn) url = assetUrlRemap.fn(url);
   if (!resolved.size) return url;
   const p = assetPathOf(url);
   return (p && resolved.get(key(p))) || url;
@@ -710,6 +716,7 @@ function watchImage(img: Element, url: string) {
 }
 /** Point an <img> at `url`, resolving packed files first. */
 export function setImageSrc(img: Element, url: string) {
+  if (assetUrlRemap.fn) url = assetUrlRemap.fn(url);
   const hit = imageUrls.get(url);
   if (hit || !mayPack() || !assetPathOf(url) || (state.loaded && !state.mapped.has(key(assetPathOf(url)!)))) {
     if (!hit && mayPack()) watchImage(img, url);

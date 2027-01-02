@@ -1,5 +1,7 @@
 import { asGoals, asTier } from './records';
 import { Rng } from '../../core/rng';
+import { beforeRaceLoad } from '../../phone/menus/shell';
+import { isPhone } from '../../phone/mode';
 import { beforeLaunch, launchFailed, launchStarted } from '../../safeguards/launch';
 import { holdForSettle, wantsStartHold } from '../../safeguards/startHold';
 import type { GameOptions, RaceSession } from '../../core/world-types';
@@ -100,6 +102,7 @@ export class GameFlow implements Flow {
     try {
       await wait(quick ? 0 : 120);
       if (!(await beforeLaunch(ui.ctx, opts, quick))) { this.fromMenu = false; g.stop(); ui.reset('home'); return; }
+      if (isPhone()) beforeRaceLoad();
       this.loading = 0.1;
       const creep = setInterval(() => { this.loading = Math.max(this.loading, 0.1 + 0.5 * Math.min(1, g.startProgress ?? 0)); }, 100);
       try { await (quick ? g.start(opts) : (g as { start(o: GameOptions, settles: boolean): Promise<unknown> }).start(opts, true)); } finally { clearInterval(creep); }

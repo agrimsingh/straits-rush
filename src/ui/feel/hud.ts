@@ -1,4 +1,6 @@
 /** Race-feel HUD. Presentation only; all motion runs on game time so stepped captures match play. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import type { RaceSession } from '../../core/world-types';
 import { tuning } from '../../sim/kart/tuning';
 import { guliSvg, itemSvg } from '../brand';
@@ -142,6 +144,7 @@ export function createFeelHud(ui: Ui): Feature {
     const base = tall ? clamp(innerWidth / 650, 0.5, 1) : Math.max(0.6, Math.min(1.6, Math.min(innerWidth / 1920, innerHeight / 1080))) * 1.2;
     px = base * (ui.settings.value.hudScale || 1);
     host.style.setProperty('--p', tall ? `calc(${base}px * var(--hud-scale, 1))` : 'calc(var(--u) * 1.2)');
+    if (isPhone() && phoneHud.unit) px = phoneHud.unit(innerWidth, innerHeight);
   }
   onSize();
   addEventListener('resize', onSize);

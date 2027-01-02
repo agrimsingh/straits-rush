@@ -1,4 +1,6 @@
 /** In-race HUD. Timers run on game time so stepped captures match live play. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import { Vector3 } from 'three';
 import type { RaceSession } from '../../core/world-types';
 import type { ControlHint } from '../../input/types';
@@ -596,7 +598,8 @@ export default { id: 'hud', order: 0, create(ui: Ui) {
       const side = first ? -first : ax < 0.2 ? -1 : Math.sign(sx);
       first = side;
       const off = tall ? W * 0.35 : Math.min(W * 0.27, H * (0.38 + 0.1 * ax));
-      const x = W / 2 + side * off, y = H * (tall ? 0.62 - 0.05 * lift : 0.85 - 0.18 * lift);
+      let x = W / 2 + side * off, y = H * (tall ? 0.62 - 0.05 * lift : 0.85 - 0.18 * lift);
+      if (isPhone() && phoneHud.threat) [x, y] = phoneHud.threat(W, H, side, lift);
       t.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
       const rot = Math.round((Math.atan2(sx, -sy) * 57.3) / 3) * 3;
       if (rot !== t.rot) { t.rot = rot; t.arrow.style.transform = `rotate(${rot}deg)`; toggle(t.el, 'is-ahead', sy < -0.5); }

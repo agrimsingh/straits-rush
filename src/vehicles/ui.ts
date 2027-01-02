@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import type { WorldContext } from '../core/world-types';
+import { isPhone } from '../phone/mode';
 import { createStage, frameBox, visibleBounds } from './core/stage';
 import { envFromCtx } from './core/system';
 import type { CreateVehicleOpts, RacerEmote } from './core/types';
@@ -24,7 +25,7 @@ export function vehicleArtUrl(kind: ArtKind, id: string): string | null {
   return manifest?.[kind]?.includes(id) ? `${base}${kind}/${id}.webp?v=${encodeURIComponent(manifest.updated)}` : null;
 }
 
-export const hasVehicleModels = () => kartModels.size > 0;
+export const hasVehicleModels = () => !isPhone() && kartModels.size > 0;
 
 export interface Turntable {
   show(o: CreateVehicleOpts): Promise<void>;
@@ -35,6 +36,8 @@ export interface Turntable {
 }
 
 export function createTurntable(ctx: WorldContext, canvas: HTMLCanvasElement): Turntable {
+  // Phones show pre-rendered art; refusing keeps the still image in place.
+  if (isPhone()) return { autoSpin: false, show: () => Promise.reject(new Error('live preview is off on phones')), emote() {}, rotate() {}, dispose() {} };
   const r = ctx.renderer, g = canvas.getContext('2d')!;
   const stage = createStage(r);
   const cam = new THREE.PerspectiveCamera(28, 1.5, 0.05, 100);

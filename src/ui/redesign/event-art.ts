@@ -1,4 +1,6 @@
 /** Pictures for the event screen: backdrop, thumbnails and the route map. */
+import { phoneThumb } from '../../phone/menus/art';
+import { isPhone } from '../../phone/mode';
 import { courseOf } from '../brand/course';
 import { coursePhotos, fetchPhoto, loadCourses, type CoursePhoto } from '../brand/courseArt';
 import type { TrackInfo } from '../core/catalog';
@@ -77,7 +79,7 @@ export function thumb(ui: Ui, t: TrackInfo | undefined) {
   void (async () => {
     const tries: string[] = [];
     const f = frameOf(plateId(t));
-    if (f) tries.push(f.src);
+    if (f) tries.push(isPhone() ? phoneThumb(f.src) : f.src);
     const show = async (src: string) => {
       if (!(await fetchPhoto(src).done)) return false;
       el.replaceChildren(h('img', { src, alt: '', draggable: 'false', decoding: 'async' }));

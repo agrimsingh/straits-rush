@@ -1,4 +1,6 @@
 /** Menu-facing content: roster, classes, modes, items, tracks and cups, merged from every available source. */
+import { isPhone } from '../../phone/mode';
+import { phoneHud } from '../../phone/hud/hooks';
 import data from './roster.json';
 import type { TrackDef, TrackRuntime } from '../../sim/trackTypes';
 import type { UiContent } from '../api';
@@ -117,6 +119,7 @@ export class Catalog {
     this.cups = this.buildCups(cupOverrides);
     if (!cupOverrides.length && opts.assemble && this.tracks.length) try { const c = opts.assemble(this.tracks.map((t) => t.def)); if (c.length) this.cups = c; } catch { /* keep built-in grouping */ }
     for (const m of this.modes) if (m.mode !== 'freeroam' && !this.tracks.length) { m.available = false; m.unavailableReason = 'No tracks yet'; }
+    if (isPhone()) phoneHud.catalog?.(this);
   }
   /** True when another module owns racer stats, so the UI should not pass its own. */
   externalStats = false;

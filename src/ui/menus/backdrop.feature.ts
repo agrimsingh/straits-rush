@@ -1,4 +1,6 @@
-import { createBackdrop } from '../brand';
+import { stillBackdrop } from '../../phone/menus/backdrop';
+import { isPhone } from '../../phone/mode';
+import { createBackdrop, type Backdrop } from '../brand';
 import { load } from '../core/storage';
 import type { FeatureDef } from '../core/types';
 
@@ -7,7 +9,7 @@ export default { id: 'backdrop', order: -100, create(ui) {
   // Restore a garage choice made since the last launch.
   const g = load<{ r: string; k: string; after: string } | null>('garage', null);
   if (g && g.after === JSON.stringify(load('last', null)) && ui.catalog.hasRacer(g.r) && ui.catalog.karts.some((k) => k.id === g.k)) ui.flow.setSel({ racerId: g.r, kartId: g.k });
-  const b = createBackdrop(() => ui.settings.value.reducedMotion || b.el.dataset.mood === 'menu');
+  const b: Backdrop = isPhone() ? stillBackdrop() : createBackdrop(() => ui.settings.value.reducedMotion || b.el.dataset.mood === 'menu');
   b.el.dataset.layer = 'back';
   b.el.style.display = 'none';
   let on = false;

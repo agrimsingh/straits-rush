@@ -1,5 +1,6 @@
 /** Optional bridge to renders and the live preview published by the vehicles module. */
 import { fetchAssetUrl, prepareAssetUrls, readyAssetUrl } from '../../core/assets-io';
+import { isPhone } from '../../phone/mode';
 import type { Ui } from '../core/types';
 
 export type RenderKind = 'racer' | 'kart' | 'combo' | 'item';
@@ -27,7 +28,9 @@ export function loadArt(ui: Ui): Promise<void> {
   ready = (async () => {
     try {
       if (typeof fetch !== 'function' || ui.ctx?.params?.raw?.has('noart')) return;
-      if (loader) {
+      // Phones read the render list directly and leave the desktop vehicle code unloaded.
+      if (isPhone()) await prepareAssetUrls('vehicles/ui/').catch(() => {});
+      else if (loader) {
         mod = await loader().catch(() => null);
         await Promise.resolve(mod?.loadVehicleArt?.(ui.ctx)).catch(() => {});
         // Renders go into markup, so packed ones need their URLs ready beforehand.
@@ -79,7 +82,7 @@ export function comboKart(favourite: string | undefined, fallback: string, kartI
 
 /** True when finished models exist for this pairing. */
 export function hasModel(ui: Ui, racerId: string | null, kartId: string): boolean {
-  if (!mod?.createTurntable) return false;
+  if (isPhone() || !mod?.createTurntable) return false;
   if (ui.ctx.params.raw.has('live')) return true;
   try {
     const a = ui.svc('vehicles')?.available?.();
@@ -89,5 +92,6 @@ export function hasModel(ui: Ui, racerId: string | null, kartId: string): boolea
   return !!renderUrl('kart', kartId) && (!racerId || !!renderUrl('racer', racerId));
 }
 export function makeTurntable(ui: Ui, canvas: HTMLCanvasElement): Turntable | null {
+  if (isPhone()) return null;
   try { return mod?.createTurntable?.(ui.ctx, canvas) ?? null; } catch { return null; }
 }

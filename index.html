@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>Straits Rush</title>
     <style>
@@ -43,6 +43,17 @@
           #boot .bt-bar { height: auto; min-height: 96px; }
       }
       @media (prefers-reduced-motion: reduce) { #boot { transition: none; } #boot .bt-track::after { display: none; } }
+      /* Phones: keep the whole title on screen in either orientation. */
+      html.boot-phone #boot { --bl: calc(env(safe-area-inset-left, 0px) + 24px); --br: calc(env(safe-area-inset-right, 0px) + 24px); --bb: env(safe-area-inset-bottom, 0px); display: flex; flex-direction: column; font-size: 13px; }
+      html.boot-phone #boot .bt-corner { position: relative; inset: auto; flex: none; padding: calc(env(safe-area-inset-top, 0px) + 12px) var(--br) 0 var(--bl); font-size: 12px; }
+      html.boot-phone #boot .bt-body { position: relative; inset: auto; transform: none; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--br) 8px calc(var(--bl) + 6px); }
+      html.boot-phone #boot .bt-title { margin-top: 12px; font-size: min(27vh, 22vw); line-height: .86; transform-origin: left bottom; white-space: nowrap; text-shadow: 0 4px 0 rgba(0, 0, 0, .55); }
+      html.boot-phone #boot .bt-bar { position: relative; inset: auto; flex: none; height: auto; min-height: calc(60px + var(--bb)); margin-top: 6px; padding: 8px var(--br) calc(8px + var(--bb)) var(--bl); }
+      html.boot-phone #boot .bt-track { top: -6px; height: 6px; }
+      html.boot-phone #boot small { margin-bottom: 3px; font-size: 12px; }
+      html.boot-phone #boot.failed .bt-bar { min-height: 0; padding-top: 12px; padding-bottom: calc(12px + var(--bb)); gap: 10px; }
+      html.boot-phone #boot.failed .bt-title { font-size: min(18vh, 18vw); }
+      html.boot-phone #boot button { min-height: 44px; }
     </style>
   </head>
   <body>
@@ -69,6 +80,8 @@
         var tool = navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent) || w.__capture ||
           ['manual', 'capture', 'perf', 'standalone', 'alpha'].some(function (k) { return q.has(k); }) || q.get('hud') === '0';
         if (q.get('splash') === '0' || (tool && q.get('splash') !== '1')) { off(); return; }
+        var mob = (q.get('mobile') || '').toLowerCase(), ua = navigator.userAgent;
+        if (/^(1|true|on|yes|phone)$/.test(mob) || (!/^(0|false|off|no|play|desktop)$/.test(mob) && (/Android|Mobi|Silk|Kindle|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)))) document.documentElement.classList.add('boot-phone');
         var fail = function (why) {
           if (!el.isConnected || el.classList.contains('out')) return false;
           el.classList.add('failed'); el.setAttribute('role', 'alert');

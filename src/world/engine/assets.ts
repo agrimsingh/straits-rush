@@ -16,6 +16,8 @@ import { UploadQueue, collectObject, geometryBytes, textureBytes } from './asset
 import { decodeImage, extOf, ktxAdapter, limitAll, limitTexture, mimeOf } from './assets/textures';
 import { instanceModel, type InstanceOptions, type Placements } from './assets/instancing';
 import { dropParserBytes } from '../../perf/mem/loaders/idle';
+import { phoneAssets, type PhoneAssetHook } from './assets/phoneHook';
+import { isPhone } from '../../phone/mode';
 import type { StreamBudget } from './stream/budget';
 import type { AssetScope, AssetKind, AssetPipeline, AssetProgress, AssetRef, AssetStats, LoadOptions, TextureOptions } from './assets/types';
 
@@ -69,6 +71,7 @@ export class Assets implements AssetLoader, AssetPipeline {
   private warned = false;
   private fixedBudget = false;
   private downscale = false;
+  private phone: PhoneAssetHook | null = isPhone() ? phoneAssets.hook : null;
   materials?: MaterialService;
   anisotropy = 4;
   /** Longest texture edge for subsequent loads. Infinity (default) leaves textures untouched. */
@@ -87,6 +90,7 @@ export class Assets implements AssetLoader, AssetPipeline {
     if (cfg.quality) this.setQuality(cfg.quality);
     if (cfg.memoryBudgetMB) this.setMemoryBudget(cfg.memoryBudgetMB);
     if (cfg.upload === false) this.uploads.enabled = false;
+    this.phone?.attach(renderer);
   }
   get pending() { return this.jobs.size; }
 
@@ -371,6 +375,7 @@ export class Assets implements AssetLoader, AssetPipeline {
       seen.add(id); ps.push(this.uploads.texture(r, t, textureBytes(t)));
     }
     await Promise.all(ps);
+    this.phone?.uploaded(r, o.textures);
   }
   /** Precompile shaders so first use does not stall. */
   async compile(obj: THREE.Object3D, camera: THREE.Camera, scene?: THREE.Scene) {
@@ -378,7 +383,8 @@ export class Assets implements AssetLoader, AssetPipeline {
   }
 
   // ---------- decoding ----------
-  private ktx2(max: number) {
+  private ktx2(max: number, path?: string) {
+    if (this.phone) return this.phone.ktx(this.renderer, max, path);
     if (!this.ktx) {
       if (sharedKtx && sharedKtx.r === this.renderer) this.ktx = sharedKtx.loader;
       else {
@@ -391,6 +397,16 @@ export class Assets implements AssetLoader, AssetPipeline {
   }
 
   private async create(kind: Kind, path: string, job: Job): Promise<any> {
+    if (this.phone && !isExternal(path)) {
+      if (kind === 'texture') {
+        const t = this.phone.texture(this.renderer, path, job.opts, job.maxSize, (p) => this.bytes(p, job), this.io, this.anisotropy);
+        if (t) return t;
+        job.maxSize = this.phone.maxSize(path, job.maxSize);
+      } else {
+        if (kind === 'gltf') job.maxSize = this.phone.maxSize(path, job.maxSize);
+        path = this.phone.path(path);
+      }
+    }
     const buf = loadGuard.on && kind === 'binary' && /^(vehicles|roads)\//.test(assetKey(path)) ? await guardedRead(path, () => this.bytes(path, job)) : await this.bytes(path, job);
     switch (kind) {
       case 'binary': return buf;
@@ -425,7 +441,7 @@ export class Assets implements AssetLoader, AssetPipeline {
 
   private async makeGltf(buf: ArrayBuffer, path: string, job: Job): Promise<GLTF> {
     if (!meshoptWorkers && this.renderer && typeof Worker === 'function') { meshoptWorkers = true; MeshoptDecoder.useWorkers(2); }
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(this.ktx2(job.maxSize) as any);
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(this.ktx2(job.maxSize, path) as any);
     loader.setDRACOLoader((this.draco ??= new DRACOLoader().setDecoderPath(DRACO_GLTF_CONFIG)));
     const url = this.url(path), self = this;
     // External buffers and images go through the same transport, so they may live in packs.

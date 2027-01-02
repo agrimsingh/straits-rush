@@ -1,5 +1,7 @@
 /** Persistent player settings. Other modules read them from service 'uiSettings' and the 'ui:settings' event. */
 import type { QualityTier } from '../../core/quality';
+import { isPhone } from '../../phone/mode';
+import { phoneDefaults, trialAssisted } from '../../phone/touch/defaults';
 import { load, save, type KV } from './storage';
 
 export interface Settings {
@@ -65,6 +67,7 @@ export class SettingsStore {
       d[k] = k === 'volume' ? { ...d.volume, ...saved.volume } : saved[k];
     }
     this.value = d;
+    if (isPhone()) phoneDefaults(this, kv);
   }
   /** `key` may be dotted, e.g. 'volume.music'. */
   set(key: string, v: unknown) {
@@ -100,5 +103,5 @@ export class SettingsStore {
       for (const [k, v] of this.variants) { save(v.slot, out[k], this.kv); out[k] = v.kept; }
       save('settings', out, this.kv);
     } for (const f of [...this.subs]) f(key, this.value); }
-  get assisted() { return this.value.steerAssist || this.value.cruiseThrottle; }
+  get assisted() { if (isPhone()) return trialAssisted(this); return this.value.steerAssist || this.value.cruiseThrottle; }
 }

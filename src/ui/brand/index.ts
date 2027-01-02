@@ -3,6 +3,8 @@
  * Functions ending in Svg return markup strings; the others return fresh elements.
  */
 import './theme.css';
+import { phoneArt } from '../../phone/menus/art';
+import { isPhone } from '../../phone/mode';
 import { DEFAULTS, type Catalog, type TrackInfo } from '../core/catalog';
 import { esc, fitOutline, frag, h, outlinePath } from '../core/dom';
 import type { Ui } from '../core/types';
@@ -93,7 +95,7 @@ export function art(ui: Ui, kind: ArtKind, id: string, opts: ArtOpts = {}): HTML
     case 'racer': {
       const r = cat.racer(id);
       photo ??= r.portrait ?? null; color = opts.color ?? r.color; label = r.name;
-      draw = () => racerSvg(r, color, hero); find = () => renderUrl('racer', r.id);
+      draw = () => racerSvg(r, color, hero); find = () => { const u = renderUrl('racer', r.id); return u && !hero && isPhone() ? phoneArt(u) : u; };
       break;
     }
     case 'kart': {
@@ -187,6 +189,7 @@ function trackArt(ui: Ui, el: HTMLElement, id: string, hero: boolean, opts: ArtO
 
 /** Warm the cache so switching between courses is instant. */
 export function preloadCourses(ui: Ui, ids: string[], hero = false) {
+  if (isPhone()) return;
   void loadCourses(ui).then(() => {
     for (const id of ids) {
       const t = ui.catalog.track(id), c = t && coursePhotos(t, hero)[0];
@@ -224,7 +227,7 @@ export function livePreview(ui: Ui): LivePreview {
     dispose() { dead = true; stop(); },
   };
   function go(racerId: string | null, kartId: string) {
-    if (!hasModel(ui, racerId, kartId)) { el.classList.remove('is-live'); canvas?.remove(); return; }
+    if (isPhone() || !hasModel(ui, racerId, kartId)) { el.classList.remove('is-live'); canvas?.remove(); return; }
     if (!tt) {
       canvas = h('canvas.sr-live-canvas', { width: 840, height: 560 });
       tt = makeTurntable(ui, canvas);

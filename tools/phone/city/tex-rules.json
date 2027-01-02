@@ -1,0 +1,6 @@
+{"*facade-atlas_mask*": {"codec":"etc1s","kind":"linear","q":200,"noAlpha":true},
+ "*ground-detail*": {"codec":"etc1s","kind":"linear","q":180,"noAlpha":true},
+ "*facade-atlas.png": {"codec":"etc1s","q":220,"noAlpha":true},
+ "*trees-atlas*": {"codec":"etc1s","q":220},
+ "*light-*": {"codec":"etc1s","kind":"linear","q":200,"noAlpha":true,"max":2048},
+ "*ground-*-atlas*": {"codec":"etc1s","kind":"color","q":160,"noAlpha":true,"max":2048}}

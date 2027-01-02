@@ -1,8 +1,12 @@
 /** Generated asphalt grain, worn paint and tyre marks. */
+import { installPhoneGrit } from '../../phone/menus/grit';
+import { isPhone } from '../../phone/mode';
+
 function rng(s: number) { return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
 function canvas(w: number, h: number) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')!] as const; }
 
 export function installGrit(root: HTMLElement) {
+  if (isPhone()) { installPhoneGrit(root); return; }
   const r = rng(77);
   // asphalt
   const [a, g] = canvas(256, 256), im = g.createImageData(256, 256);
