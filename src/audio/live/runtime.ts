@@ -1,4 +1,6 @@
 /** Browser-side audio runtime: settings, unlock, loading, driver hosting, recording. */
+import { bootSave } from '../../perf/mem/boot/gate';
+import { LateMusicClock } from '../../perf/mem/boot/lateMusic';
 import type { AmbienceMap } from '../ambience/types';
 import type { AudioApi, AudioState, EmitterOpts, EnvInput, MusicOpts, PlayOpts } from '../api';
 import type { SoundBank, StingerId } from '../bank';
@@ -384,19 +386,23 @@ export class Runtime implements AudioApi {
     else this.useMusic(this.driver.music.enabled ? this.driver.music.id : null);
     if (this.frugal) this.driver.maxRivals = 3;
     const d = this.driver, sc = this.scene!;
-    this.late = 0; this.tracked = false;
+    this.late = 0; this.tracked = false; this.lateClock = null;
     if (isRoam(sc)) for (const c of Object.keys(this.bank.cues)) if (c.startsWith('step.')) this.loadCue(c, 2);
     if (sc.track !== 'menu' && !isRoam(sc) && sc.mode !== 'free') {
       // Long races fetch their closing music near the end; short or unknown ones after a delay.
       const laps = sc.laps ?? 0;
       // Progress events normally trigger this; timers are the backstop.
+      if (bootSave()) this.lateClock = new LateMusicClock(laps);
+      else {
       setTimeout(() => { if (this.driver === d && !this.tracked) this.warmLate(1); }, laps > 2 ? 90000 : laps === 2 ? 40000 : 15000);
       setTimeout(() => { if (this.driver === d && !this.tracked) this.warmLate(2); }, laps >= 2 ? 150000 : 30000);
+      }
     }
     this.warm();
   }
   private late = 0;
   private tracked = false;
+  private lateClock: LateMusicClock | null = null;
   private warmLate(stage: number) {
     if (stage <= this.late || !this.loader) return;
     this.late = stage;
@@ -435,6 +441,7 @@ export class Runtime implements AudioApi {
         else if (e.e === 'final') this.warmLate(2);
         else if (e.e === 'lap' && (e.v ?? 0) >= (this.scene.laps ?? 0) - 1) this.warmLate(1);
       }
+      if (this.lateClock && !this.tracked) { const due = this.lateClock.step(f.dt); if (due) this.warmLate(due); }
       for (const c of this.driver.step(f)) this.send(c);
       this.tendAmbience(f.dt);
     }

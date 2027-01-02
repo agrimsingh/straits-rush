@@ -52,6 +52,9 @@ export class AssetPack {
   private whole: ArrayBuffer | null;
   private batch: Waiter[] = [];
   readonly mode: Exclude<PackMode, 'auto'>;
+  private rest: ((p: AssetPack) => void) | null = null;
+  private parked = false;
+  private refill: Promise<void> | null = null;
 
   private constructor(readonly path: string, readonly toc: PackToc, private src: PackSource, whole: ArrayBuffer | null, mode: 'whole' | 'range', private verify: boolean) {
     this.whole = whole; this.mode = mode;
@@ -87,8 +90,18 @@ export class AssetPack {
   }
 
   /** Hold the whole file in memory until `unload()`. */
-  async preload() { this.whole ??= await this.src.read(); }
-  unload() { this.whole = null; }
+  async preload() { this.whole ??= await this.src.read(); this.parked = false; this.rest?.(this); }
+  unload() { this.whole = null; this.parked = false; }
+  /** `touch` hears of every use, so that an idle pack can be parked. */
+  watch(touch: (p: AssetPack) => void) { this.rest = touch; if (this.whole) touch(this); }
+  /** Let go of the held bytes. The next read fetches the file again. */
+  park() { if (this.whole) { this.whole = null; this.parked = true; } }
+  private async wake() {
+    if (this.parked && !this.whole) {
+      await (this.refill ??= this.src.read().then((b) => { if (this.parked) { this.whole = b; this.parked = false; } }).finally(() => { this.refill = null; }));
+    }
+    this.rest?.(this);
+  }
   get resident() { return this.whole?.byteLength ?? 0; }
   get meta() { return this.toc.meta ?? {}; }
   get size() { return this.entries.size; }
@@ -114,6 +127,7 @@ export class AssetPack {
   async read(name: string): Promise<ArrayBuffer> {
     const e = this.need(name);
     if (e.stored === 0 && e.codec === 0) return new ArrayBuffer(0);
+    if (this.parked) await this.wake(); else if (this.whole) this.rest?.(this);
     if (this.whole) return this.decode(e, this.whole.slice(e.offset, e.offset + e.stored));
     const stored = await new Promise<ArrayBuffer>((ok, fail) => {
       if (!this.batch.length) queueMicrotask(() => queueMicrotask(() => this.flush()));
@@ -126,6 +140,7 @@ export class AssetPack {
     const e = this.need(name);
     const n = Math.max(0, Math.min(length, e.size - offset));
     if (n === 0) return new ArrayBuffer(0);
+    if (this.parked) await this.wake(); else if (this.whole) this.rest?.(this);
     if (e.codec === 0 && !this.whole) return this.src.readRange(e.offset + offset, n);
     return (await this.read(name)).slice(offset, offset + n);
   }

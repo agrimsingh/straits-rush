@@ -62,8 +62,16 @@ export class SolidMotion {
     geo.setAttribute('cSkin', this.attr);
   }
 
+  private from: ((v0: number, n: number) => Float32Array) | null = null;
+  /** Reads each mesh's vertices from `from` in place of the whole array. */
+  source(from: (v0: number, n: number) => Float32Array) { this.from = from; this.src = new Float32Array(0); }
+  private weigh(m: number) {
+    const M = this.meshes[m]!;
+    return this.from ? skin(this.skel[m]!, this.from(M.v[0], M.v[1]), this.stride, { ...M, v: [0, M.v[1]] }, this.idx) : skin(this.skel[m]!, this.src, this.stride, M, this.idx);
+  }
+
   load(slot: number, m: number) {
-    const w = (this.skins[m] ??= skin(this.skel[m]!, this.src, this.stride, this.meshes[m]!, this.idx));
+    const w = (this.skins[m] ??= this.weigh(m));
     (this.attr.array as Float32Array).set(w, slot * this.maxV * 4);
     this.attr.addUpdateRange(slot * this.maxV * 4, w.length);
     this.attr.needsUpdate = true;

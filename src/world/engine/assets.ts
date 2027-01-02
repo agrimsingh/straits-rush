@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../perf/mem/loaders/ktx2';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -15,6 +15,7 @@ import { AssetCache, LoadQueue, Priority, abortError, type CacheEntry } from './
 import { UploadQueue, collectObject, geometryBytes, textureBytes } from './assets/upload';
 import { decodeImage, extOf, ktxAdapter, limitAll, limitTexture, mimeOf } from './assets/textures';
 import { instanceModel, type InstanceOptions, type Placements } from './assets/instancing';
+import { dropParserBytes } from '../../perf/mem/loaders/idle';
 import { phoneAssets, type PhoneAssetHook } from './assets/phoneHook';
 import { isPhone } from '../../phone/mode';
 import type { StreamBudget } from './stream/budget';
@@ -480,6 +481,7 @@ export class Assets implements AssetLoader, AssetPipeline {
       if (a.isCompressedTexture && t.mipmaps.length <= 1 && t.minFilter !== THREE.NearestFilter) t.minFilter = THREE.LinearFilter;
     }
     this.owned.set(g, o);
+    if (this.renderer && !this.direct) dropParserBytes(g);
     return g;
   }
 

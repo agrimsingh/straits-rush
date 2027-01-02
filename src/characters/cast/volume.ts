@@ -2,6 +2,8 @@
  * Closed 3D bodies for the nearest relief spectators. The r2 crowd renderer owns who stands where and what they do;
  * this layer draws the closest of them as solid meshes baked by tools/characters/cast/bake_volume.py.
  */
+import { PackedVolume } from '../../perf/mem/crowds/compact';
+import { crowdSave, freeArray } from '../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { assetIO } from '../../core/assets-io';
 import type { WorldContext } from '../../core/world-types';
@@ -63,6 +65,7 @@ export class Volumes {
   private geo = new THREE.BufferGeometry();
   private mat: THREE.MeshStandardMaterial;
   private src: Float32Array;
+  private packed: PackedVolume | null = null;
   private idx: Uint16Array;
   private vb: THREE.InterleavedBuffer;
   private ib: THREE.BufferAttribute;
@@ -115,6 +118,11 @@ export class Volumes {
         s.fragmentShader = inject(f, 'aomap_fragment', FPOST);
       },
     });
+    if (crowdSave() && (this.packed = PackedVolume.of(G.src, man.size))) {
+      const P = this.packed;
+      this.anim?.source((v0, n) => { const out = new Float32Array(n * STRIDE); P.copy(out, 0, v0, n); return out; });
+      freeArray(G.src, 'volume'); this.src = G.src = new Float32Array(0);
+    }
     this.zones = shared.tZoneA.value as THREE.Vector4[];
     if (!hero && leanOn) this.lights = lightBodies(this.mat, most);
     const m = (this.mesh = new THREE.Mesh(this.geo, this.mat));
@@ -145,7 +153,8 @@ export class Volumes {
     const data = this.vb.array as Float32Array;
     for (let k = 0; k < 2; k++) {
       const M = this.man.meshes[this.first[fig]! + k]!, slot = pair * 2 + k, o = slot * this.maxV * STRIDE;
-      data.set(this.src.subarray(M.v[0] * STRIDE, (M.v[0] + M.v[1]) * STRIDE), o);
+      if (this.packed) this.packed.copy(data, o, M.v[0], M.v[1]);
+      else data.set(this.src.subarray(M.v[0] * STRIDE, (M.v[0] + M.v[1]) * STRIDE), o);
       for (let i = 0; i < M.v[1]; i++) data[o + i * STRIDE + 10] = slot;
       this.cache?.map(pair, M.v[0], M.v[1], data, o, STRIDE, 8);
       this.vb.addUpdateRange(o, M.v[1] * STRIDE);

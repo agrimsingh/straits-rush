@@ -9,6 +9,8 @@ import type { BuildingIndex } from '../api';
 import { bbox, distToRing, pointInPoly } from '../core/geom';
 import type { BuildingMaterials } from '../render/material';
 import type { HeroSign } from './api';
+import { fitAtlas, standIn } from '../../../perf/mem/buildings/atlasfit';
+import { parkSolo, shedHero } from '../../../perf/mem/buildings/hero';
 import { loadAtlas } from './atlas';
 import type { AtlasTextures } from './atlas';
 import { extraTable } from './finish-extra';
@@ -526,7 +528,7 @@ export class HeroRuntime {
           if (w.fresh && s.cap[q] > s.size[q]) { (L.geo.index!.array as Uint32Array).fill(0, s.at[q] + s.size[q], s.at[q] + s.cap[q]); touch(L.geo.index!, s.at[q] + s.size[q], s.cap[q] - s.size[q]); }
           L.geo.setDrawRange(0, S.used[q]);
         }
-        b.members.set(m, w.slot); m.batch = b; m.group.removeFromParent(); this.toggle(m, true);
+        b.members.set(m, w.slot); m.batch = b; m.group.removeFromParent(); parkSolo(m); this.toggle(m, true);
         if (w.fresh) { box.union(bounds(it)); for (const g of geos) box.getBoundingSphere(g.boundingSphere!); }
         return true;
       },
@@ -535,7 +537,7 @@ export class HeroRuntime {
       const m = J.lods[i];
       // members may have changed while the merge ran
       if (it.lods[l] !== m) { this.hide(b, i); S.release(i); return; }
-      b.members.set(m, i); m.batch = b; m.group.removeFromParent();
+      b.members.set(m, i); m.batch = b; m.group.removeFromParent(); parkSolo(m);
       if (it.shown !== l) this.toggle(m, false);
     });
     this.root.add(group); this.stats.batches++;
@@ -680,19 +682,20 @@ export class HeroRuntime {
   }
 
   /** Coarser LODs take smaller copies of the atlas. */
-  private async atlasFor(it: Item, l: number) {
+  private async atlasFor(it: Item, l: number, d?: Decoded) {
     if (!it.e.atlas) return null;
     const max = [512, 2048, 4096, 4096][this.o.level ?? 1] ?? 2048, size = l === 0 ? max : l === 1 ? Math.min(max, 1024) : 512;
-    const all = (it.atlases ??= new Map()); let a = all.get(size);
-    if (!a) { const q: { p: Promise<AtlasTextures | null>; n: number; t?: AtlasTextures | null } = (a = { n: 0, p: loadAtlas(it.e.atlas, this.o.renderer ?? null, size, this.blank, !this.o.baking && leanAtlas(this.o.level ?? 1, l)).then((t) => (q.t = t), (e) => { this.fail(`${it.e.id} atlas`, e); return null; }) }); all.set(size, q); }
+    const fit = fitAtlas(it.e, this.o.baking ? undefined : d, l, size), key = fit ? size + fit.bits / 8 : size;
+    const all = (it.atlases ??= new Map()); let a = all.get(key);
+    if (!a) { const q: { p: Promise<AtlasTextures | null>; n: number; t?: AtlasTextures | null } = (a = { n: 0, p: loadAtlas(fit?.maps ?? it.e.atlas, this.o.renderer ?? null, size, fit ? standIn() : this.blank, !this.o.baking && leanAtlas(this.o.level ?? 1, l)).then((t) => (q.t = t), (e) => { this.fail(`${it.e.id} atlas`, e); return null; }) }); all.set(key, q); }
     const held = a; held.n++;
     const t = await held.p;
-    return { t, dispose: () => { if (--held.n === 0) { all.delete(size); t?.dispose(); } } };
+    return { t, dispose: () => { if (--held.n === 0) { all.delete(key); t?.dispose(); } } };
   }
 
   private async build(it: Item, l: number, d: Decoded): Promise<Loaded> {
     // most LOD2s of atlased heroes sample nothing from the atlas
-    const atlas = l > 0 && it.e.atlas && atlasUnused(it.e, d) ? null : await this.atlasFor(it, l);
+    const atlas = l > 0 && it.e.atlas && atlasUnused(it.e, d) ? null : await this.atlasFor(it, l, d);
     const im = d.relief ? shrinkRelief(await decodePixels(d.relief), RELIEF_PX[Math.min(2, Math.max(1, l))] * this.reliefScale()) : null;
     const t = this.cutter(it), idx = this.cut(d.idx, d.pos, d.origin, t), clear = this.cut(d.clear, d.pos, d.origin, t);
     const o = new THREE.Vector3().fromArray(d.origin);
@@ -720,6 +723,7 @@ export class HeroRuntime {
     }
     await this.bm.ready;
     const list = d.header.signs.filter((s) => !t || !t(...s.quad[0]));
+    shedHero(d, group, U, l > 0 && !atlas?.t && !fin && !glaze && !rig, !!fin || this.o.baking === true || this.o.fixedLod !== undefined);
     return { group, tris: (idx.length + clear.length) / 3, bytes, signs: list, src: l > 0 && !atlas?.t && !fin && !glaze && !rig ? { d, idx, clear, relief: im, ground: it.e.ground, top: it.e.max[1] } : undefined,
       dispose: () => { group.removeFromParent(); for (const x of trash) x.dispose(); } };
   }

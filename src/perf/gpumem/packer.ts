@@ -3,8 +3,13 @@ import * as THREE from 'three';
 import { canRelease, releaseCopy } from '../../core/releaseCopy';
 import type { Encoded, Source } from './encode';
 import { ruleFor } from './rules';
-import type { Rule } from './rules';
 import { Pacer, packedFormat, stage } from './pace';
+import { forgetSaved, intact, releaseLevels, shedImage } from '../mem/gputex/copies';
+import { gpuTexOn } from '../mem/gputex/on';
+import { canReadBack, readBack } from '../mem/gputex/readback';
+import { fixedForGood, hasCodec, setCodecs, withExtra } from '../mem/gputex/rules';
+import type { LeanRule } from '../mem/gputex/rules';
+import { heldAway, isArray, onCpu, ownLevels, parked, readable } from '../mem/gputex/source';
 
 const MIN_TEXELS = 512 * 512, IDLE_MS = 5000, MAX_WORKERS = 2;
 
@@ -88,12 +93,12 @@ const FIELDS = ['isCompressedTexture', 'isCompressedArrayTexture', 'isDataTextur
 export function packInPlace(t: any, e: Encoded, onRepaint: () => void, staged?: THREE.Texture | null, adopt?: () => void, drop = false) {
   const home = t.source, image = home.data;
   const was = FIELDS.map((k) => [k, Object.prototype.hasOwnProperty.call(t, k), t[k]] as const);
-  const arr = !!t.isDataArrayTexture;
+  const arr = !!t.isDataArrayTexture || !!t.isCompressedArrayTexture;
   const bump = () => { t.version++; t.source.needsUpdate = true; };
   let on = false;
-  const unpack = (force = false) => {
+  const unpack = (force = false, freed = false) => {
     if (!on || (drop && !force)) return; on = false;
-    t.dispose();
+    if (!freed) t.dispose();
     if (t.source !== home) { if (t.source.data !== image && image?.data) home.data = t.source.data; t.source = home; }
     for (const [k, own, v] of was) { if (own) t[k] = v; else delete t[k]; }
     delete t.needsUpdate; bump();
@@ -107,9 +112,9 @@ export function packInPlace(t: any, e: Encoded, onRepaint: () => void, staged?: 
     // whoever repaints the original gets it back
     if (!drop) Object.defineProperty(t, 'needsUpdate', { configurable: true, set(v: boolean) { if (v) { unpack(); onRepaint(); } } });
     if (staged) { t.source = staged.source; t.version++; adopt?.(); staged.dispose(); staged = null; } else bump();
-    if (drop) t.image.data = null;
+    if (drop) { if (heldAway(t.image) || t.image.data) t.image.data = null; if (gpuTexOn()) forgetSaved(was); }
   };
-  return { pack, unpack };
+  return { pack, unpack, packed: () => on };
 }
 
 export interface GpuMemService { stats(): TexturePacker['stats']; notes: PackNote[]; scan(): Promise<void>; show(packed: boolean): void }
@@ -136,10 +141,13 @@ export class TexturePacker {
 
   private pacer: Pacer;
   private proven = new Set<string>();
+  private lean = gpuTexOn();
+  private reads = false;
 
   /** `loading` tells when a loading screen hides the work. */
-  constructor(private r: THREE.WebGLRenderer, private scene: THREE.Object3D, private rule: (key: string, mat: string, t: THREE.Texture) => Rule | null = ruleFor, loading: () => boolean = () => false) {
+  constructor(private r: THREE.WebGLRenderer, private scene: THREE.Object3D, private rule: (key: string, mat: string, t: THREE.Texture) => LeanRule | null = withExtra(ruleFor), loading: () => boolean = () => false) {
     this.pacer = new Pacer(loading);
+    if (this.lean) { setCodecs(r); this.reads = canReadBack(r); }
   }
 
   private handle(t: THREE.Texture): WebGLTexture | undefined { return (this.r.properties.get(t) as any).__webglTexture; }
@@ -171,9 +179,14 @@ export class TexturePacker {
       const old = this.entries.get(t) ?? this.entries.get(t.source);
       if (old && (!old.again || performance.now() < old.again)) return;
       const own = !t.generateMipmaps && t.mipmaps?.length > 1 && !t.isCompressedTexture;
-      if (!own && !eligible(t)) { this.seen.add(t); return; }
-      if (!this.handle(t)) return;
+      if (this.reads && heldAway(t.image)) { if (!this.far(t, key, m, old)) this.seen.add(t); return; }
+      if (!own && !eligible(t)) { if (!this.lean || !this.far(t, key, m, old)) this.seen.add(t); return; }
+      if (own && this.reads && !onCpu(t)) { if (!this.far(t, key, m, old)) this.seen.add(t); return; }
+      const cold = !this.handle(t);
+      if (cold && !this.lean) return;
       const mat = m.name || m.type, rule = this.rule(key, mat, t);
+      // Fixed pixels are packed before their first upload, so the raw copy never reaches the GPU.
+      if (cold && !(rule?.early && t.image.data && !t.onUpdate && t.version > 0)) return;
       if (!rule || (own && !(rule.chain && eligible(t, true)))) { this.seen.add(t); return; }
       this.start(t, key, mat, rule, old ? old.tries + 1 : 0);
     };
@@ -204,45 +217,78 @@ export class TexturePacker {
     for (const [t, k, m] of pick.values()) take(t, k, m);
   }
 
+  /** Take a texture whose pixels are only on the GPU. False when it is of no interest. */
+  private far(t: any, key: string, m: any, old?: Entry): boolean {
+    if (!this.reads || !t.image || t.isRenderTargetTexture || (t.isCompressedTexture && t.format !== THREE.RGBAFormat)) return false;
+    const mat = m.name || m.type, rule = this.rule(key, mat, t);
+    if (!rule || onCpu(t) || !(heldAway(t.image) || fixedForGood(rule))) return false;
+    const H = this.handle(t);
+    if (!H) return !!rule.gpu;
+    if (!readable(t, !!rule.chain)) return false;
+    this.start(t, key, mat, rule, old ? old.tries + 1 : 0, true);
+    return true;
+  }
+
   idle(): Promise<void> { return this.stats.pending ? new Promise((r) => this.waiters.push(r)) : Promise.resolve(); }
 
-  private start(t: any, key: string, mat: string, rule: Rule, tries: number) {
-    const { width: w, height: h } = t.image, layers = t.isDataArrayTexture ? t.image.depth : 1, raw = (w * h * layers * 16) / 3, version = t.version;
+  private start(t: any, key: string, mat: string, rule: LeanRule, tries: number, far = false) {
+    const { width: w, height: h } = t.image, layers = isArray(t) ? t.image.depth : 1, raw = (w * h * layers * 16) / 3, version = t.version;
     const note: PackNote = { key, mat, size: `${w}x${h}${layers > 1 ? 'x' + layers : ''}`, mb: +(raw / 1048576).toFixed(1), saved: 0, db: 0, state: 'queued' };
     const e: Entry = { t, note, packed: false, again: 0, tries, pack() {}, unpack() {} };
     const retry = () => { if (tries < REPACKS) e.again = performance.now() + SETTLE_MS * (1 + tries); };
     const home = t.source, image = home.data;
     this.entries.set(home, e); this.entries.set(t, e); this.notes.push(note);
     this.all = this.all.filter((w) => w.deref()); this.all.push(new WeakRef(e));
-    const same = () => !this.off && t.version === version && !!this.handle(t);
+    let cold = this.lean && !this.handle(t), gone = false;
+    const left = () => { gone = true; };
+    if (cold) t.addEventListener('dispose', left);
+    const live = () => !!this.handle(t) || (cold && !gone);
+    const same = () => !this.off && t.version === version && live();
     this.stats.pending++;
     this.queue.push(async () => {
       try {
         if (this.off) { note.state = 'gone'; return; }
-        const got = await source(t, this.pacer);
+        if (this.lean && !far && this.reads && ((rule.shed && parked(image)) || heldAway(image))) far = true;
+        if (this.lean && !far && !intact(t.image, w, h)) { if (!this.reads || !this.handle(t) || !fixedForGood(rule)) { note.state = 'gone'; return; } far = true; }
+        let got: Awaited<ReturnType<typeof source>>;
+        if (far) {
+          const H = this.handle(t), px = H && await readBack(this.r, H, w, h, layers, isArray(t), ownLevels(t) || 1, this.pacer, () => same() && this.handle(t) === H);
+          if (!px) { note.state = 'unread'; retry(); return; }
+          got = { px: px[0], chain: px.length > 1 ? px.slice(1) : undefined };
+        } else if (this.lean) {
+          try { got = await source(t, this.pacer); } catch (err) { if (intact(image, w, h)) throw err; note.state = 'gone'; retry(); return; }
+        } else got = await source(t, this.pacer);
         await this.pacer.ready();
-        const res = await this.pool.run({ ...got, w, h, layers, srgb: THREE.ColorManagement.getTransfer(t.colorSpace) === THREE.SRGBTransfer, minDb: rule.minDb, mask: rule.mask, opaque: rule.opaque });
+        const res = await this.pool.run({ ...got, w, h, layers, srgb: THREE.ColorManagement.getTransfer(t.colorSpace) === THREE.SRGBTransfer, minDb: rule.minDb, mask: rule.mask, opaque: rule.opaque, codec: rule.codec, orBc7: this.lean && hasCodec('bc7') });
         note.db = +res.db.toFixed(1);
         if (this.off) { note.state = 'gone'; return; }
-        if (!res.mips.length || t.version !== version || !this.handle(t)) { note.state = res.mips.length ? 'changed' : 'rejected'; this.stats.rejected++; if (res.mips.length) retry(); return; }
+        if (!res.mips.length || t.version !== version || !live()) { note.state = res.mips.length ? 'changed' : 'rejected'; this.stats.rejected++; if (res.mips.length) retry(); return; }
         const saved = (raw - res.mips.reduce((a, m) => a + m.data.byteLength, 0)) / 1048576;
         // one checked upload per kind of texture catches a format or path this GPU refuses
-        const kind = `${t.isDataArrayTexture ? 'a' : '2'}${res.alpha ? '3' : '1'}${t.colorSpace}${t.image.data ? 'd' : 'i'}`, check = !this.proven.has(kind);
+        const kind = `${isArray(t) ? 'a' : '2'}${res.codec ?? (res.alpha ? '3' : '1')}${t.colorSpace}${far || t.image.data ? 'd' : 'i'}`, check = !this.proven.has(kind);
         const staged = await stage(this.r, t, res, this.pacer, same, check);
         if (staged) this.proven.add(kind);
         await this.pacer.ready();
         if (!staged || !same()) { staged?.dispose(); note.state = this.off ? 'gone' : 'changed'; if (!this.off) { this.stats.rejected++; retry(); } return; }
-        const final = (!!rule.drop || !!rule.final) && !!t.image.data && canRelease();
-        const drop = (!!rule.drop || final) && !!t.image.data;
+        // With no original left there is no way back, so the compressed levels stay unless copies may go.
+        const shed = this.lean && !!rule.shed && !('data' in image) && canRelease();
+        const lost = shed || (this.lean && !intact(image, w, h));
+        if (lost && !fixedForGood(rule)) { staged.dispose(); note.state = 'rejected'; this.stats.rejected++; return; }
+        const data = !lost && (heldAway(t.image) || !!t.image.data);
+        const final = lost ? canRelease() : (!!rule.drop || !!rule.final) && data && canRelease();
+        const drop = lost || ((!!rule.drop || final) && data);
         const io = packInPlace(t, res, () => { e.packed = false; retry(); note.state = 'repainted'; this.stats.restored++; this.stats.savedMB -= saved; }, staged, () => this.r.initTexture(t), drop);
+        if (cold) { t.removeEventListener('dispose', left); cold = false; }
         try { this.pacer.run(() => io.pack()); } catch (err) { io.unpack(true); staged.dispose(); throw err; }
-        if (drop) this.stats.freedMB += (w * h * layers * 4) / 1048576;
+        if (drop && !lost) this.stats.freedMB += (w * h * layers * 4) / 1048576;
         if (final) releaseCopy(t, 'packed atlases');
+        if (shed && shedImage(image)) this.stats.freedMB += (w * h * 4) / 1048576;
+        if (this.lean && !drop && key !== 'rpAtlas') releaseLevels(t, home, () => { if (!e.packed || !io.packed()) return; io.unpack(false, true); e.packed = false; e.again = 1; note.state = 'freed'; this.stats.savedMB -= saved; });
         e.pack = io.pack; e.unpack = io.unpack; e.packed = true;
-        note.saved = +saved.toFixed(1); note.state = res.alpha ? 'bc3' : 'bc1';
+        note.saved = +saved.toFixed(1); note.state = res.codec ?? (res.alpha ? 'bc3' : 'bc1');
         this.stats.packed++; this.stats.savedMB += saved;
       } catch (err) { note.state = 'failed ' + String(err); this.stats.failed++; }
-      finally { this.spent(); if (--this.stats.pending === 0) for (const f of this.waiters.splice(0)) f(); }
+      finally { if (cold) t.removeEventListener('dispose', left); this.spent(); if (--this.stats.pending === 0) for (const f of this.waiters.splice(0)) f(); }
     });
     this.pump();
   }

@@ -1,5 +1,6 @@
 // Assembles the untessellated surface model: convex pieces with a priority per owner.
 // The visible surface at any point is the highest-priority piece covering it.
+import { evict, lean, onIdle } from '../../../perf/mem/workers/lean';
 import type { City } from '../kit/city';
 import { cumulative, frames, hash, hashStr, inRing, lerp } from '../kit/geom';
 import { KERB_HEIGHT, type Rect, type RoadEdge, type WalkEdge } from '../kit/types';
@@ -101,6 +102,14 @@ export class Model {
       l.push({ s: f.at.s, sg: f.at.lat >= 0 ? 1 : -1, out: Math.abs(f.at.lat) - e.width / 2, half: k === 'busStop' ? 6 : 3.5 });
     }
     for (const w of d.walks) if (w.owner === 'surface' && w.pts.length >= 6) this.walkIx.add(box3(w.pts), w.id, w.width);
+    onIdle(() => this.release());
+  }
+
+  /** Drop everything that is generated again on demand. */
+  private release() {
+    for (const m of [this.siteRoad, this.roadSrc, this.vergeSrc, this.siteSrc, this.faceSrc, this.walkSrc, this.cells, this.levels, this.asph]) m.clear();
+    this.lastKey = this.asphKey = NaN; this.last = this.asphLast = EMPTY;
+    this.verges.cache.length = 0; this.net.strips.length = 0;
   }
 
   // ---------- faces of the road graph
@@ -574,8 +583,8 @@ export class Model {
 
   /** Drop generated pieces (profiles stay cached). */
   trim() {
-    if (this.roadSrc.size + this.siteSrc.size + this.siteRoad.size < 900) return;
-    for (const m of [this.siteRoad, this.roadSrc, this.vergeSrc, this.siteSrc, this.faceSrc, this.walkSrc]) m.clear();
+    if (this.roadSrc.size + this.siteSrc.size + this.siteRoad.size < lean.surface.sources) return;
+    for (const m of [this.siteRoad, this.roadSrc, this.vergeSrc, this.siteSrc, this.faceSrc, this.walkSrc]) evict(m);
   }
 
   /** The pieces `at` can find in rect r, topmost first. */
@@ -606,7 +615,7 @@ export class Model {
     const key = (i + 4096) * 8192 + j + 4096;
     if (key === this.lastKey) return this.last;
     let c = this.cells.get(key);
-    if (!c) { if (this.cells.size > 24000) this.cells.clear(); this.loadBlock(Math.floor(i / 4), Math.floor(j / 4)); this.trim(); c = this.cells.get(key)!; }
+    if (!c) { if (this.cells.size > lean.surface.cells) evict(this.cells, 16); this.loadBlock(Math.floor(i / 4), Math.floor(j / 4)); this.trim(); c = this.cells.get(key)!; }
     this.lastKey = key;
     return (this.last = c);
   }
@@ -644,7 +653,7 @@ export class Model {
     if (!c) {
       const r = { minX: i * 32, minZ: j * 32, maxX: i * 32 + 32, maxZ: j * 32 + 32 };
       c = this.sources(r).flatMap((s) => s.pieces.filter((p) => hit(p.b, r))).sort((a, b) => b.prio - a.prio || b.grp - a.grp);
-      if (this.levels.size > 600) this.levels.clear();
+      if (this.levels.size > lean.surface.levels) evict(this.levels);
       this.levels.set(key, c); this.trim();
     }
     for (const p of c) if (x >= p.b.minX && x <= p.b.maxX && z >= p.b.minZ && z <= p.b.maxZ && Math.abs(p.y - y) < 2 && inside(p.r, x, z, 1e-6)) return p;
@@ -660,7 +669,7 @@ export class Model {
     let c = this.asphLast;
     if (key !== this.asphKey) {
       let got = this.asph.get(key);
-      if (!got) { if (this.asph.size > 60000) this.asph.clear(); this.loadAsphalt(Math.floor(i / 8), Math.floor(j / 8)); this.trim(); got = this.asph.get(key)!; }
+      if (!got) { if (this.asph.size > lean.surface.asphalt) evict(this.asph, 64); this.loadAsphalt(Math.floor(i / 8), Math.floor(j / 8)); this.trim(); got = this.asph.get(key)!; }
       this.asphKey = key; this.asphLast = c = got;
     }
     for (let k = 0; k < c.length; k++) {

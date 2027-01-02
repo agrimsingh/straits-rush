@@ -6,7 +6,7 @@
  */
 import { BufferAttribute, DataTexture, DynamicDrawUsage, FloatType, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute, Mesh, NearestFilter, RGBAFormat, Vector4 } from 'three';
 import type { CompressedTexture, IUniform, Light, MeshStandardMaterial, Object3D, Texture, WebGLRenderer } from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
 import { assetIO, isNotFound } from '../../../core/assets-io';
 import { vegEnv } from '../core/env';
 import { BIG_LAYER } from '../runtime/grade';

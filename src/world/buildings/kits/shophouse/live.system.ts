@@ -8,6 +8,8 @@ import { plant } from '../../../vegetation/api';
 import type { VegHandle } from '../../../vegetation/api';
 import type { MeshData } from '../../core/sink';
 import type { BuildingMaterials, TileMesh } from '../../render/material';
+import { freeCanvas } from '../../../../perf/mem/buildings/shed';
+import { keepCardVertices } from '../../../../perf/mem/buildings/tile';
 import { leanArray, leanTextures } from '../../render/texpack';
 import { getBuildingsRuntime } from '../../runtime';
 import { LAYERS, ROOM_ASSET, ROOM_SHAPE, SHEET_COLS, readCarriers } from './interiors';
@@ -105,6 +107,7 @@ async function loadRooms(size: number, lean?: THREE.WebGLRenderer): Promise<THRE
     // rows run bottom up
     for (let y = 0; y < size; y++) { const s = (oy + size - 1 - y) * W + ox; out.set(src.subarray(s, s + size), (l * size + y) * size); }
   }
+  freeCanvas(cv);
   if (lean) {
     // the worker takes the pixels, so a failure decodes again
     try { const c = await leanArray(new Uint8Array(out.buffer), size, LAYERS.length, lean); if (c) { c.anisotropy = 4; return c; } }
@@ -234,7 +237,8 @@ export default (): GameSystem => {
         // owners are read before the tile hides any open frontage
         const own = owners(d), co = cards.map((c) => own(c.v)), so = sown.map((s) => own(s.v));
         const t = make.call(rt.mats, d, shadows, mode, defer);
-        const l = furnishTile(t, d, cards, sown, co, so, mode ?? (() => 'closed'));
+        const [src, own2] = keepCardVertices(d, cards);
+        const l = furnishTile(t, src, own2, sown, co, so, mode ?? (() => 'closed'));
         const drop = l.drop; l.drop = () => { live.delete(l); drop(); };
         const end = t.dispose; t.dispose = () => { live.delete(l); end(); };
         live.add(l);

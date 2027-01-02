@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { assetIO } from '../../../../core/assets-io';
+import { earlyAtlas } from '../../../../perf/mem/dressing/atlas';
 import type { RaceSession, WorldContext } from '../../../../core/world-types';
 import { addLights, env, type LocalLightDesc } from '../../../../render/lighting/shared';
 import type { CrowdSpot, CrowdsService } from '../../../crowds/api';
@@ -90,15 +91,15 @@ export async function buildStreet(ctx: WorldContext, race: RaceSession, S: Share
   const t0 = performance.now(), T = LOOKS[name] ?? LOOKS.one;
   const [rc, ra] = await Promise.all([assetIO.tryRead(DIR + 'tiles.webp'), assetIO.tryRead(DIR + 'alpha.webp')]);
   if (!rc || !ra) return null;
-  const [C, A] = await Promise.all([bitmap(rc), bitmap(ra)]);
-  const tiles = layers(C, A); C.close(); A.close();
+  let tiles = (await earlyAtlas(ctx, 'bTiles', 'bayfront-photo', { kind: 'grid', files: [rc, ra], cols: COLS, layers: LAYERS }, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; }))?.tex;
+  if (!tiles) { const [C, A] = await Promise.all([bitmap(rc), bitmap(ra)]); tiles = layers(C, A); C.close(); A.close(); }
   const roads = ctx.world.services.get('roads') as Roads | undefined;
   const feats = roads?.features(['bollard', 'cabinet', 'sign', 'guardRail', 'erp', 'bikeParking'], { minX: 700, minZ: -320, maxX: 900, maxZ: 70 }) ?? [];
   const hook = await hooks.get?.(ctx, race);
   const st = new Street(S.plan, T.look, feats), t1 = performance.now();
   hook?.shape(st);
 
-  const undo: (() => void)[] = [() => tiles.dispose()];
+  const undo: (() => void)[] = [() => tiles!.dispose()];
   const { m, u } = makeMaterial(tiles); undo.push(() => m.dispose());
   u.bK.value.y = T.gain; u.bT.value.set(T.leaf, T.sat, T.emit, 1);
   const root = new THREE.Group(); root.name = OWNER; root.userData.perfLayer = 'roads';

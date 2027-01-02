@@ -1,3 +1,5 @@
+import { lean } from '../../../perf/mem/workers/lean';
+import { SegGrid } from '../../../perf/mem/workers/segGrid';
 import type { City } from '../kit/city';
 import { footwayAt, verge } from '../kit/footway';
 import { bbox, frameAt, Grid, hash, inPoly, offX, offZ, segDist, signedArea } from '../kit/geom';
@@ -161,8 +163,8 @@ function clifford(S: Site) {
 interface WSeg { ax: number; az: number; bx: number; bz: number; hw: number; road: boolean }
 function obstacles(city: City) {
   return city.memo('ground.obstacles', () => {
-    const g = new Grid<WSeg>(16);
-    const add = (ax: number, az: number, bx: number, bz: number, hw: number, road = false) => g.insert({ minX: Math.min(ax, bx) - hw, minZ: Math.min(az, bz) - hw, maxX: Math.max(ax, bx) + hw, maxZ: Math.max(az, bz) + hw }, { ax, az, bx, bz, hw, road });
+    const packed = lean.on ? new SegGrid(16) : null, g = new Grid<WSeg>(16);
+    const add = packed ? (ax: number, az: number, bx: number, bz: number, hw: number, road = false) => packed.add(ax, az, bx, bz, hw, road) : (ax: number, az: number, bx: number, bz: number, hw: number, road = false) => g.insert({ minX: Math.min(ax, bx) - hw, minZ: Math.min(az, bz) - hw, maxX: Math.max(ax, bx) + hw, maxZ: Math.max(az, bz) + hw }, { ax, az, bx, bz, hw, road });
     for (const w of city.data.walks) {
       if (w.owner === 'none' || (w.grade === 'elevated' && w.pts[1] > city.ground(w.pts[0], w.pts[2]) + 4)) continue;
       for (let i = 0; i + 5 < w.pts.length; i += 3) add(w.pts[i], w.pts[i + 2], w.pts[i + 3], w.pts[i + 5], Math.min(w.width || 2, 4) / 2 + 0.8);
@@ -172,7 +174,7 @@ function obstacles(city: City) {
       for (let i = 0; i + 5 < e.pts.length; i += 3) add(e.pts[i], e.pts[i + 2], e.pts[i + 3], e.pts[i + 5], e.width / 2 + Math.max(e.walkL, e.walkR) + 1.5, true);
     }
     for (const f of city.data.features) if (/^(lamp|bench|bin|busStop|mrtEntrance|lift|cabinet|lifeRing|hydrant|bikeParking|taxiStand|tree)$/.test(f.kind)) add(f.x, f.z, f.x, f.z, f.kind === 'mrtEntrance' || f.kind === 'busStop' ? 8 : 1.2);
-    return g;
+    return packed ? packed.seal() : g;
   });
 }
 function open(S: Site, x: number, z: number, r: number, roadside = false) {

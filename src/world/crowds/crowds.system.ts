@@ -1,4 +1,5 @@
 import type { GameSystem } from '../../core/world-types';
+import { startNear } from '../../perf/mem/crowds/near';
 import { bootCrowds, type CrowdBoot } from './sim/boot';
 import { startPlaces, type PlacesRuntime } from './places/runtime';
 
@@ -16,7 +17,7 @@ export default (): GameSystem => {
       // After every system's onRaceEnd, so each layer can still undo its own hook.
       off = ctx.events.on('race:unloaded', () => b.host.sim.fans.clearHooks());
     },
-    onRaceStart(r) { b.host.raceStart(r); return b.prepare(r); },
+    onRaceStart(r) { b.host.raceStart(r); startNear(b.host.ctx); return b.prepare(r); },
     onRaceEnd() { b?.host.raceEnd(); },
     onCity(on, ctx) { if (b && !ctx.race) b.city(on); },
     update(f) { x.update?.(f); b.update(f); },

@@ -5,6 +5,9 @@
 import { wrap } from '../../../core/wrap';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import type { WorldContext } from '../../../core/world-types';
+import { earlyAtlas } from '../../../perf/mem/dressing/atlas';
+import { TreeBatch } from '../../../perf/mem/dressing/trees';
 import { budgetTier } from '../../../perf/budgets';
 import { Tone, type PostLike } from '../../../render/lighting/photo/shade/tone';
 import type { RaceSession } from '../../../core/world-types';
@@ -25,7 +28,7 @@ import { grow, sprays, type Form, type Grown } from './grow';
 import { flyer, raffles, type Grounds, type Plan, type Plant, type Site } from './layout';
 import { baker, irradiance, type Lamp } from './light';
 import { LOOKS, materials, type Look } from './material';
-import { Mesh, ST, clamp, norm, sub, type V } from './mesh';
+import { Mesh, ST, meshPool, clamp, norm, sub, type V } from './mesh';
 
 export interface Replanted { dispose(): void }
 
@@ -39,11 +42,15 @@ type Slot = keyof typeof ATLAS;
 interface Roads { surfaceAt?(x: number, z: number, y?: number): { y: number; kind: string } | null; featuresNear?(x: number, z: number, r: number, kind?: string): unknown[] }
 interface Tex { map: THREE.DataTexture; man: AtlasManifest; bytes: number }
 
-async function texture(id: string, max: number): Promise<Tex> {
+async function texture(id: string, max: number, ctx?: WorldContext): Promise<Tex> {
   const base = `vegetation/atlas/${id}`;
   const [man, buf] = await Promise.all([assetIO.json<AtlasManifest>(base + '.json'), assetIO.read(base + '.albedo.webp')]);
-  let img = await decodeImage(buf);
   const wood = man.kind === 'bark';
+  const early = await earlyAtlas<THREE.DataTexture>(ctx, 'nbMap', wood ? 'nightform-b-bark' : 'nightform-b-leaf', { kind: 'foliage', files: [buf], max, wood }, (t) => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (wood) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  });
+  if (early) return { map: early.tex, man, bytes: (early.w * early.h * 4 * 4) / 3 };
+  let img = await decodeImage(buf);
   if (img.w > max) img = { w: max, h: max, data: resample(img, max, max) };
   const mips = buildMips(img, wood ? 'opaque' : 'coverage', wood ? 0 : img.w / 8);
   const map = new THREE.DataTexture(mips[0].data, img.w, img.h, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -61,11 +68,28 @@ class Batch {
   ranges: [number, number][][] = [];
   src: number[] = [];
   n = 0;
+  tight = TreeBatch.make();
   mesh!: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   index!: THREE.BufferAttribute;
   own: THREE.ShaderMaterial | null = null;
   add(tree: number, lod: number, m: Mesh, xf: (x: number, y: number, z: number) => V, gain: number, phase: number) {
     const a = m.a, base = this.n, b8 = (v: number) => Math.round(clamp(v) * 255);
+    const T = this.tight;
+    if (T) {
+      T.reserve(m.n, m.ni);
+      const P = T.P.a, U = T.U.a, L = T.L.a, M = T.M.a, I = T.I.a, g8 = b8(gain / 2), p8 = b8(phase);
+      for (let i = 0; i < m.n; i++) {
+        const q = i * ST, p = xf(a[q], a[q + 1], a[q + 2]), v = base + i;
+        P[v * 3] = p[0]; P[v * 3 + 1] = p[1]; P[v * 3 + 2] = p[2]; U[v * 2] = a[q + 6]; U[v * 2 + 1] = a[q + 7];
+        L[v * 4] = b8(a[q + 11] / 4); L[v * 4 + 1] = b8(a[q + 12]); L[v * 4 + 2] = b8(a[q + 13] / 2); L[v * 4 + 3] = b8(a[q + 8] / 2);
+        M[v * 4] = b8(a[q + 9] * 0.5 + 0.5); M[v * 4 + 1] = b8(a[q + 10]); M[v * 4 + 2] = g8; M[v * 4 + 3] = p8;
+      }
+      (this.ranges[tree] ??= [])[lod] = [T.I.n, m.ni];
+      for (let i = 0; i < m.ni; i++) I[T.I.n + i] = base + m.idx[i];
+      T.I.n += m.ni; this.n += m.n;
+      T.P.n = this.n * 3; T.U.n = this.n * 2; T.L.n = T.M.n = this.n * 4;
+      return;
+    }
     for (let i = 0; i < m.n; i++) {
       const q = i * ST, p = xf(a[q], a[q + 1], a[q + 2]);
       this.P.push(p[0], p[1], p[2]); this.U.push(a[q + 6], a[q + 7]);
@@ -77,23 +101,27 @@ class Batch {
     for (let i = 0; i < m.ni; i++) this.src.push(base + m.idx[i]);
     this.n += m.n;
   }
-  all!: Uint32Array;
+  all!: Uint32Array | Uint16Array;
   finish(mat: THREE.ShaderMaterial, name: string, lean = false) {
-    const g = new THREE.BufferGeometry();
+    const g = new THREE.BufferGeometry(), done = this.tight?.finish(g, lean, this.n);
     if (lean) {
-      const p = narrow(this.P, 3, 4), u = narrow(this.U, 2);
-      g.setAttribute('position', new THREE.BufferAttribute(p.data, 4, true));
-      g.setAttribute('uv', new THREE.BufferAttribute(u.data, 2, true));
+      const p = done ? done.p : narrow(this.P, 3, 4), u = done ? done.u : narrow(this.U, 2);
+      if (!done) {
+        g.setAttribute('position', new THREE.BufferAttribute(p.data, 4, true));
+        g.setAttribute('uv', new THREE.BufferAttribute(u.data, 2, true));
+      }
       // Each batch has ranges of its own.
       mat = this.own = new THREE.ShaderMaterial({ name: mat.name, vertexShader: mat.vertexShader, fragmentShader: mat.fragmentShader, side: mat.side,
         uniforms: { ...mat.uniforms, nbLo: { value: new THREE.Vector3(...p.lo) }, nbSpan: { value: new THREE.Vector3(...p.span) }, nbUv: { value: new THREE.Vector4(u.lo[0], u.lo[1], u.span[0], u.span[1]) } } });
-    } else {
+    } else if (!done) {
       g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3));
       g.setAttribute('uv', new THREE.Float32BufferAttribute(this.U, 2));
     }
-    g.setAttribute('nbL', new THREE.Uint8BufferAttribute(this.L, 4, true));
-    g.setAttribute('nbM', new THREE.Uint8BufferAttribute(this.M, 4, true));
-    this.all = Uint32Array.from(this.src);
+    if (done) { this.all = done.all; this.tight = null; } else {
+      g.setAttribute('nbL', new THREE.Uint8BufferAttribute(this.L, 4, true));
+      g.setAttribute('nbM', new THREE.Uint8BufferAttribute(this.M, 4, true));
+      this.all = Uint32Array.from(this.src);
+    }
     let cap = 0; for (const r of this.ranges) if (r) cap += r[0][1];
     this.index = new THREE.BufferAttribute(lean ? indexArray(this.n, cap) : new Uint32Array(cap), 1).setUsage(THREE.DynamicDrawUsage);
     g.setIndex(this.index); g.setDrawRange(0, 0);
@@ -141,7 +169,7 @@ export async function replant(d: VegDriver, race: RaceSession, hold: boolean): P
   if (!t) return null;
   const t0 = performance.now(), hi = budgetTier(ctx.quality) !== 'medium', lean = leanMemory(ctx.params.raw);
   const slots = Object.keys(ATLAS) as Slot[];
-  const texs = await Promise.all(slots.map((s) => texture(ATLAS[s], s === 'leaf' ? 2048 : s === 'palmLeaf' && hi ? 2048 : s === 'palmBark' && !hi ? 512 : 1024)));
+  const texs = await Promise.all(slots.map((s) => texture(ATLAS[s], s === 'leaf' ? 2048 : s === 'palmLeaf' && hi ? 2048 : s === 'palmBark' && !hi ? 512 : 1024, ctx)));
   const tex = Object.fromEntries(slots.map((s, i) => [s, texs[i]])) as Record<Slot, Tex>;
   const foliage = sprays(tex.leaf.man.cells);
 
@@ -187,6 +215,7 @@ export async function replant(d: VegDriver, race: RaceSession, hold: boolean): P
     const batches = new Map<Slot, Batch>(), batch = (s: Slot) => { let b = batches.get(s); if (!b) batches.set(s, (b = new Batch())); return b; };
     const trees: { c: THREE.Vector3; r: number; off?: boolean }[] = [];
     let last = performance.now();
+    meshPool.begin();
     for (const [i, pl] of plan.plants.entries()) {
       const palm = pl.kind.endsWith('palm');
       let g: Grown;
@@ -219,10 +248,12 @@ export async function replant(d: VegDriver, race: RaceSession, hold: boolean): P
         const ph = (pl.seed % 97) / 97;
         batch(palm ? 'palmBark' : 'bark').add(i, k, w, toW, own, ph);
         batch(palm ? 'palmLeaf' : 'leaf').add(i, k, l, toW, own, ph);
+        meshPool.give(w); meshPool.give(l);
       });
       trees.push({ c: new THREE.Vector3(pl.p[0], pl.p[1] + g.height / 2, pl.p[2]), r: Math.max(g.radius, g.height / 2) + 2 });
       if (!hold && performance.now() - last > 8) { await rest(); last = performance.now(); }
     }
+    meshPool.end();
     const group = new THREE.Group(); group.matrixAutoUpdate = false; root.add(group);
     for (const [s, b] of batches) group.add(b.finish(mat[s], `nightform-b-${s}`, lean));
     const mask = {

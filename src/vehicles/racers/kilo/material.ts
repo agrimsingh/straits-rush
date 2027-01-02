@@ -9,6 +9,7 @@ import { adoptMaterial, injectChunk, patchMaterial } from '../../core/renderBrid
 import { PHYSICAL_PARS, physical } from '../../core/physical';
 import { shadeAwareDriver } from '../../core/inShade';
 import { makeDetail } from './detail';
+import { fixed } from '../../../perf/mem/vehicles/fixed';
 
 const VERT_PARS = /* glsl */ `
 attribute vec4 kCol; attribute vec4 kSrf; attribute vec2 kDec;
@@ -246,7 +247,7 @@ let shared: THREE.MeshStandardMaterial | null = null;
 
 export function kiloMaterial(svc?: MaterialService): THREE.MeshStandardMaterial {
   if (!shared) {
-    const tex = makeDetail();
+    const tex = fixed(makeDetail(), 'kilo');
     const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0 });
     m.name = 'kilo-uber';
     patchMaterial(m, {

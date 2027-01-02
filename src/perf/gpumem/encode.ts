@@ -1,6 +1,8 @@
 // Block compression of textures, with a quality check. Runs in a worker; node-safe.
 import { encodeLevel } from '../../world/landmarks/_kit/texpack/bc';
 import type { Mip } from '../../world/landmarks/_kit/texpack/bc';
+import { encodeWith } from '../mem/gputex/codecs';
+import type { Codec } from '../mem/gputex/codecs';
 
 export interface EncodeJob {
   px: Uint8Array; w: number; h: number; layers: number; srgb: boolean; minDb: number;
@@ -10,10 +12,12 @@ export interface EncodeJob {
   opaque?: boolean;
   /** Smaller levels supplied by the owner, kept as they are. */
   chain?: Uint8Array[];
+  codec?: Codec;
+  /** Try BC7 when BC1 falls short. */ orBc7?: boolean;
 }
 /** A job as sent to the worker: raw pixels or a bitmap still to be read. */
 export interface Source extends Omit<EncodeJob, 'px'> { px?: Uint8Array; image?: ImageBitmap; exact?: boolean; flip?: boolean }
-export interface Encoded { alpha: boolean; mips: Mip[]; db: number }
+export interface Encoded { alpha: boolean; mips: Mip[]; db: number; codec?: Codec }
 
 const LIN = new Float32Array(256), SRGB = new Uint8Array(4096);
 for (let i = 0; i < 256; i++) { const c = i / 255; LIN[i] = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }
@@ -68,6 +72,7 @@ function maskedLevel(px: Uint8Array, w: number, h: number) {
 
 /** Returns no mips when the result falls below `minDb`. */
 export function encode(j: EncodeJob): Encoded {
+  if (j.codec) return encodeWith(j.codec, j, halve);
   const { px, w, h, layers, srgb } = j, len = w * h * 4;
   let alpha = false;
   if (!j.opaque) for (let i = 3; i < px.length; i += 4) if (px[i] !== 255) { alpha = true; break; }
@@ -78,7 +83,10 @@ export function encode(j: EncodeJob): Encoded {
     top.push(e); se += q.se; n += q.n;
   }
   const db = se && n ? 10 * Math.log10(65025 / (se / n)) : 99;
-  if (db < j.minDb) return { alpha, mips: [], db };
+  if (db < j.minDb) {
+    if (j.orBc7 && !alpha) { const b = encodeWith('bc7', { ...j, opaque: true, minDb: Math.max(j.minDb, 38) }, halve); if (b.mips.length) return b; }
+    return { alpha, mips: [], db };
+  }
   const mips: Mip[] = [];
   const join = (parts: Uint8Array[], W: number, H: number) => {
     if (parts.length === 1) { mips.push({ data: parts[0], width: W, height: H }); return; }
@@ -88,7 +96,11 @@ export function encode(j: EncodeJob): Encoded {
   join(top, w, h);
   let cur = Array.from({ length: layers }, (_, l) => px.subarray(l * len, (l + 1) * len)), W = w, H = h;
   if (j.chain) {
-    for (const c of j.chain) { W = Math.max(1, W >> 1); H = Math.max(1, H >> 1); mips.push({ data: level(c, W, H), width: W, height: H }); }
+    for (const c of j.chain) {
+      W = Math.max(1, W >> 1); H = Math.max(1, H >> 1);
+      const L = W * H * 4;
+      join(Array.from({ length: layers }, (_, l) => level(layers > 1 ? c.subarray(l * L, (l + 1) * L) : c, W, H)), W, H);
+    }
     return { alpha, mips, db };
   }
   while (W > 1 || H > 1) {

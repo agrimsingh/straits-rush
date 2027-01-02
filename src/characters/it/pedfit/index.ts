@@ -1,3 +1,4 @@
+import { nearAtStart } from '../../../perf/mem/crowds/near';
 import { assetIO } from '../../../core/assets-io';
 import type { QualitySettings } from '../../../core/quality';
 import type { NearLayer, SeamHost } from '../../shared/seam';
@@ -37,7 +38,7 @@ function swappable(host: SeamHost, own: NearLayer): NearLayer {
 /** Fitted pedestrians by day, dressed for rain when it falls, with `fallback` drawing after dark. `?pedfit=0` turns them off. */
 export async function withPedfit(host: SeamHost, fallback: Make): Promise<NearLayer | null> {
   const q = host.ctx.params?.raw?.get('pedfit');
-  const l = await withDry(host, fallback);
+  const l = q === '0' || q === 'off' || q === 'always' ? await withDry(host, fallback) : await nearAtStart(host.ctx, () => withDry(host, fallback));
   return q === '0' || q === 'off' ? l : withRain(host, l);
 }
 

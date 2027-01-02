@@ -1,6 +1,8 @@
 import { Vector3 } from 'three';
 import type { Camera, Object3D, WebGLRenderTarget } from 'three';
 import type { WorldContext } from '../../../core/world-types';
+import { bootSave } from '../../../perf/mem/boot/gate';
+import { fitTarget } from '../../../perf/mem/boot/idleTarget';
 import { addGlobalHook, installSharedShaders, registerSharedTexture, setCoverage, setSlot, slotIndex } from '../shared';
 import type { EnvState, RenderContext, RenderSystem } from '../shared';
 import { ProbeCapture, makeAtlas } from './capture';
@@ -206,6 +208,7 @@ export function createProbeSystem(config: ProbeConfig = PROBE_CONFIG): ProbeSyst
       g?.services?.provide?.('probes', sys);
       installSharedShaders();
       atlas ??= makeAtlas();
+      if (bootSave()) fitTarget(atlas, !!PROBE_TIERS[c.env.quality], TILE * COLS, TILE * ROWS);
       c.renderer.initRenderTarget(atlas);
       registerSharedTexture('srProbeMap', atlas.texture, 'highp sampler2D');
       addGlobalHook('indirect', 'probes', probePars(S0), PROBE_INDIRECT, { order: 20 });
@@ -275,9 +278,10 @@ export function createProbeSystem(config: ProbeConfig = PROBE_CONFIG): ProbeSyst
       last.copy(cam);
       publish();
     },
-    setQuality(t) {
+    setQuality(t, c) {
       if (off || PROBE_TIERS[t] === tier) return;
       tier = PROBE_TIERS[t];
+      if (atlas && bootSave()) fitTarget(atlas, !!tier, TILE * COLS, TILE * ROWS, c?.renderer);
       reset();
       clear();
     },

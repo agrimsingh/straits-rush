@@ -1,3 +1,4 @@
+import { grown, nextPow2, startRows } from '../../../perf/mem/buildings/grow';
 import type { TextReq } from '../core/sink';
 import type { FontPack } from './glyphs';
 import { renderText } from './layout';
@@ -33,7 +34,9 @@ const dense = (r: TextReq) => r.text.includes('\n') || /[\u0b80-\u0bff\u3000-\u9
 
 /** Shelf-packed, reference-counted single-channel atlas in memory. Row 0 is the bottom (v = 0). */
 export class AtlasCore {
-  readonly data: Uint8Array;
+  data: Uint8Array;
+  /** rows held in memory; layout always spans the full square */
+  rows: number;
   private shelves: Shelf[] = [];
   private top = 0;
   private entries = new Map<string, Entry>();
@@ -50,7 +53,7 @@ export class AtlasCore {
   private touched: Rect[] = [];
   misses = 0;
 
-  constructor(readonly size: number, private painter: TextPainter | null = null) { this.data = new Uint8Array(size * size); }
+  constructor(readonly size: number, private painter: TextPainter | null = null) { this.rows = size >= 2048 && Number.isInteger(Math.log2(size)) ? startRows(size, 512) : size; this.data = new Uint8Array(size * this.rows); }
 
   get count() { return this.entries.size; }
 
@@ -165,7 +168,7 @@ export class AtlasCore {
       if (s.used + w <= this.size) { const x = s.used; s.used += w; s.live++; return { shelf: s, x }; }
     }
     let s: Shelf | undefined;
-    if (this.top + h <= this.size) { s = { y: this.top, cap: h, h, used: 0, live: 0, free: [] }; this.top += h; this.shelves.push(s); }
+    if (this.top + h <= this.size) { s = { y: this.top, cap: h, h, used: 0, live: 0, free: [] }; this.top += h; this.shelves.push(s); if (this.rows < this.size && this.top + 64 > this.rows) { this.rows = nextPow2(this.rows, this.top + 64, this.size); this.data = grown(this.data, this.size * this.rows); } }
     else for (const q of this.shelves) if (!q.live && q.cap >= h && q.cap <= h * 2 && (!s || q.cap < s.cap)) s = q;
     if (!s) return null;
     s.h = h; s.used = w; s.free = []; s.live = 1;

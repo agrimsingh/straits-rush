@@ -6,10 +6,11 @@ import { dep, fileIn, finding, git, HOME_ROOT, installSignals, list, onExit, par
 import { checkRepoContract } from './lib/contract.mjs';
 import { repoHealth } from './lib/hygiene.mjs';
 import { runMatrix } from './lib/matrix.mjs';
+import { gateDefault, memoryStage, wantsMemory } from './lib/memory/integrate.mjs';
 import { markdown, sortFindings, verdict } from './lib/report.mjs';
 import { addWorktree, prepare } from './lib/worktree.mjs';
 
-const STAGES = ['typecheck', 'test', 'build', 'size', 'hygiene', 'contract', 'sim', 'eval', 'browser'];
+const STAGES = ['typecheck', 'test', 'build', 'size', 'hygiene', 'contract', 'sim', 'eval', 'browser', 'memory'];
 const A = parseArgs(process.argv.slice(2), ['root', 'ref', 'out', 'only', 'skip', 'case', 'lock', 'budget', 'label', 'eval']);
 if (A.help) {
   console.log(`usage: node scripts/qa/gate.mjs [options]
@@ -21,11 +22,12 @@ if (A.help) {
   --skip=a,b         skip these stages
   --case=<text>      only browser cases whose name contains <text>
   --budget=<sec>     time budget for the browser matrix
+  --memory           also run the process memory check (scripts/qa/MEMORY.md)
   --strict           exit nonzero on warnings too
   --eval=a,b         also run these tools/eval/cli.mjs commands
   --dev              use the vite dev server for the browser stage
   --no-sync          do not run scripts/sync-assets.mjs first
-stages: ${STAGES.join(', ')}`);
+stages: ${STAGES.join(', ')} (memory is opt-in)`);
   process.exit(0);
 }
 installSignals();
@@ -196,6 +198,15 @@ if (!replaced.has('browser')) await stage('browser', async () => {
   report.data.browser = data;
   const n = (s) => data.cases.filter((c) => c.status === s).length;
   return { findings, skipped: data.skipped, summary: data.skipped ? 'no browser' : `${data.cases.length} cases: ${n('pass')} pass, ${n('warn')} warn, ${n('fail')} fail${n('skipped') ? `, ${n('skipped')} skipped` : ''}` };
+});
+
+if (wantsMemory({ asked: !!A.memory, quick, only, skip: [...skip], inGate: gateDefault(root) })) await stage('memory', async () => {
+  if (enabled('build') && !built) return { skipped: true, findings: [finding('memory', 'warn', 'no-build', 'skipped because the production build failed')], summary: 'skipped: no build' };
+  const release = A.lock ? await lock(A.lock) : () => {};
+  const { data, log, ...r } = await memoryStage({ root, out, asked: !!A.memory || only.includes('memory') }).finally(release);
+  saveLog('memory', { out: log });
+  if (data) report.data.memory = data;
+  return r;
 });
 
 for (const s of report.stages.sort((a, b) => a.order - b.order)) delete s.order;

@@ -1,4 +1,6 @@
 /** Draws seated diners as closed 3D bodies built from generated people and posed at their tables, with their meals. */
+import { crowdRelease, crowdSave, fixed, freeArray, freeMesh } from '../../../perf/mem/crowds/free';
+import { dinerReader } from '../../../perf/mem/crowds/compact';
 import { wrap } from '../../../core/wrap';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
@@ -47,8 +49,16 @@ export async function loadLayer(ctx: WorldContext) {
   const [bin, img] = await Promise.all([assetIO.read(PACK + 'diners.bin'), assetIO.read(PACK + 'diners.webp')]);
   const [raw, atlas] = await Promise.all([inflate(bin), loadAtlas(ctx.renderer, img, true, false)]);
   const D = decode(M, raw);
-  const lean = thrifty(ctx) && await lighterReady().catch(() => false) ? leanBodies(M.bodies, D.verts, D.index, !!ctx.params?.manual) : null;
+  freeArray(raw, 'dinefit');
+  const packed = crowdRelease() && thrifty(ctx) ? dinerReader(D.verts, M.size) : null;
+  const lean = thrifty(ctx) && await lighterReady().catch(() => false) ? leanBodies(M.bodies, D.verts, D.index, !!ctx.params?.manual, undefined, packed) : null;
   const verts = table(D.verts, 4), index = table(lean?.index ?? Float32Array.from(D.index), 1);
+  const geoBytes = D.verts.byteLength + D.index.byteLength;
+  if (crowdSave() && (!lean || packed)) {
+    fixed(verts, 'dinefit');
+    if (!lean) fixed(index, 'dinefit');
+    if (verts.image.data === D.verts) { freeArray(D.index, 'dinefit'); D.verts = new Float32Array(0); D.index = new Uint32Array(0); } else freeMesh(D, 'dinefit');
+  }
   const RW = 8, rigData = new Float32Array(M.bodies.length * RW * 4), zero: V3 = [0, 0, 0];
   M.bodies.forEach((B, k) => {
     const L = B.len ?? zero, A = B.arms ?? [zero, zero];
@@ -391,7 +401,7 @@ export async function loadLayer(ctx: WorldContext) {
         others = 0;
         if (last) { update(last[0], { ...last[1], dt: 0 }); if (on) update(last[0], { ...last[1], dt: 0 }); }
       },
-      stats: () => ({ ...st, cpuMs: +st.cpuMs.toFixed(2), bodies: M.bodies.length, seats: nSeats, tables: served.tables.size, textureMB: +(atlas.bytes / 1048576).toFixed(1), geometryMB: +((D.verts.byteLength + D.index.byteLength) / 1048576).toFixed(1) }),
+      stats: () => ({ ...st, cpuMs: +st.cpuMs.toFixed(2), bodies: M.bodies.length, seats: nSeats, tables: served.tables.size, textureMB: +(atlas.bytes / 1048576).toFixed(1), geometryMB: +(geoBytes / 1048576).toFixed(1) }),
       terraces: () => terraces,
     };
     redraw = () => { if (last) update(last[0], { ...last[1], dt: 0 }); };

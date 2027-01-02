@@ -1,3 +1,4 @@
+import { releaseWhenIdle } from '../../../perf/mem/workers/lean';
 import { AssetError, cleanAssetPath, setWorkerReader } from '../../../core/assets-io';
 import { QUALITY_TIERS } from '../../../core/quality';
 import type { TileBuilder } from '../../../core/world-types';
@@ -33,6 +34,7 @@ const builder: TileBuilder<RoadsJob, RoadsTile> = {
       key = k;
     }
     const data = composer.build(tile.tx, tile.tz, Math.min(lod, 2) as Lod);
+    releaseWhenIdle(city.cache);
     const transfer: Transferable[] = [];
     for (const c of data.chunks ?? []) transfer.push(c.table.buffer as ArrayBuffer);
     for (const m of [...data.meshes.values(), ...(data.chunks ?? []).map((c) => c.data)]) for (const a of Object.values(m)) transfer.push((a as Float32Array).buffer as ArrayBuffer);

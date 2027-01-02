@@ -1,3 +1,4 @@
+import { TilePoolGovernor, tilePoolPlan } from '../../perf/mem/workers/tilePool';
 import * as THREE from 'three';
 import { MAX_AREA, PLAY_AREA, TILE_SIZE, rectsOverlap, tileBounds, tileId, unionRect, type Rect2 } from '../../core/geo';
 import { disposeObject } from '../../core/materials';
@@ -115,8 +116,27 @@ export class TileStreamer implements Streamer {
     const create = o.createWorker ?? (typeof Worker !== 'undefined' && !o.builders && !import.meta.env.SSR
       ? () => new Worker(new URL('./tile.worker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerLike
       : () => localWorker(table));
-    this.pool = new WorkerPool({ size, create, jobTimeoutMs: 60000 });
+    const plan = !this.local && o.workers === undefined && typeof Worker !== 'undefined' && !import.meta.env.SSR ? tilePoolPlan(size) : null;
+    const g = (this.governor = plan && new TilePoolGovernor(create, {
+      pending: () => (this.enabled && this.loadCap > 0 ? this.pending() : this.inflight),
+      loading: () => this.settling > 0 || !!this.holding,
+      racing: () => !!this.ctx?.race,
+      behind: () => {
+        let count = 0, late = 0;
+        const scale = (this.ctx?.quality?.distanceScale ?? 1) * this.pressure;
+        for (const c of this.cells.values()) {
+          if (c.want > 1 || c.want < 0 || (c.cur && c.cur.lod <= c.want) || !(c.job || this.needs(c))) continue;
+          count++;
+          // Overdue once the focus has closed a good part of the way since the tile was asked for.
+          if (c.dist < c.L.def.lodDistances[c.want] * scale * (c.want === 0 ? 0.7 : 0.85)) late++;
+        }
+        return { count, late };
+      },
+    }, plan, realTimeout));
+    this.pool = g ? new WorkerPool({ size: g.slots, create: g.create, jobTimeoutMs: 60000, cancelGraceMs: 0 }) : new WorkerPool({ size, create, jobTimeoutMs: 60000 });
+    if (g) g.limit = (n) => this.pool.setLimit(n);
   }
+  private governor: TilePoolGovernor | null = null;
 
   private recovery: TileRecovery | null = null;
   private lost = new Set<Cell>();
@@ -878,7 +898,7 @@ export class TileStreamer implements Streamer {
   }
 
   dispose() {
-    this.setActive(false); this.lease?.leave(); this.lease = null; this.scheduler.clear(); this.pool.dispose();
+    this.setActive(false); this.lease?.leave(); this.lease = null; this.scheduler.clear(); this.governor?.dispose(); this.pool.dispose();
     this.far?.dispose(); this.culler.clear(); this.fades?.dispose(); this.gpu?.dispose(); this.probe?.dispose();
   }
 }

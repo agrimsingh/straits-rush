@@ -9,6 +9,7 @@ import { CloudDome } from './clouds';
 import { DOME_GLSL, Pass, domeTarget } from './gpu';
 import { FOG_GLSL, disableFog, installFog, writeFog } from './fog';
 import { HdriSky } from './hdri';
+import { bootSave } from '../../perf/mem/boot/gate';
 import type { HdriLighting } from './hdri';
 import { evaluateSky, smooth } from './model';
 import type { SkyState, V3 } from './model';
@@ -31,6 +32,8 @@ export interface SkyDome {
   below: Vector3;
   /** Lighting overrides from the photographic sky, when it is active. */
   hdri?: HdriLighting;
+  /** True while the photograph for the current hour is decoding and the texture is out of date. */
+  waiting?: boolean;
 }
 
 export const SKY_DOME_NAME = 'sr-sky-dome';
@@ -104,6 +107,7 @@ export function createSkySystem(): RenderSystem {
     key = k;
     state = evaluateSky(e);
     hdri?.apply(state, ctx);
+    if (hdri) dome.waiting = hdri.waiting;
     dome.hdri = hdri?.lighting;
     e.sunDir.set(state.sun.x, state.sun.y, state.sun.z);
     e.moonDir.set(state.moon.x, state.moon.y, state.moon.z);
@@ -157,7 +161,8 @@ export function createSkySystem(): RenderSystem {
   function draw(dirty: boolean) {
     dirty = locateCity() || dirty;
     const e = ctx.env;
-    if (hdri?.opaque) { if (dirty) { hdri.render(ctx, target); dome.version++; } return; }
+    if (hdri?.waiting) return;
+    if (hdri?.opaque) { if (dirty) { hdri.render(ctx, target); dome.version++; if (!e.capture && bootSave()) clouds.park(); } return; }
     const cd = cloudDrift(cloudClock(e.hours, e.dayOfYear, e.capture));
     deckUniforms.uDeckAt.value.set(cd.offset[0] + drift[0], cd.offset[1] + drift[1]);
     const moved = clouds.update({

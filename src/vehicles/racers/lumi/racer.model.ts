@@ -17,7 +17,7 @@ const lumi: RacerModelDef = {
     const r = await base.build(env, opts);
     if (!r.postAnimate) return r;
     // The baker stores the membrane layout in the pack header.
-    const a = await loadCreature(env, 'vehicles/racers/lumi/lumi.bin', true);
+    const a = await loadCreature(env, 'vehicles/racers/lumi/lumi.bin', true, true);
     r.rig.root.userData.lumi = new LumiMotion(r.rig, a.header.rig.lumiWeb as unknown as LumiDef);
     return r;
   },

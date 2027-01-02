@@ -1,11 +1,12 @@
 // Loads the baked module library and draws each near tile's placements as one mesh.
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
 import { assetIO } from '../../../core/assets-io';
 import { extendMaterial, inject } from '../../../render/lighting/shared/shader';
 import type { MeshData } from '../core/sink';
 import { decodePixels } from '../hero/textures';
 import type { BuildingMaterials, TileMesh } from '../render/material';
+import { shedAttributes, shedTexture } from '../../../perf/mem/buildings/shed';
 import { inflate, mergePlacements, unpackLibrary } from './merge';
 import type { Library, Span } from './merge';
 import { setModulesEnabled } from './place';
@@ -64,7 +65,7 @@ export class ModuleRuntime {
           t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; this.stats.bytes += im.w * im.h * 5.3;
         }
         t.colorSpace = key === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = aniso; t.needsUpdate = true;
-        tex[key] = t; this.tex.push(t);
+        tex[key] = t; this.tex.push(shedTexture(t, 'module maps'));
       }));
     } finally { (k as KTX2Loader | null)?.dispose(); }
     this.lib = await libP;
@@ -104,6 +105,7 @@ export class ModuleRuntime {
     g.setAttribute('mdAux', new THREE.BufferAttribute(M.aux, 4, true));
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(M.spans.reduce((s, p) => s + Math.max(p.near, p.far), 0)), 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
+    shedAttributes(g, ['mdH', 'mdF', 'mdTint', 'mdAux'], 'module vertices');
     const mesh = new THREE.Mesh(g, this.mat); mesh.name = 'buildings-modules'; mesh.matrixAutoUpdate = false; mesh.castShadow = shadows; mesh.receiveShadow = true;
     t.group.add(mesh);
     let glass: THREE.Mesh | null = null;

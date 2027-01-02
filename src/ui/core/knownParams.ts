@@ -39,7 +39,7 @@ export const KNOWN_PARAMS = words(`
 `);
 
 /** Families of keys named after the layer they switch. */
-export const KNOWN_PREFIXES = ['it.', 'sky.', 'mm.', 'roadsit.', 'st.', 'sm.', 'smday.', 'fixtures-'];
+export const KNOWN_PREFIXES = ['it.', 'sky.', 'mm.', 'roadsit.', 'st.', 'sm.', 'smday.', 'fixtures-', 'memsave.'];
 
 /** Keys read only inside sandboxes, standalone pages and preview tools, which never reach the menu. */
 export const SIDE_PARAMS = words(`

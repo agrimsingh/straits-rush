@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import type { MeshData } from '../kit/mesh';
+import { roadsPart } from '../../../perf/mem/roads/flags';
+import { dropConverted } from '../../../perf/mem/roads/tiles';
 import { assembleNear, chunkLevel, selectCasters, selectChunks, STRIDE, type KitTile } from './kit-chunks';
 
 function geometry(m: MeshData) {
@@ -54,6 +56,7 @@ export class KitView {
       return s ?? d;
     });
     const m = tile.mesh, g = geometry(m);
+    if (roadsPart('sources')) dropConverted(m);
     const sn = tile.shadow[1], buf = new Uint32Array(tile.capacity + sn);
     this.index = new THREE.BufferAttribute(buf, 1).setUsage(THREE.DynamicDrawUsage);
     g.setIndex(this.index);

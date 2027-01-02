@@ -1,4 +1,5 @@
 /** Dresses the grandstand crowd with supporter groups, flags and staggered reactions to the passing kart. */
+import { kitKept, kitOnce } from '../../../perf/mem/crowds/stands';
 import * as THREE from 'three';
 import type { RaceSession } from '../../../core/world-types';
 import type { CrowdRenderFrame } from '../../../world/crowds/shared/contract';
@@ -88,7 +89,7 @@ export function loadLayer(race: RaceSession) {
 }
 
 function dressCrowd(race: RaceSession, h: StandsHost): StandsLayer {
-  const kit = kitTexture(h);
+  const kit = kitOnce(h.uniforms, () => kitTexture(h));
   const U = { ...h.uniforms, fnKart: { value: new THREE.Vector4(1e5, 1e5, 1, 0) }, fnReact: { value: new THREE.Vector4() }, fnMove: { value: new THREE.Vector4() }, fnCloth: { value: new THREE.Vector4() }, fnKitMap: { value: kit.t } };
   const fail = (why: string) => { if (info.failed) return; info.failed = why; info.on = false; relay(); h.redraw(); console.warn('[characters-standrig] off:', why); };
   const body = fanMaterial(h.material.map!, U, (why) => queueMicrotask(() => fail(why))), cloth = clothMaterial(U);
@@ -211,7 +212,7 @@ function dressCrowd(race: RaceSession, h: StandsHost): StandsLayer {
       info.on = false; relay();
       h.group.remove(flags.mesh);
       for (const m of h.meshes) m.onAfterRender = () => {};
-      flags.geo.dispose(); body.dispose(); cloth.dispose(); U.fnKitMap.value.dispose();
+      flags.geo.dispose(); body.dispose(); cloth.dispose(); if (!kitKept(h.uniforms)) U.fnKitMap.value.dispose();
       if (W.__standrig === info) delete W.__standrig;
     },
   };

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../../perf/mem/loaders/trim';
 import { assetIO } from '../../../../core/assets-io';
 import type { WorldContext } from '../../../../core/world-types';
 import { decodeImage } from '../../../vegetation/core/atlas';
@@ -50,7 +51,7 @@ async function compressedLeaves(ctx: WorldContext, mans: ArrayBuffer[], a: numbe
     const L = (loader = new KTX2Loader().setWorkerLimit(2).detectSupport(r));
     const one = async (id: string, m: 'albedo' | 'surface', n: number): Promise<Chain> => {
       const buf = await get(ktxPath(id, m));
-      const t = await new Promise<THREE.CompressedTexture>((ok, no) => L.parse(buf, ok, no));
+      const t = await new Promise<THREE.CompressedTexture>((ok, no) => L.parse(pretrimKtx(buf, n), ok, no));
       if ((t.format as number) === THREE.RGBAFormat) throw new Error('no compressed format');
       const all = (t.mipmaps as unknown as { data: Uint8Array; width: number; height: number }[]).map((q) => ({ w: q.width, h: q.height, data: q.data }));
       const k = all.findIndex((q) => q.w === n && q.h === n);

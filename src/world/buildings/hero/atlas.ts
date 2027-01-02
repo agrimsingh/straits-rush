@@ -1,7 +1,8 @@
 // Runtime side of per-site texture atlases: loading and the shader variant that samples them.
 import { releaseAfterUpload } from '../../../core/releaseCopy';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../perf/mem/loaders/trim';
 import { assetIO } from '../../../core/assets-io';
 import { leanImage } from '../render/texpack';
 import type { LeanMode } from '../render/texpack';
@@ -61,12 +62,12 @@ export async function loadAtlas(a: NonNullable<HeroEntry['atlas']>, renderer: TH
     const buf = await assetIO.read(HERO_DIR + f); let t: THREE.Texture, packed: Awaited<ReturnType<typeof leanImage>> | null;
     if (f.endsWith('.ktx2')) {
       if (!k) { k = new KTX2Loader(); if (renderer) k.detectSupport(renderer); else (k as any).workerConfig = { astcSupported: false, astcHDRSupported: false, etc1Supported: false, etc2Supported: false, dxtSupported: false, bptcSupported: false, pvrtcSupported: false }; }
-      const c = await new Promise<THREE.CompressedTexture>((ok, no) => k!.parse(buf, (x) => ok(x as THREE.CompressedTexture), no));
+      const c = await new Promise<THREE.CompressedTexture>((ok, no) => k!.parse(pretrimKtx(buf, max), (x) => ok(x as THREE.CompressedTexture), no));
       let mips = c.mipmaps as { data: Uint8Array; width: number; height: number }[];
       while (mips.length > 1 && Math.max(mips[0].width, mips[0].height) > max) mips = mips.slice(1);
       c.mipmaps = mips; c.image = { width: mips[0].width, height: mips[0].height };
       bytes += mips.reduce((s, m) => s + m.data.byteLength, 0); t = c;
-    } else if (lean && (packed = await leanImage(buf, f.endsWith('.png') ? 'image/png' : 'image/webp', kind, max, renderer, lean !== 'cap').catch((e) => { console.warn(`[hero] ${f} left unpacked`, e); return null; }))) {
+    } else if (lean && (packed = await leanImage(buf, f.endsWith('.png') ? 'image/png' : 'image/webp', kind, max, renderer, lean !== 'cap', false).catch((e) => { console.warn(`[hero] ${f} left unpacked`, e); return null; }))) {
       t = packed.tex; bytes += packed.bytes;
     } else {
       const im = await decodePixels(buf, f.endsWith('.png') ? 'image/png' : 'image/webp');

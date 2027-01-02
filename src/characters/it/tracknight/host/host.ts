@@ -1,4 +1,6 @@
 /** Draws the standing spectators of a dusk or night race as skinned 3D bodies lit by the lamps around them. */
+import { bc3 } from '../../../../perf/mem/crowds/formats';
+import { fixed, freeArray, freePack } from '../../../../perf/mem/crowds/free';
 import { wrap } from '../../../../core/wrap';
 import * as THREE from 'three';
 import { assetIO, AssetPack, fetchAssetUrl } from '../../../../core/assets-io';
@@ -49,10 +51,10 @@ async function atlasFor(r: THREE.WebGLRenderer, src: Img) {
   const bc = r.extensions.has('WEBGL_compressed_texture_s3tc') && r.extensions.has('WEBGL_compressed_texture_s3tc_srgb');
   const most = (ATLAS_BYTES * 3) / 4 / (bc ? 1 : 4);
   let img: Img = resize(src, ...fitSize(src.w, src.h, Math.min(1, Math.sqrt(most / (src.w * src.h)))));
-  const mips = bc ? await compress({ img: { ...img, data: img.data.slice() }, kind: 'albedo', scale: 1 }).catch(() => null) : null;
+  let mips = bc ? await compress({ img: { ...img, data: img.data.slice() }, kind: 'albedo', scale: 1 }).catch(() => null) : null;
   let tex: THREE.Texture, bytes: number;
   if (mips) {
-    tex = new THREE.CompressedTexture(mips as any, mips[0]!.width, mips[0]!.height, THREE.RGBA_S3TC_DXT5_Format as THREE.CompressedPixelFormat);
+    ({ tex, mips } = bc3(mips));
     tex.generateMipmaps = false; bytes = mips.reduce((s, m) => s + m.data.byteLength, 0);
   } else {
     img = shrink(img, (ATLAS_BYTES * 3) / 16);
@@ -60,7 +62,8 @@ async function atlasFor(r: THREE.WebGLRenderer, src: Img) {
     tex.generateMipmaps = true; bytes = chainBytes(img.w, img.h, 4);
   }
   tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.anisotropy = 4; tex.needsUpdate = true;
-  return { tex, bytes };
+  if (mips) { freeArray(img.data, 'tracknight'); freeArray(src.data, 'tracknight'); }
+  return { tex: fixed(tex, 'tracknight'), bytes };
 }
 
 interface Person { k: number; uid: number; scale: number; turn: number; seed: number; gain: number; lod: number; cover: number; tx: number; tz: number; L: Float32Array; stamp: string; hold: string; colour: number;
@@ -82,9 +85,11 @@ export async function loadCrowd(ctx: WorldContext, race: RaceSession, src: strin
     const { img, bodies } = await loadFit((f) => pk.read(f), S.fit, hook);
     if (!bodies.length) throw new Error('no bodies loaded');
     hook.commit();
+    freePack(pk, 'tracknight');
     const A = await atlasFor(ctx.renderer, img), G = store(bodies), U = lookUniforms();
     const mat = crowdMaterial(A.tex, hook, { ...G.uniforms, ...U });
     const pm = hook.bank.uniforms.pmTex.value?.image as { data?: Uint16Array } | undefined;
+    if (hook.bank.uniforms.pmTex.value) fixed(hook.bank.uniforms.pmTex.value, 'tracknight');
     const light = new LocalLight(P, track === 'supertree-loop');
     // Where each body grips a held light.
     const grips = bodies.map((b) => {

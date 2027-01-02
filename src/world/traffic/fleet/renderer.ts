@@ -1,3 +1,4 @@
+import { releaseFixed } from '../../../perf/mem/vehicles/fixed';
 import * as THREE from 'three';
 import type { FrameInfo, WorldContext } from '../../../core/world-types';
 import { env as srEnv } from '../../../render/lighting/shared';
@@ -162,6 +163,7 @@ export class Fleet implements FleetRenderer {
     this.textTex.anisotropy = 4;
     this.u.uData.value = dt; this.u.uMarks.value = mk; this.u.uText.value = this.textTex;
     this.tex.push(dt, mk, this.textTex);
+    releaseFixed('traffic fleet', [mk, nt, dt, gt]);
     this.bytes.tex = data.byteLength + nrm.byteLength + GRAIN * GRAIN * 4 * 1.333 + px.byteLength * 1.333 + TW * TH * 1.333;
     this.setDestinations(DEFAULT_DESTS);
 

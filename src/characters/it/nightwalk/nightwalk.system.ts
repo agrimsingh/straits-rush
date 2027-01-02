@@ -1,4 +1,5 @@
 // Candid 3D people out at night on the quays, in Chinatown and in the Gardens. `?nightwalk=0` keeps the stock crowd.
+import { deferring, ROAM } from '../../../perf/mem/crowds/defer';
 import type { GameSystem, WorldContext } from '../../../core/world-types';
 import type { RenderSystem } from '../../../render/lighting/shared';
 import { crowdRenderers } from '../../../world/crowds/sim/host';
@@ -37,7 +38,7 @@ export default (): GameSystem => {
         if (wait-- > 0) return;
         wait = 15;
         const e = ctx.camera.position;
-        if (ctx.env.night > (duskgap.on ? 0.1 : 0.3) && areaNear(e.x, e.z, 400)) void fetchPack(ctx);
+        if (ctx.env.night > (duskgap.on ? 0.1 : 0.3) && areaNear(e.x, e.z, 400) && (!deferring(ctx) || ROAM.now!(ctx))) void fetchPack(ctx);
       } else if (attach) hook(ctx);
       else if (sys && list) {
         // Stay behind the other render systems, beside the promenade layer that wants the same.

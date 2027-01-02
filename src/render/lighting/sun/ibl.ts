@@ -10,7 +10,7 @@ interface GenInternals {
 }
 type Job = () => void;
 
-export interface DomeSource { texture: Texture; glsl: string; version: number; hdri?: { weight: number; gain: number[]; desat: number; fill: number; gloss: number; ground: number[]; urban: number[] } }
+export interface DomeSource { texture: Texture; glsl: string; version: number; waiting?: boolean; hdri?: { weight: number; gain: number[]; desat: number; fill: number; gloss: number; ground: number[]; urban: number[] } }
 
 const VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = position.xy*0.5+0.5; gl_Position = vec4(position.xy,0.,1.); }`;
 const frag = (dome: string | null) => /* glsl */ `

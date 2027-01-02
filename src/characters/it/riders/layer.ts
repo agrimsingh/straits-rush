@@ -1,4 +1,7 @@
 /** Draws the passengers and crew of nearby river boats as fitted bodies. */
+import { nearChosen } from '../../../perf/mem/crowds/near';
+import { ownAtlases } from '../../../perf/mem/crowds/peds';
+import { freeMesh } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
 import type { QualitySettings } from '../../../core/quality';
@@ -47,6 +50,7 @@ const shown = (o: THREE.Object3D | null) => { for (; o; o = o.parent) { if (!o.v
 export async function loadLayer(ctx: WorldContext) {
   const capture = !!ctx.params?.manual;
   let own: THREE.Texture[] = [], bytes = 0;
+  await nearChosen(ctx);
   let L = lent.get(ctx);
   const borrowed = !!L;
   if (!L) {
@@ -54,14 +58,16 @@ export async function loadLayer(ctx: WorldContext) {
     if (!man || man.v !== 1 || !man.people?.length) return null;
     const [bin, alb, msk] = await Promise.all(['pedfit.bin', 'pedfit.webp', 'mask.webp'].map((f) => assetIO.read(`${PACK}/${f}`)));
     // Passengers are seldom seen up close, so a copy of our own is kept at half size.
-    const [geo, A, M] = await Promise.all([decode(man, bin!), loadAtlas(ctx.renderer, alb!, true, false, 0.5), loadAtlas(ctx.renderer, msk!, false, false, 0.5)]);
+    const k = ownAtlases(ctx);
+    const [geo, A, M] = await Promise.all([decode(man, bin!), loadAtlas(ctx.renderer, alb!, true, k.raw, k.scale, false, k.half), loadAtlas(ctx.renderer, msk!, false, false, k.scale, false, k.half)]);
     tailor(man, geo);
     own = [A.tex, M.tex]; bytes = A.bytes + M.bytes;
     L = { man, geo, map: A.tex, mask: M.tex };
   }
-  const { man, geo } = L, people = man.people, cast = castOf(people);
+  const { man } = L, geo = L.again ? await L.again() : L.geo, people = man.people, cast = castOf(people);
   let plan = PLANS[budgetTier(ctx.quality)], shadows = ctx.quality.shadows;
   const R = new Riders(man, geo, L.map, L.mask, 320, plan.tris > 150000 ? 300000 : 180000), batch = R.batch;
+  freeMesh(geo, 'riders'); batch.settle();
   const root = new THREE.Group(); root.name = 'characters-riders-root'; root.userData.surface = true;
   const shade = new DeckShade(48);
   root.add(batch.mesh, shade.mesh); ctx.cityRoot.add(root);

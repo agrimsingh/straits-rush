@@ -1,4 +1,5 @@
 /** Small vector helpers and a growable mesh. Pure. */
+import { MeshPool } from '../../../perf/mem/dressing/scratch';
 export type V = [number, number, number];
 
 export const add = (a: V, b: V, k = 1): V => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
@@ -29,9 +30,16 @@ export class Rng {
 /** Floats per vertex while building: position 3, normal 3, uv 2, tone, hue, sway, flood, sky, bounce. */
 export const ST = 14;
 
+/** Storage shared by meshes that live only while one tree is built. */
+export const meshPool = new MeshPool();
+
 export class Mesh {
-  a = new Float32Array(ST * 2048); n = 0;
-  idx = new Uint32Array(4096); ni = 0;
+  a: Float32Array; n = 0;
+  idx: Uint32Array; ni = 0;
+  constructor() {
+    const s = meshPool.take();
+    this.a = s ? s.a : new Float32Array(ST * 2048); this.idx = s ? s.idx : new Uint32Array(4096);
+  }
   v(p: V, n: V, u: number, w: number, tone = 1, hue = 0, sway = 0) {
     if ((this.n + 1) * ST > this.a.length) { const b = new Float32Array(this.a.length * 2); b.set(this.a); this.a = b; }
     const a = this.a, o = this.n * ST;

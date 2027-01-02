@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { assetIO } from '../../core/assets-io';
 import { addLights, addShelter } from '../../render/lighting/shared/hooks';
 import type { BuildingIndex } from './api';
+import { leanBuildings } from '../../perf/mem/buildings/shed';
 import { roomsReady } from './rooms/load';
 import { roomsHeld } from './rooms/pin';
 import { buildBlock, buildErrors, buildPatch, tileDetail } from './core/build';
@@ -23,6 +24,7 @@ import type { BuildingMaterials, MaterialHook, TileMesh } from './render/materia
 import { PatchStream } from './render/patches';
 import type { PatchJob } from './render/patches';
 import type { WorkMsg } from './render/worker';
+import { SpareWorkers } from '../../perf/mem/workers/sidePools';
 
 /** Register a patch for the shared building material. Call before the runtime starts. */
 export function setBuildingMaterialHook(fn: MaterialHook) { materialHooks.push(fn); }
@@ -100,7 +102,7 @@ export class BuildingsRuntime {
     if (!o.only && o.fixedLod === undefined && index.file.far?.length) for (let q = 0; q < 4; q++) {
       const rows = index.file.far.filter((r) => ((r[0] > 0 ? 1 : 0) + (r[1] > 0 ? 2 : 0)) === q);
       if (!rows.length) continue;
-      const m = this.mats.createTile(buildHorizon(rows, rows[0][0], rows[0][1]), false); m.group.name = 'buildings:horizon';
+      const m = this.mats.createTile(buildHorizon(rows, rows[0][0], rows[0][1]), false, undefined, leanBuildings()); m.group.name = 'buildings:horizon';
       this.horizon.push(m); this.root.add(m.group); this.stats.tris += m.tris; this.stats.bytes += m.bytes;
     }
     const n = o.workers ?? (typeof Worker === 'undefined' ? 0 : Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 4) - 2)));
@@ -117,6 +119,8 @@ export class BuildingsRuntime {
       w.postMessage({ t: 'init', file: index.file, ground: [...index.entries.values()].map((e) => e.src.ground), overrides: [...index.overrides] } satisfies WorkMsg);
       this.pool.push(p);
     }
+    if (o.workers === undefined) this.spare = SpareWorkers.adopt(this.pool, () => new Worker(new URL('./render/worker.ts', import.meta.url), { type: 'module' }),
+      () => ({ t: 'init', file: index.file, ground: [...index.entries.values()].map((e) => e.src.ground), overrides: [...index.overrides] } satisfies WorkMsg));
     this.offs.push(index.onFrontageChange((id, m) => { const src = index.entries.get(id.slice(0, id.lastIndexOf('#'))); if (src) this.cells.get(src.src.tile)?.mesh?.setOpen(id, m); }));
     if (o.hero) {
       this.hero = new HeroRuntime(index, this.mats, { level: o.level, scale: o.scale, shadows: o.shadows, ...o.hero, onReplace: (ids) => this.swap(ids) });
@@ -189,7 +193,9 @@ export class BuildingsRuntime {
       for (const c of [sl.cell, sl.sky, sl.block]) c?.mesh?.setRangeVisible(sl.key, sl.shown === c);
     }
   }
+  private spare: SpareWorkers<Worker> | null = null;
   private pump() {
+    this.spare?.demand(this.queue.length);
     const cap = Math.max(1, this.pool.length * 2);
     while (this.inflight < cap && this.queue.length && !this.disposed) {
       const c = this.queue.shift()!; if (c.want < 0 || c.busy) continue;
@@ -322,6 +328,7 @@ export class BuildingsRuntime {
   setFrontageOpen(id: FrontageId, mode: OpenMode) { return this.index.setFrontageOpen(id, mode); }
   dispose() {
     this.disposed = true; this.hero?.dispose(); this.modules?.dispose(); for (const o of this.offs) o();
+    this.spare?.stop();
     for (const p of this.pool) p.w.terminate();
     for (const c of [...this.cells.values(), ...this.skies, ...this.blocks]) this.drop(c);
     for (const m of this.horizon) m.dispose();

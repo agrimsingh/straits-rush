@@ -1,5 +1,6 @@
 // Lean copies of textures that ship as plain images: capped in size and block-compressed on load.
 import * as THREE from 'three';
+import { shedTexture } from '../../../perf/mem/buildings/shed';
 import type { Codec, Mip, PackJob, TexKind } from './texpack-core';
 
 const IDLE_MS = 4000;
@@ -52,19 +53,19 @@ function codecFor(r: THREE.WebGLRenderer | null | undefined, kind: TexKind): Cod
   return has('WEBGL_compressed_texture_s3tc') && has('WEBGL_compressed_texture_s3tc_srgb') ? 'bc1' : 'raw';
 }
 
-function finish(t: THREE.Texture, kind: TexKind, raw: boolean) {
+function finish(t: THREE.Texture, kind: TexKind, raw: boolean, shed = true) {
   t.colorSpace = kind === 'color' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = raw; t.needsUpdate = true;
-  return t;
+  return shed ? shedTexture(t, 'packed maps') : t;
 }
 
 /** One mipmapped texture from an encoded image, no larger than `max`. */
-export async function leanImage(file: ArrayBuffer, type: string, kind: TexKind, max: number, r: THREE.WebGLRenderer | null, compress = true) {
+export async function leanImage(file: ArrayBuffer, type: string, kind: TexKind, max: number, r: THREE.WebGLRenderer | null, compress = true, shed = true) {
   const { codec, mips } = await run({ kind, codec: compress ? codecFor(r, kind) : 'raw', max, file, type }, []);
   const { data, width, height } = mips[0];
-  if (codec === 'raw') return { tex: finish(new THREE.DataTexture(data, width, height), kind, true), bytes: width * height * 5.3 };
+  if (codec === 'raw') return { tex: finish(new THREE.DataTexture(data, width, height), kind, true, shed), bytes: width * height * 5.3 };
   const t = new THREE.CompressedTexture(mips as any, width, height, codec === 'bc5' ? THREE.RED_GREEN_RGTC2_Format : THREE.RGB_S3TC_DXT1_Format);
-  return { tex: finish(t, kind, false), bytes: mips.reduce((s, m) => s + m.data.byteLength, 0) };
+  return { tex: finish(t, kind, false, shed), bytes: mips.reduce((s, m) => s + m.data.byteLength, 0) };
 }
 
 /** A compressed array of square colour layers, or null where the GPU lacks the format. Consumes `px`. */
