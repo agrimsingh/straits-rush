@@ -276,6 +276,8 @@ export class GlBackend {
         let drew = false;
         if (this.warmDraw && group.length) try { drew = this.drawOnce(group); } catch (err) { this.warmDraw = false; console.warn('[perf] warm draw disabled', err); }
         if (drew) await this.fence(500);
+        // Without parallel compiles the next group would otherwise follow in the same task.
+        else if (!this.parallel && group.length && this.line.length) await new Promise((ok) => setTimeout(ok, 0));
         for (const e of ended) e();
       }
     } finally { this.draining = false; }

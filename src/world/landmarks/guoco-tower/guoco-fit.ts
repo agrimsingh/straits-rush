@@ -4,6 +4,7 @@
 // floor between them. Unlit glass keeps faint slab lines and columns so the facade stays readable.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { canvasTexture } from '../_kit/kit';
 import { TOP } from './plan';
 
@@ -38,8 +39,8 @@ async function loadFit() {
     fitUniforms.uGfMap.value = t;
   } catch (e) { console.warn('guoco-tower: light atlas unavailable', e); }
 }
-// Loaded before the shader exists, so the first frame and the texture packer see the atlas.
-await loadFit();
+// Settles before the landmark builds, so the first frame and the texture packer see the atlas.
+moduleLoad(loadFit());
 
 const f = (v: number) => v.toFixed(4);
 const R = (i: number) => `vec4(${[i / 4, 0, 0.25, 1].map((v) => v.toFixed(6)).join(', ')})`;

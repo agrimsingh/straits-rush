@@ -3,6 +3,7 @@
 // replaces only the daylight colour, so the night light of sail-light.ts stays as it is.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 
 const ATLAS = 'landmarks/the-sail/sail-mat-v3.webp';
 /** The field of mirrored surroundings sits in the top right of the file. */
@@ -37,8 +38,9 @@ async function loadMat(): Promise<boolean> {
     return true;
   } catch (e) { console.warn('the-sail material atlas unavailable', e); return false; }
 }
-/** Loaded before the material exists, so the first frame and the texture packer see the atlas. */
-export const MAT_READY = await loadMat();
+/** Settles before build.ts is imported (see earlyModules in _kit/moduleload.ts), so the material can read it. */
+export let MAT_READY = false;
+moduleLoad(loadMat().then((ok) => { MAT_READY = ok; }));
 
 export const MAT_PARS = /* glsl */`uniform sampler2D uSmField;
 const vec2 uSmDay = vec2(0.82, 0.45); // x gain, y share of indirect light

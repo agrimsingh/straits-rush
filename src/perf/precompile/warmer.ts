@@ -57,7 +57,7 @@ export class Warmer implements PrewarmBackend, PrewarmService {
   constructor(private ctx: WorldContext, private hub: PrewarmHub) {
     this.gl = new GlBackend(ctx.renderer, ctx.scene, () => this.cam(), 500);
     this.gl.onForeign = (ps) => { this.unsettled.push(...ps); };
-    if (ctx.services?.get('firstDraws')) this.gl.drawGroup = 4;
+    this.gl.drawGroup = this.gl.parallel ? 4 : 2;
     // A warm draw can hold up the GPU process for hundreds of milliseconds, which shows as a stall in the menu.
     if (ctx.params?.menu && !ctx.sandbox) {
       this.gl.held = [];

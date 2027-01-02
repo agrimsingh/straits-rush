@@ -92,7 +92,8 @@ function amd(s: string): GpuClass {
     return g('amd', 'discrete', m[0].toUpperCase(), v);
   }
   if ((m = s.match(/rx\s*([45])(\d)0/))) return g('amd', 'discrete', `RX ${m[1]}${m[2]}0`, [1.5, 1.3, 1.15, 0.6][Math.min(3, 9 - Number(m[2]))]);
-  if (/rx vega|radeon vii/.test(s)) return g('amd', 'discrete', 'Radeon RX Vega', 2.3);
+  // RX Vega 10 and 11 are Ryzen integrated parts; Mesa's `vega10` codename is the discrete chip.
+  if (/radeon vii/.test(s) || (/rx vega/.test(s) && !/rx vega\s*(\d|1[0-2])\b/.test(s))) return g('amd', 'discrete', 'Radeon RX Vega', 2.3);
   if ((m = s.match(/\b(8\d{3})s\b/))) return g('amd', 'integrated', `Radeon ${m[1]}S`, m[1] === '8060' ? 3.5 : 3);
   if ((m = s.match(/\b([6-9])(\d)0m\b/))) {
     const key = m[1] + m[2];
@@ -112,6 +113,8 @@ function intel(s: string): GpuClass {
   let m: RegExpMatchArray | null;
   if (/arc/.test(s)) {
     if ((m = s.match(/\ba(\d)(\d)0\s*(m)?|dg2/))) { const c = m[1] ? Number(m[1]) : 7; return g('intel', 'discrete', `Arc ${m[0].toUpperCase()}`, (c >= 7 ? 3 : c >= 5 ? 2.5 : 1.1) * (m[3] ? 0.8 : 1)); }
+    // B3x0 parts are integrated (Panther Lake).
+    if ((m = s.match(/\bb3(\d)0/))) return g('intel', 'integrated', `Arc B3${m[1]}0`, Number(m[1]) >= 9 ? 1.6 : 1.4);
     if ((m = s.match(/\bb(\d)(\d)0/))) return g('intel', 'discrete', `Arc B${m[1]}${m[2]}0`, Number(m[1]) >= 7 ? 4.5 : 3.6);
     if ((m = s.match(/\b1([34])0([vt])/))) return g('intel', 'integrated', `Arc 1${m[1]}0${m[2].toUpperCase()}`, (m[2] === 'v' ? 1.2 : 1.25) * (m[1] === '3' ? 0.85 : 1));
     return g('intel', 'integrated', 'Intel Arc', 1, 0.7);
@@ -184,6 +187,8 @@ export interface DeviceInfo {
   height?: number;
   dpr?: number;
   mobile?: boolean;
+  /** Safari or another WebKit browser. */
+  webkit?: boolean;
   maxTextureSize?: number;
   /** Relative score measured by the GPU probe (reference = 1). */
   probeScore?: number;
@@ -238,6 +243,12 @@ export function initialScale(score: number | null | undefined, tier: QualityTier
   return Math.max(tierBudget(tier).renderScaleMin, Math.round(Math.sqrt(px) * 20) / 20);
 }
 
+/**
+ * Highest automatic tier in WebKit, which kills a tab at 8 GB. Raise it here once the game's footprint shrinks;
+ * cached picks keep the old cap until CACHE_VERSION changes.
+ */
+export const SAFARI_CAP: QualityTier = 'low';
+
 export function tierCaps(d: DeviceInfo, gpu: GpuClass): { cap: QualityTier; caps: string[] } {
   let cap: QualityTier = 'ultra';
   const caps: string[] = [];
@@ -246,14 +257,16 @@ export function tierCaps(d: DeviceInfo, gpu: GpuClass): { cap: QualityTier; caps
   const mem = d.memoryGB ?? 0, cores = d.cores ?? 0;
   // 8 is the ceiling many browsers report, so it cannot rule out ultra.
   if (mem > 0) {
-    if (mem <= 2) lim('low', 'ram'); else if (mem <= 4) lim(d.mobile ? 'low' : 'medium', 'ram'); else if (mem > 8 && mem < 12) lim('high', 'ram');
+    if (mem <= 4) lim('low', 'ram'); else if (mem > 8 && mem < 12) lim('high', 'ram');
   }
   if (cores > 0 && !d.mobile) {
     // Safari reports at most a few cores for privacy, so a strong masked Apple GPU is not held back by that.
     const masked = gpu.vendor === 'apple' && gpu.confidence <= 0.3 && (d.probeScore ?? 0) >= TIER_THRESHOLDS.high;
     if (cores <= 2) lim('low', 'cores'); else if (cores <= 4 && !masked) lim('medium', 'cores');
   }
-  if (d.mobile || gpu.kind === 'mobile') lim('medium', 'mobile');
+  if (d.webkit && !(mem > 0)) lim(SAFARI_CAP, 'safari');
+  // Desktops with a mobile-class GPU keep the looser cap.
+  if (d.mobile) lim('low', 'mobile'); else if (gpu.kind === 'mobile') lim('medium', 'mobile');
   if (d.maxTextureSize && d.maxTextureSize < 8192) lim(d.maxTextureSize < 4096 ? 'low' : 'medium', 'maxTexture');
   if (gpu.confidence <= 0.3 && !d.probeScore) lim('medium', 'unknown');
   return { cap, caps };

@@ -2,6 +2,7 @@
 import { firstBake } from '../bake/live';
 import { deferHostLoads } from '../hostload';
 import type { BakeSpec } from '../bake/spec';
+import { importLandmark } from '../moduleload';
 import { setShaderTier } from '../material';
 import type { LandmarkMeta, Lod, QualityTier } from '../pure';
 import { buildLod, type LandmarkBuild, type LandmarkDef, type LandmarkEnv } from '../runtime';
@@ -32,7 +33,7 @@ function load(id: string): Promise<LandmarkDef> {
     d = (async () => {
       const at = (f: string) => `../../${id}/${f}.ts`;
       if (!metas[at('meta')] || !builds[at('build')]) throw new Error('no module');
-      const [m, b, k] = await Promise.all([metas[at('meta')](), builds[at('build')](), bakes[at('bake')]?.()]);
+      const [m, b, k] = await importLandmark(id, () => Promise.all([metas[at('meta')](), builds[at('build')](), bakes[at('bake')]?.()]));
       const def: LandmarkDef = { ...m.default, ...b.default };
       if (!def.bake && k) def.bake = k.default;
       return def;

@@ -3,6 +3,7 @@
 // hull-light.ts runs it for the night hull. Geometry is untouched, so existing bakes stay valid.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { canvasTexture } from '../_kit/kit';
 
 const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
@@ -23,7 +24,7 @@ async function load() {
     hullBakeUniforms.uHb.value = t;
   } catch (e) { console.warn('marina-bay-sands: hull bake unavailable', e); }
 }
-await load();
+moduleLoad(load());
 
 export const HULL_BAKE_PARS = /* glsl */`
 uniform sampler2D uHb;

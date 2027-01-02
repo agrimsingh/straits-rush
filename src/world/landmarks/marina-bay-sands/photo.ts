@@ -2,6 +2,7 @@
 // Geometry is untouched, so existing bakes stay valid. Nothing above the tower tops is affected.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { canvasTexture } from '../_kit/kit';
 import { BAY_OFF } from './baylook';
 import { FLOOR, LOBBIES } from './forecourt';
@@ -39,8 +40,8 @@ async function loadPhotos() {
     photoUniforms.uPh.value = t;
   } catch (e) { console.warn('marina-bay-sands: night atlas unavailable', e); }
 }
-// Loaded before the shaders exist, so the first frame and the texture packer see the atlas.
-await loadPhotos();
+// Settles before the landmark builds, so the first frame and the texture packer see the atlas.
+moduleLoad(loadPhotos());
 
 export const PHOTO_PARS = /* glsl */`
 uniform sampler2D uPh;

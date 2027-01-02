@@ -1,5 +1,7 @@
 import { asGoals, asTier } from './records';
 import { Rng } from '../../core/rng';
+import { beforeLaunch, launchFailed, launchStarted } from '../../safeguards/launch';
+import { holdForSettle, wantsStartHold } from '../../safeguards/startHold';
 import type { GameOptions, RaceSession } from '../../core/world-types';
 import type { RacerSetup } from '../../sim/sim';
 import { arriveInside, playArea } from '../map/edge';
@@ -97,6 +99,7 @@ export class GameFlow implements Flow {
     else ui.reset();
     try {
       await wait(quick ? 0 : 120);
+      if (!(await beforeLaunch(ui.ctx, opts, quick))) { this.fromMenu = false; g.stop(); ui.reset('home'); return; }
       this.loading = 0.1;
       const creep = setInterval(() => { this.loading = Math.max(this.loading, 0.1 + 0.5 * Math.min(1, g.startProgress ?? 0)); }, 100);
       try { await (quick ? g.start(opts) : (g as { start(o: GameOptions, settles: boolean): Promise<unknown> }).start(opts, true)); } finally { clearInterval(creep); }
@@ -104,7 +107,7 @@ export class GameFlow implements Flow {
       if (!quick) {
         g.setInput({}, ui.ctx.race?.focus);
         const app = g as any, t0 = performance.now();
-        if (ui.race && ui.race.sim.status.phase === 'countdown') g.pause(true);
+        holdForSettle(g, ui.race, wantsStartHold(ui.ctx.params));
         const limit = 12000 + (app.rampMs ? app.rampMs + 2000 : 0);
         const tick = setInterval(() => {
           const p = g.settleProgress ?? 1 - Math.exp((t0 - performance.now()) / (limit / 3));
@@ -119,10 +122,12 @@ export class GameFlow implements Flow {
         g.pause(false);
       }
       ui.reset();
+      launchStarted(ui.ctx, opts);
     } catch (err) {
       console.error('[ui] launch failed', err);
       ui.toast({ text: 'That race could not start', sub: String((err as Error)?.message ?? err), tone: 'bad', duration: 5 });
       this.fromMenu = false; g.stop(); ui.reset('home');
+      launchFailed(ui.ctx, opts, err);
     } finally { this.busy = false; }
   }
 

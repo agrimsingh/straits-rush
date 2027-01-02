@@ -3,6 +3,7 @@
 // existing shaders and leaves the night look alone.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import type { Vec2 } from '../_kit/kit';
 import { F1, F2, F3, ORIGIN, T1, T2, T3, type TowerFrame } from './layout';
 import { along, sides, slice, type Side } from './shape';
@@ -34,7 +35,7 @@ async function loadFront() {
     FL_UNIFORMS.uFlTex.value = t;
   } catch (e) { console.warn('mbfc frontage atlas unavailable', e); }
 }
-await loadFront();
+moduleLoad(loadFront());
 
 /** Tags for exterior finishes, carried in lmU1.x: soffit, fascia, posts, sign fins, totems, steel, stone. */
 const TAGS: Record<number, number> = {

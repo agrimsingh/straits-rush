@@ -1,4 +1,5 @@
 /** Non-blocking per-frame GPU timing through EXT_disjoint_timer_query_webgl2. */
+import { glQueries } from '../readback';
 
 interface TimerExt { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number }
 
@@ -12,8 +13,8 @@ export class GpuTimer {
 
   private constructor(private gl: WebGL2RenderingContext, private ext: TimerExt) {}
 
-  static create(gl: WebGL2RenderingContext | WebGLRenderingContext | null | undefined): GpuTimer | null {
-    if (!gl || !('createQuery' in gl)) return null;
+  static create(gl: WebGL2RenderingContext | WebGLRenderingContext | null | undefined, queries = glQueries.on): GpuTimer | null {
+    if (!queries || !gl || !('createQuery' in gl)) return null;
     try {
       const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExt | null;
       return ext ? new GpuTimer(gl, ext) : null;

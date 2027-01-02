@@ -9,7 +9,7 @@ export const CACHE_KEY = 'straits-rush.perf.auto';
 export const PREFS_KEY = 'straits-rush.perf.prefs';
 /** Settings blob owned by the UI; its `quality` field wins when it names a tier. */
 export const UI_SETTINGS_KEY = 'straits-rush.settings';
-export const CACHE_VERSION = 5;
+export const CACHE_VERSION = 6;
 /** How long a step-down learned in play holds before the earlier tier is tried again. */
 export const DROP_TTL_MS = 3 * 24 * 3600 * 1000;
 export const CACHE_TTL_MS = 30 * 24 * 3600 * 1000;

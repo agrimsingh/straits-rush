@@ -12,6 +12,7 @@ import type { BakeSpec } from './bake/spec';
 import { admit, budget, wantsProxy } from './budget';
 import { noteJob, releaseArrays, releaseStats } from './cpurelease';
 import { setSinglePassGlass } from './glasspass';
+import { importLandmark } from './moduleload';
 import { installMirrorLod, mirrorStats } from './mirror';
 import { Offload } from './offload/client';
 import { levelBytes, Residency } from './residency';
@@ -38,7 +39,7 @@ export type KitLandmarkModule = LandmarkModule & { meta: EngineMeta; load(): Pro
 export async function loadDef(meta: EngineMeta): Promise<LandmarkDef> {
   const l = builds[`../${meta.id}/build.ts`];
   if (!l) throw new Error(`missing src/world/landmarks/${meta.id}/build.ts`);
-  const [b, bake] = await Promise.all([l(), bakes[`../${meta.id}/bake.ts`]?.()]);
+  const [b, bake] = await importLandmark(meta.id, () => Promise.all([l(), bakes[`../${meta.id}/bake.ts`]?.()]));
   const def: LandmarkDef = { ...meta, ...b.default };
   if (!def.bake && bake) def.bake = bake.default;
   const proto = protoOn && protos[`./bake/proto/${meta.id}.ts`];

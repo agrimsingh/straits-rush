@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { isWebKit } from '../../core/browser';
 import type { GameParams } from '../../core/params';
 import type { OcclusionSource, OcclusionStats } from './culler';
 
@@ -19,12 +20,14 @@ type GateParams = Pick<GameParams, 'raw' | 'manual' | 'cam' | 'view' | 'sandbox'
  * Why culling stays off, or null. Results depend on GPU timing, so captures keep every draw.
  * `occlusion=0` disables; `occlusion=1` also enables it for fixed `cam` and `view` shots taken live.
  */
-export function occlusionBlock(p: GateParams): string | null {
+export function occlusionBlock(p: GateParams, webkit = isWebKit()): string | null {
   const q = p.raw, v = q.get('occlusion')?.toLowerCase();
   if (v !== undefined && ['0', 'false', 'off', 'no'].includes(v)) return 'occlusion=0';
   if (p.manual || (q.has('capture') && !['0', 'false', 'off', 'no'].includes(q.get('capture')!))) return 'capture';
   if (p.sandbox !== undefined || q.has('sandbox') || q.has('scene')) return 'sandbox';
   if (v === '1') return null;
+  // WebKit can deadlock in `endQuery`.
+  if (webkit) return 'webkit';
   if (p.cam || q.has('cam')) return 'cam';
   if (p.view || q.has('view')) return 'view';
   return null;

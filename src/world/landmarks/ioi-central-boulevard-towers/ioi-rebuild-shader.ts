@@ -4,6 +4,7 @@
 // Colours are exposed scene-linear values: 0.2 is mid grey, 1.0 a bright white.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { canvasTexture, extendUber, surface, type Surface, type SurfaceSpec } from '../_kit/kit';
 import { EAST, FRAME, WEST } from './layout';
 import { LOOK } from './ioi-rebuild-look';
@@ -36,8 +37,8 @@ async function loadAtlas(): Promise<void> {
     uniforms.uRbMap.value = t;
   } catch (e) { console.warn('ioi-central-boulevard-towers: atlas unavailable', e); }
 }
-// Loaded before the shader exists, so the first frame and the texture packer see the atlas.
-await loadAtlas();
+// Settles before the landmark builds, so the first frame and the texture packer see the atlas.
+moduleLoad(loadAtlas());
 
 const PARS = /* glsl */`
 uniform sampler2D uRbMap;

@@ -2,6 +2,7 @@
 // podium shader. Night colours are display-referred, on the same scale as the street-level lighting around them.
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
+import { moduleLoad } from '../_kit/moduleload';
 import { canvasTexture } from '../_kit/kit';
 import { bayLit } from './baylook';
 import { BOX_TOP, CAN_Y, isExpo, LEDGE0, LEDGE1, RALL, U0, UP } from './mbs-race-rebuild-plan';
@@ -47,7 +48,7 @@ async function load() {
     rbUniforms.uRbTex.value = t;
   } catch (e) { console.warn('marina-bay-sands: frontage atlas unavailable', e); }
 }
-await load();
+moduleLoad(load());
 
 /** Atlas rectangles in pixels from the top left: x, y, w, h. */
 export type Rect = [number, number, number, number];

@@ -1,6 +1,7 @@
 import type { GameParams } from '../../core/params';
 import type { QualityTier } from '../../core/quality';
 import { classifyDevice, classifyGpu, type DeviceClass, type DeviceInfo } from './classify';
+import { applyRecovery } from '../../safeguards/recovery';
 import { wantsCinematic } from '../cinematic';
 import { createProbeContext, readDevice, releaseContext, runGpuProbe } from './probe';
 import { CACHE_VERSION, cacheKey, evaluationGate, featureGate, loadCache, loadPrefs, savedChoice, resolveQuality, saveCache, type CachedAuto, type KeyValueStore, type ResolvedQuality } from './settings';
@@ -71,6 +72,11 @@ export function preselectQuality(params: GameParams): QualityTier | undefined {
 export function takePreselection(): Selection | null { const s = early; early = null; return s; }
 
 export function selectStartupQuality(params: GameParams, fallback: QualityTier = 'medium', env: SelectEnv = {}): Selection {
+  const sel = chooseQuality(params, fallback, env);
+  return sel.active ? applyRecovery(sel, env.store === undefined ? browserStorage() : env.store, (env.now ?? Date.now)()) : sel;
+}
+
+function chooseQuality(params: GameParams, fallback: QualityTier, env: SelectEnv): Selection {
   const store = env.store === undefined ? browserStorage() : env.store;
   const wd = env.webdriver ?? isAutomated();
   const auto = featureGate(params, 'autoq', wd);
