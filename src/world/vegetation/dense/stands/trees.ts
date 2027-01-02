@@ -7,7 +7,7 @@ import {
   BufferAttribute, DynamicDrawUsage, Frustum, Group, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute,
   Matrix4, Mesh, Sphere, Vector3, type Camera, type CompressedTexture, type Material,
 } from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../../perf/mem/loaders/ktx2';
 import { AssetPack, assetIO } from '../../../../core/assets-io';
 import type { WorldContext } from '../../../../core/world-types';
 import type { AtlasManifest, PlantLod } from '../../core/model';

@@ -1,6 +1,7 @@
 // Streams near-detail cells around the camera. Far geometry of many cells shares one batch per
 // chunk; cells showing their near level drop out of its colour pass but keep casting shadows.
 import * as THREE from 'three';
+import { buildOnce, emptyGeo } from '../../perf/mem/dressing/park';
 import { Ctx, LAYERS, LOD_CELL, type LodCell } from './ctx';
 import { cutTriangles } from './cut';
 import { Geo, clamp } from './geo';
@@ -80,7 +81,7 @@ export class LodStream {
       this.batches.push({ b, layer, cells: new Set(parts.map((p) => p[0])) });
     }
     // The batches hold their own copies now.
-    for (const c of this.cells) { c.src.far = new Geo(); c.src.fence = new Geo(); }
+    for (const c of this.cells) { c.src.far = emptyGeo(new Geo()); c.src.fence = emptyGeo(new Geo()); }
   }
 
   get farMeshes() { return this.batches.filter((x) => x.layer === 'solid').map((x) => x.b.mesh); }
@@ -123,7 +124,7 @@ export class LodStream {
       if (performance.now() > until) return;
     }
     this.light(c.work);
-    const m = new THREE.Mesh(c.work.build(), this.material);
+    const m = new THREE.Mesh(buildOnce(c.work), this.material);
     c.near = m;
     for (const k of this.cuts) if (k.layers.includes('solid')) this.cutNear(c, k);
     m.name = `trackside-hero-near-${c.i}`; m.matrixAutoUpdate = false; m.receiveShadow = true; m.visible = false;

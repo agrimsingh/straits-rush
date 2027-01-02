@@ -1,0 +1,24 @@
+{
+  "provisional": false,
+  "comment": "Peak process memory (largest Chrome renderer + GPU process) in MiB, per quality tier. See scripts/qa/MEMORY.md.",
+  "budgetMiB": {
+    "low": 6000,
+    "medium": 7000,
+    "high": 10500,
+    "ultra": 14000,
+    "default": 7000
+  },
+  "judge": "median",
+  "quality": "auto",
+  "runs": 1,
+  "compareRuns": 3,
+  "warmup": true,
+  "warmupSeconds": 5,
+  "menuSeconds": 12,
+  "raceSeconds": 20,
+  "window": [1280, 800],
+  "sampleMs": 500,
+  "cooldownSeconds": 3,
+  "timeouts": { "boot": 180, "menu": 120, "load": 300, "countdown": 90 },
+  "inGate": false
+}

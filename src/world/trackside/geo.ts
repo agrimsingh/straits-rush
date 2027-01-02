@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { listLength, parkGeo } from '../../perf/mem/dressing/park';
 import type { Vec3 } from './contract';
 
 export type V3 = [number, number, number];
@@ -284,7 +285,7 @@ export class Geo {
     }
   }
 
-  get triangles() { return this.idx.length / 3; }
+  get triangles() { return listLength(this) / 3; }
 
   /** Move the triangles accepted by `take` (given their centroid and first vertex) into a new buffer. */
   split(take: (x: number, y: number, z: number, v: number) => boolean, out = new Geo()): Geo {
@@ -317,6 +318,7 @@ export class Geo {
     g.setAttribute('aLit', new THREE.BufferAttribute(this.lit.out(), 2));
     g.setIndex(new THREE.BufferAttribute(this.count > 65535 ? new Uint32Array(this.idx) : new Uint16Array(this.idx), 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
+    parkGeo(this, g);
     return g;
   }
 }

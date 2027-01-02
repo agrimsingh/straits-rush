@@ -1,4 +1,5 @@
 /** Draws visitors inside malls, museums, temples and conservatories, dressed for each and doing what people do there. */
+import { freeMesh } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
 import type { QualitySettings } from '../../../core/quality';
@@ -106,6 +107,7 @@ export async function createIndoor(host: SeamHost, base: NearLayer | null, more 
   const man = await assetIO.tryJson<Manifest>(`${PACK}/pedfit.json`);
   if (!man || man.v !== 1 || !man.people?.length) return null;
   const [bin, alb, msk] = await Promise.all(['pedfit.bin', 'pedfit.webp', 'mask.webp'].map((f) => assetIO.read(`${PACK}/${f}`)));
+  const got = bin!.byteLength + alb!.byteLength + msk!.byteLength;
   const [geo, A, M] = await Promise.all([decode(man, bin!), loadAtlas(ctx.renderer, alb!, true, false), loadAtlas(ctx.renderer, msk!, false, false)]);
   const people = [...man.people];
   tailor(man, geo);
@@ -115,6 +117,7 @@ export async function createIndoor(host: SeamHost, base: NearLayer | null, more 
   const look: [{ value: THREE.Vector4 }, { value: THREE.Vector4 }] = [{ value: new THREE.Vector4() }, { value: new THREE.Vector4() }];
   const held2 = more ? [...things(), ...wares()] : things();
   const first = new Batch(man, geo, A.tex, M.tex, 400, 420000, cascades, held2, 0, look), batch = new Pair(first);
+  freeMesh(geo, 'indoor'); first.settle();
   first.mesh.name = 'characters-indoor'; first.caster.name = 'characters-indoor-shadow';
   const feet = new FootShadows(160);
   feet.mesh.matrixAutoUpdate = false;
@@ -174,6 +177,7 @@ export async function createIndoor(host: SeamHost, base: NearLayer | null, more 
     if (!o) return;
     if (gone) { o.A.tex.dispose(); o.M.tex.dispose(); return; }
     const b = new Batch(o.man, o.geo, o.A.tex, o.M.tex, 400, 420000, cascades, held2, 0, look);
+    freeMesh(o.geo, 'indoor'); b.settle();
     b.mesh.name = 'characters-indoor2'; b.caster.name = 'characters-indoor2-shadow';
     host.root.add(b.mesh, b.caster);
     other = o; batch.join(b); people.push(...o.man.people);
@@ -753,7 +757,7 @@ export async function createIndoor(host: SeamHost, base: NearLayer | null, more 
       let n = 0;
       for (const e of queue) if (e.lvl >= 0) { n++; acts['+' + e.baked.name] = (acts['+' + e.baked.name] ?? 0) + 1; }
       return { bodies: people.length, figures: batch.n, extra: n, triangles: batch.tris, perLod: [...per], textureMB: +((A.bytes + M.bytes + (other ? other.A.bytes + other.M.bytes : 0)) / 1048576).toFixed(2), format: A.format, hall: inHall, late,
-        geometryMB: +(batch.bytes / 1048576).toFixed(2), downloadMB: +((bin!.byteLength + alb!.byteLength + msk!.byteLength + (other?.bytes ?? 0)) / 1048576).toFixed(2), cpuMs: +cpu.toFixed(3), proven: batch.proven, broken: batch.broken, acts };
+        geometryMB: +(batch.bytes / 1048576).toFixed(2), downloadMB: +((got + (other?.bytes ?? 0)) / 1048576).toFixed(2), cpuMs: +cpu.toFixed(3), proven: batch.proven, broken: batch.broken, acts };
     },
     list: () => [...shown.map((t) => ({ uid: t.uid, id: people[t.c!.i]!.id, x: t.x, y: t.y, z: t.z, lvl: t.lvl, act: t.part?.live ? t.part.baked.name : 'walk' })),
       ...queue.filter((e) => e.lvl >= 0).map((e) => ({ uid: -1, id: people[e.c.i]!.id, x: e.role.x, y: e.y, z: e.role.z, lvl: e.lvl, act: e.baked.name }))],

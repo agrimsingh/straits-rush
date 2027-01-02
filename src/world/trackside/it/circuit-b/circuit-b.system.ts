@@ -62,7 +62,7 @@ export default (): GameSystem => {
       if (race.track.def.id !== 'marina-night' || (h > 6.5 && h < 19.3)) return;
       const my = gen, kit = ctx.services.get('trackside') as Trackside | undefined, rec = lastRecord();
       if (!kit?.cut || !rec) return;
-      const [pack] = await Promise.all([loadPack(), kit.ready?.catch(() => {})]);
+      const [pack] = await Promise.all([loadPack(ctx), kit.ready?.catch(() => {})]);
       if (!pack || my !== gen) return;
       const L: Live = (live = { rec, kit, pack, mods: new Modules(pack), look: LOOKS[ctx.params.raw.get(FLAG) ?? ''] ?? LOOKS[DEFAULT]!, hosts: [], undo: [], stale: true, ms: 0 });
       race.root.add(L.mods.group);

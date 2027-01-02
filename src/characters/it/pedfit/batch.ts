@@ -1,4 +1,5 @@
 /** Every fitted body and prop in one draw. Vertices live in a texture; each figure owns a row of pose data. */
+import { fixed } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { env, extendMaterial, inject } from '../../../render/lighting/shared';
 import { B_BAG, BIND } from '../../../world/crowds/people/rig';
@@ -223,6 +224,8 @@ export class Batch {
   into = -1; sink: { add(p: Piece): void } | null = null;
   get rows() { return this.instTex; }
   /** Reads a stored vertex back, so the decoded meshes need not be kept. */
+  /** Lets the CPU copy of the vertices go once uploaded. Not for batches that hand out a reader. */
+  settle() { fixed(this.store, 'pedfit'); }
   reader() { const W = this.store.image.data as Uint32Array; return (i: number, pos: Float32Array, p: number, attr: Float32Array, a: number) => readVertex(W, i, pos, p, attr, a); }
   add(p: Piece, full = p) { if (this.sink) this.sink.add(p); else this.main.add(p, this.row, full); }
   cast(p: Piece) { this.shade.add(p, this.row); }

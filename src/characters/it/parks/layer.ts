@@ -1,4 +1,5 @@
 /** Draws people at leisure in parks by day as closed 3D bodies fitted to generated people. */
+import { freePack } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
 import type { WorldContext } from '../../../core/world-types';
@@ -39,6 +40,7 @@ export async function loadLayer(ctx: WorldContext) {
   const M: Manifest = await pk.json('bodies.json');
   const [g, t, im, rm, rb, ra, rk] = await Promise.all([pk.read('bodies.bin'), pk.read('topo.bin'), pk.read('bodies.webp'), pk.json('pedfit.json'), pk.read('pedfit.bin'), pk.read('pedfit.webp'), pk.read('mask.webp')]);
   const [D, atlas, RG] = await Promise.all([decode(M as unknown as Coded, g, t), loadAtlas(ctx.renderer, im, true, false, 1, false, true), loadRigged(ctx.renderer, rm as RigManifest, rb, ra, rk)]);
+  freePack(pk, 'parks');
   const bodies = [...M.bodies, ...RG.M.people.map(riggedBody)];
 
   return (inner: CrowdRenderer) => {

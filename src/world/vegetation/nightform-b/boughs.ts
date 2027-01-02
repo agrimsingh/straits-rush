@@ -1,5 +1,6 @@
 /** Draws the park trees with the atlas and shading of the floodlit bough trees that stand around them. */
 import * as THREE from 'three';
+import { ParkBatch } from '../../../perf/mem/dressing/trees';
 import { AssetPack, assetIO } from '../../../core/assets-io';
 import type { Tone } from '../../../render/lighting/photo/shade/tone';
 import { indexArray } from '../gpumem/narrow';
@@ -7,7 +8,7 @@ import { holdAtlas, type Lean } from '../nightbough/atlas';
 import { LOOKS, nightMaterial } from '../nightbough/material';
 import { Rig } from '../nightbough/rig';
 import type { Plan, Plant } from './layout';
-import { Rng, ST, clamp, norm, sub, type V } from './mesh';
+import { Rng, ST, meshPool, clamp, norm, sub, type V } from './mesh';
 import { growPark, type ParkForm } from './park';
 
 const PACK = 'vegetation/nightbough.pack.bin';
@@ -48,7 +49,9 @@ export async function boughs(plan: Plan, o: {
   const got = plan.plants.map((pl) => rig.at(pl.p[0], pl.p[1] + Math.min(pl.h * 0.65, 11), pl.p[2], pl.w / 2));
   const most = Math.max(0.5, ...got.map((g) => g.e));
 
-  const P: number[] = [], U: number[] = [], L: number[] = [], Rl: number[] = [], A: number[] = [], I: number[] = [], who: number[] = [];
+  const tight = table ? ParkBatch.make(plan.plants.length) : null, A: number[] = [];
+  const { P, U, L, Rl, I, who } = tight ? tight.lists() : { P: [] as number[], U: [] as number[], L: [] as number[], Rl: [] as number[], I: [] as number[], who: [] as number[] };
+  meshPool.begin();
   // Geometry is already turned and scaled, so every tree shares one frame.
   const perTree = (i: number, count: number, v: number[]) => {
     if (table) { rows.set(v, i * 16); for (let k = 0; k < count; k++) who.push(i); } else for (let k = 0; k < count; k++) A.push(...v);
@@ -123,14 +126,18 @@ export async function boughs(plan: Plan, o: {
         rs.push([I.length, m.ni]);
         for (let v = 0; v < m.ni; v++) I.push(n + m.idx[v]);
         n += m.n;
+        meshPool.give(m);
       }
     }
     trees.push({ c: new THREE.Vector3(pl.p[0], pl.p[1] + h / 2, pl.p[2]), r: Math.max(rad, h / 2) + 2 });
     if (performance.now() - last > 8) { await o.rest(); last = performance.now(); }
   }
 
-  const g = new THREE.BufferGeometry();
-  if (table) {
+  meshPool.end();
+  const g = new THREE.BufferGeometry(), kept = tight?.finish(g, n);
+  if (kept) {
+    // filled above
+  } else if (table) {
     const Q = new Float32Array(n * 4);
     for (let v = 0; v < n; v++) { Q[v * 4] = P[v * 3]; Q[v * 4 + 1] = P[v * 3 + 1]; Q[v * 4 + 2] = P[v * 3 + 2]; Q[v * 4 + 3] = who[v]; }
     g.setAttribute('nfP', new THREE.BufferAttribute(Q, 4));
@@ -142,10 +149,12 @@ export async function boughs(plan: Plan, o: {
     const per = new THREE.InterleavedBuffer(Float32Array.from(A), 16);
     ['nfA', 'nfB', 'nfC', 'nfD'].forEach((k, j) => g.setAttribute(k, new THREE.InterleavedBufferAttribute(per, 4, j * 4)));
   }
-  g.setAttribute('nfL', new THREE.Uint8BufferAttribute(L, 4, true));
-  g.setAttribute('nfR', new THREE.Int8BufferAttribute(Rl, 4, true));
+  if (!kept) {
+    g.setAttribute('nfL', new THREE.Uint8BufferAttribute(L, 4, true));
+    g.setAttribute('nfR', new THREE.Int8BufferAttribute(Rl, 4, true));
+  }
   const cap = ranges.reduce((a, r) => a + r[0][1], 0);
-  const all = Uint32Array.from(I), index = new THREE.BufferAttribute(table ? indexArray(n, cap) : new Uint32Array(cap), 1).setUsage(THREE.DynamicDrawUsage);
+  const all = kept ?? Uint32Array.from(I), index = new THREE.BufferAttribute(table ? indexArray(n, cap) : new Uint32Array(cap), 1).setUsage(THREE.DynamicDrawUsage);
   g.setIndex(index); g.setDrawRange(0, 0);
   const mesh = new THREE.Mesh(g, material);
   mesh.name = 'nightform-b-park'; mesh.frustumCulled = false; mesh.matrixAutoUpdate = false; mesh.renderOrder = -5;

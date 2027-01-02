@@ -4,6 +4,9 @@
  */
 import * as THREE from 'three';
 import { forgetFailure } from '../../../core/loadGuard';
+import { vehiclesSave } from '../../../perf/mem/vehicles/gate';
+import { fixed } from '../../../perf/mem/vehicles/fixed';
+import { lazyLevels, refetcher, shared, type LazyLods } from '../../../perf/mem/vehicles/lazyLods';
 import type { V3 } from '../../core/fit';
 import type { BuildOpts, KartInstance, KartModelDef, Lod, VehicleEnv } from '../../core/types';
 import { assembleKart, defineKart, type KartSpec } from '../../karts/kit/assemble';
@@ -11,14 +14,35 @@ import { Geo, projector } from '../../karts/kit/geo';
 import { DATA_BONE } from '../../karts/kit/material';
 import { decal } from '../../karts/kit/parts';
 import { CORNERS } from '../../karts/kit/wheels';
-import { canLoad, decodeLod, decodeTexture, parse, span, topLevel, type HeroHeader } from './format';
+import { canLoad, decodeLod, decodeTexture, parse, span, topLevel, type HeroFile, type HeroHeader } from './format';
 import { heroMaterial } from './material';
 
 /** Must match the kit's fixed bone order. */
 const KIT_BONES = ['chassis', 'steer', ...CORNERS.flatMap((c) => ['wheel' + c, 'hub' + c, 'foil' + c, 'fin' + c]), 'wingL', 'wingR', 'strutL', 'strutR', 'seatFill'];
 
-interface Loaded { h: HeroHeader; lods: THREE.BufferGeometry[]; near: () => THREE.Material; far: () => THREE.Material; spec: KartSpec; shadow: THREE.Texture | null }
+interface Loaded { h: HeroHeader; lods: THREE.BufferGeometry[]; near: () => THREE.Material; far: () => THREE.Material; spec: KartSpec; shadow: THREE.Texture | null; lazy?: LazyLods<THREE.BufferGeometry> }
 const cache = new Map<string, Promise<Loaded>>();
+
+/** Meshes and carrier of one model, whatever texture size it was loaded with. */
+interface Body { lazy: LazyLods<THREE.BufferGeometry>; spec: Promise<KartSpec> }
+const bodies = new Map<string, Body>();
+const decoder = (map: number[]) => (f: HeroFile, i: number) => decodeLod(f, f.header.lods[i], (j) => map[j]);
+async function body(env: VehicleEnv, path: string, f: HeroFile, base: KartSpec, map: number[], top: number): Promise<Body> {
+  const key = path.split('#')[0], dec = decoder(map);
+  const b = shared(bodies, key, () => {
+    const lazy = lazyLevels(f.header.lods.length, refetcher(env.assets, path, (buf) => parse(buf)), dec);
+    const want = top >= 0 && f.header.lods[top] ? top : -1;
+    const spec = Promise.all([dec(f, 0), dec(f, 1), dec(f, 2), want > 2 ? dec(f, want) : null]).then(([g, g1, g2, gt]) => {
+      if (want === 0) lazy.put(0, g);
+      if (gt) lazy.put(want, gt);
+      lazy.put(1, g1); lazy.put(2, g2);
+      return carrier(f.header, base, g);
+    });
+    return { lazy, spec };
+  });
+  await b.spec.catch((e) => { bodies.delete(key); throw e; });
+  return b;
+}
 
 /** Body triangles near a point, for draping decals. */
 function patchNear(g: THREE.BufferGeometry, at: V3, r: number): Geo {
@@ -60,19 +84,22 @@ export function textureSize(env: VehicleEnv, o: BuildOpts): number {
   return env.studio || topLevel(env, o) === 3 ? 0 : 1024;
 }
 
-function load(env: VehicleEnv, path: string, base: KartSpec, size: number): Promise<Loaded> {
+function load(env: VehicleEnv, path: string, base: KartSpec, size: number, top = -1): Promise<Loaded> {
   const key = `${path}#${size}`;
   let p = cache.get(key);
   if (!p) cache.set(key, (p = (async () => {
     const f = parse(await env.assets.binary(path)), h = f.header;
     const map = h.bones.map((b) => { const i = KIT_BONES.indexOf(b); if (i < 0) throw new Error(`unknown kart bone ${b}`); return i + DATA_BONE + 1; });
+    let own: Body | undefined;
     const [lods, maps, shadow] = await Promise.all([
-      Promise.all(h.lods.map((l) => decodeLod(f, l, (j) => map[j]))),
+      vehiclesSave() && !env.studio ? body(env, path, f, base, map, top).then((b) => ((own = b), b.lazy.lods)) : Promise.all(h.lods.map((l) => decodeLod(f, l, (j) => map[j]))),
       Promise.all(h.tex.map((s, i) => size && size * 2 < h.res ? decodeTexture(span(f, s).slice(), i === 0, 'image/webp', 0, env.renderer, size) : decodeTexture(span(f, s).slice(), i === 0, 'image/webp', size && size < h.res ? h.res : 0, env.renderer))),
       h.shadow ? decodeTexture(Uint8Array.from(atob(h.shadow), (c) => c.charCodeAt(0)), false, 'image/png') : null,
     ]);
     env.assets.release(path);
+    for (const t of maps) fixed(t, 'hero kart');
     let near: THREE.Material | undefined, far: THREE.Material | undefined;
+    if (own) { const spec = await own.spec; return { lazy: own.lazy, h, lods, near: () => (near ??= heroMaterial(maps, true, env.materials)), far: () => (far ??= heroMaterial(maps, false, env.materials)), spec, shadow }; }
     return { h, lods, near: () => (near ??= heroMaterial(maps, true, env.materials)), far: () => (far ??= heroMaterial(maps, false, env.materials)), spec: carrier(h, base, lods[0]), shadow };
   })()));
   return forgetFailure(cache, key, p);
@@ -87,7 +114,10 @@ export function heroKart(base: KartSpec, o: HeroKartOpts): KartModelDef {
     const kitKart = () => (sample ? fallback.sample!(env, opts) : assembleKart(base, env, opts));
     if (!canLoad(env)) return kitKart();
     let L: Loaded;
-    try { L = await load(env, o.asset, base, textureSize(env, opts)); } catch (e) {
+    try {
+      L = await load(env, o.asset, base, textureSize(env, opts), opts.minLod ? -1 : opts.rival || opts.hero === false ? 4 : topLevel(env, opts));
+      if (L.lazy && !opts.minLod) await L.lazy.need((opts.rival || opts.hero === false) && L.h.lods[4] ? 4 : topLevel(env, opts));
+    } catch (e) {
       console.warn(`hero kart ${base.id}: ${(e as Error).message}; using kit model`);
       return kitKart();
     }
@@ -95,7 +125,7 @@ export function heroKart(base: KartSpec, o: HeroKartOpts): KartModelDef {
     const kit = k.object.children.find((c) => (c as THREE.SkinnedMesh).isSkinnedMesh) as THREE.SkinnedMesh;
     // Any kart the camera does not follow uses the lighter mesh and shading.
     const rival = !!opts.rival || opts.hero === false || opts.minLod > 0;
-    const top = rival && L.lods[4] ? 4 : topLevel(env, opts);
+    const top = rival && (L.lazy ? L.h.lods[4] : L.lods[4]) ? 4 : topLevel(env, opts);
     const mk = (g: THREE.BufferGeometry, m: THREE.Material) => {
       const s = new THREE.SkinnedMesh(g, m);
       s.bindMode = THREE.DetachedBindMode;

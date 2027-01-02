@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
 import { assetIO } from '../../../core/assets-io';
 import { decodeBC } from '../../engine/assets/textures';
 

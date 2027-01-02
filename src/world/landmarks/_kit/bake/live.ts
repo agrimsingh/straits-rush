@@ -1,7 +1,8 @@
 // Runtime side of scans and bakes: surface overrides, material variants and streaming.
 import { releaseCopy } from '../../../../core/releaseCopy';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../../perf/mem/loaders/trim';
 import { assetIO, loadedIndex } from '../../../../core/assets-io';
 import { decodeBC, ktxAdapter } from '../../../engine/assets/textures';
 import { menuHold } from '../../../engine/stream/menuSamples';
@@ -64,7 +65,7 @@ async function decodeKtx(buf: ArrayBuffer, maxSize = Infinity): Promise<THREE.Te
   const dv = new DataView(buf);
   if (buf.byteLength < 80 || dv.getUint32(0) !== 0xab4b5458) throw new Error('not KTX2');
   const vk = dv.getUint32(12, true); // read before the buffer is transferred
-  let t = await new Promise<THREE.CompressedTexture>((ok, no) => loader!.parse(buf, ok, no));
+  let t = await new Promise<THREE.CompressedTexture>((ok, no) => loader!.parse((vk === 137 || vk === 131) && !(loader as any).workerConfig?.dxtSupported ? buf : pretrimKtx(buf, maxSize, true), ok, no));
   let mips = t.mipmaps as unknown as { data: Uint8Array; width: number; height: number }[];
   let skip = 0;
   while (skip < mips.length - 1 && mips[skip].width > maxSize) skip++;

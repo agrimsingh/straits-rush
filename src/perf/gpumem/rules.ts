@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { standsFinal } from '../mem/crowds/standsRule';
 import { gpuMemOn } from './flags';
 
 export interface Rule {
@@ -41,7 +42,7 @@ const more = gpuMemOn('more');
 export function ruleFor(key: string, mat: string, t: THREE.Texture): Rule | null {
   if (mat.startsWith('landmark') || t.userData?.shared) return null;
   const extra = more ? MORE[`${mat}|${key}`] : undefined;
-  if (extra) return extra;
+  if (extra) return standsFinal(key, mat, t) ? { ...extra, final: true } : extra;
   if (THREE.ColorManagement.getTransfer(t.colorSpace) !== THREE.SRGBTransfer) return null;
   if (COLOR_KEYS.has(key)) return COLOR;
   return (key === 'map' || key === 'emissiveMap') && COLOR_MAPS.test(mat) ? COLOR : null;

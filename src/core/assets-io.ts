@@ -1,4 +1,6 @@
 import { AssetPack, type PackMode, type PackOpenOptions } from '../world/engine/assets/pack';
+import { IdleDrop, saveOnPage } from '../perf/mem/loaders/idle';
+import { readSized } from '../perf/mem/loaders/body';
 
 export { AssetPack };
 export type { PackEntry, PackMode, PackOpenOptions } from '../world/engine/assets/pack';
@@ -105,6 +107,8 @@ function watchdog(ms: number, outer?: AbortSignal) {
 async function readBody(r: Response, dog: ReturnType<typeof watchdog> | null, onBytes?: FetchOptions['onBytes']): Promise<ArrayBuffer> {
   if (!(onBytes || dog) || !r.body) return r.arrayBuffer();
   const total = Number(r.headers.get('content-length')) || 0, parts: Uint8Array[] = [];
+  const sized = readSized(r, total, (got) => { dog?.moved(); onBytes?.(got, total); });
+  if (sized) return sized;
   const rd = r.body.getReader();
   let n = 0;
   for (;;) {
@@ -240,14 +244,20 @@ const goneStatus = (s: number) => s === 404 || s === 410 || s === 403;
 const isGone = (err: any) => isNotFound(err) || goneStatus(err?.status);
 /** Release packs kept in memory. Older ones are dropped and come back from the HTTP cache. */
 const RESIDENT = 48 << 20;
+/** How long unused pack bytes stay in memory where savings are on. */
+const IDLE_MS = 15000;
 
 function createState(read?: Reader, o: ReaderOptions = {}) {
   const fallback = new Map<string, Promise<ArrayBuffer>>();
+  const lean = !read && saveOnPage();
+  const idleWhole = lean ? new IdleDrop<string>(IDLE_MS, (p) => fallback.delete(p)) : null;
+  const idlePacks = lean ? new IdleDrop<AssetPack>(IDLE_MS, (p) => p.park()) : null;
   const raw: Reader = read ?? (async (p) => (await fetchAsset(assetRoot() + cleanAssetPath(p), { label: p })).buf);
   let ranges: 'unknown' | 'yes' | 'no' = 'unknown', probe: Promise<unknown> | null = null;
   const whole = (p: string, buf?: ArrayBuffer) => {
     let w = fallback.get(p);
     if (!w) { w = buf ? Promise.resolve(buf) : raw(p); fallback.set(p, w); w.catch(() => fallback.delete(p)); }
+    idleWhole?.touch(p);
     return w;
   };
   const ranged = async (p: string, s: number, n: number): Promise<ArrayBuffer> => {
@@ -298,7 +308,7 @@ function createState(read?: Reader, o: ReaderOptions = {}) {
     has: new Map<string, Promise<boolean>>(),
     seen: new Set<string>(),
     wholeOnly: !!read && !o.readRange,
-    custom: !!read, raw, rawRange, fallback,
+    custom: !!read, raw, rawRange, fallback, idlePacks,
     idxSrc, idx: given,
     loading: null as Promise<AssetIndex | null> | null, loaded: typeof idxSrc !== 'function',
     packs: new Map<string, Promise<AssetPack>>(),
@@ -438,6 +448,8 @@ function createIO(st: State): AssetIO {
       });
       st.packs.set(id, pr);
       pr.catch(() => st.packs.delete(id));
+      const idle = st.idlePacks;
+      if (idle) pr.then((pk) => pk.watch((x) => idle.touch(x)), () => {});
     }
     return pr;
   };

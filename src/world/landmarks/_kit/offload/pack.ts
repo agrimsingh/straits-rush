@@ -8,6 +8,7 @@ import { askedLoad, hostName, hostUniform } from '../hostload';
 import { applyMaterialHook, extendUber, findUber, kitMaterial, landmarkUniforms, patchStandard, surface, surfaceInput, uberRecipe, uberReuse, type SurfaceSpec, type UberExtension } from '../material';
 import type { Lod } from '../pure';
 import { setRangeSwitch } from '../rangeswitch';
+import { evictDead, leanPack } from '../../../../perf/mem/loaders/lmpack';
 import { isShedding } from '../texpack';
 
 export class Unsupported extends Error {}
@@ -282,6 +283,7 @@ export function pack(root: THREE.Object3D, lod: Lod): { packed: Packed; transfer
 // ---------- main thread ----------
 const texCache = new Map<string, THREE.Texture>();
 const matCache = new Map<string, THREE.Material>();
+evictDead(texCache, matCache);
 /** Extensions created here from worker recipes. */
 const adopted = new Map<string, UberExtension>();
 // If a landmark later has to build here, its own uniforms take over the material made from a worker recipe.
@@ -442,5 +444,7 @@ export function unpack(P: Packed): THREE.Object3D {
     for (const c of n.kids) o.add(node(c));
     return o;
   };
+  // The cache listeners share a scope with these records.
+  if (leanPack()) for (const t of P.texs) t.data = undefined;
   return node(P.root);
 }

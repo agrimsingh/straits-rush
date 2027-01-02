@@ -1,4 +1,5 @@
 /** Every body's geometry in two textures, so all bodies of one level share a draw. */
+import { crowdSave, disposer, fixed, freeMesh } from '../../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import type { HostBody } from './bodies';
 
@@ -19,7 +20,7 @@ function table(data: Uint32Array, per: number) {
   const t = new THREE.DataTexture(full, ROW, rows, per === 4 ? THREE.RGBAIntegerFormat : THREE.RedIntegerFormat, THREE.UnsignedIntType);
   t.internalFormat = per === 4 ? 'RGBA32UI' : 'R32UI';
   t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
-  return t;
+  return fixed(t, 'tracknight');
 }
 
 export function store(bodies: HostBody[]) {
@@ -43,6 +44,10 @@ export function store(bodies: HostBody[]) {
     return { first, tris: L.index.length / 3 };
   }));
   const verts = table(Uint32Array.from(V), 4), index = table(Uint32Array.from(I), 1);
+  if (crowdSave()) {
+    for (const b of bodies) { for (const L of b.levels) freeMesh(L, 'tracknight'); b.levels = []; }
+    return { ranges, uniforms: { lapVerts: { value: verts }, lapIndex: { value: index } }, bytes: nv * 32 + I.length * 4, dispose: disposer(verts, index) };
+  }
   return { ranges, uniforms: { lapVerts: { value: verts }, lapIndex: { value: index } }, bytes: nv * 32 + I.length * 4, dispose() { verts.dispose(); index.dispose(); } };
 }
 

@@ -221,6 +221,7 @@ export function createSunSystem(): SunSystem {
       if (sunMasks.version !== maskVersion) { maskVersion = sunMasks.version; maskRedraw = 3; }
       if (maskRedraw > 0) { maskRedraw--; shadow.invalidate(); }
       if (!src) findDome();
+      if (src?.waiting) { intensity(e); return; }
       const s = sig(e);
       let diff = Math.abs(Math.log((lumOf(e.skyColor) + 1e-5) / lastLum)) * 0.5;
       for (let i = 0; i < s.length; i++) diff = Math.max(diff, Math.abs(s[i]! - lastSig[i]!));

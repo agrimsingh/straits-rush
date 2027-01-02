@@ -1,6 +1,7 @@
 // Spreads the packer's main-thread work over frames and uploads compressed copies beside the originals.
 import * as THREE from 'three';
 import type { Encoded } from './encode';
+import { codecFormat } from '../mem/gputex/rules';
 
 /** Main-thread ms per frame while playing, and per turn behind a loading screen. */
 export const FRAME_MS = 2, LOAD_MS = 12;
@@ -48,16 +49,16 @@ export class Pacer {
   }
 }
 
-export const packedFormat = (e: Encoded) => (e.alpha ? THREE.RGBA_S3TC_DXT5_Format : THREE.RGB_S3TC_DXT1_Format) as THREE.CompressedPixelFormat;
+export const packedFormat = (e: Encoded) => e.codec ? codecFormat(e.codec, false).three : (e.alpha ? THREE.RGBA_S3TC_DXT5_Format : THREE.RGB_S3TC_DXT1_Format) as THREE.CompressedPixelFormat;
 const KEYS = ['wrapS', 'wrapT', 'wrapR', 'magFilter', 'minFilter', 'anisotropy', 'internalFormat', 'type', 'mipmapsAutoUpdate', 'colorSpace'];
 
 /** A compressed copy of `t` on the GPU. It shares a data image so owners still find their pixels. */
 export function stand(t: any, e: Encoded) {
-  const { width: w, height: h, depth } = t.image, f = packedFormat(e), mips = e.mips as any;
+  const { depth } = t.image, { width: w, height: h } = e.mips[0], f = packedFormat(e), mips = e.mips as any;
   const s: any = t.isDataArrayTexture || t.isCompressedArrayTexture ? new THREE.CompressedArrayTexture(mips, w, h, depth, f) : new THREE.CompressedTexture(mips, w, h, f);
   for (const k of KEYS) if (t[k] !== undefined) s[k] = t[k];
   s.flipY = false; s.generateMipmaps = false; s.premultiplyAlpha = false; s.unpackAlignment = 4;
-  if (t.image.data) s.source.data = t.image;
+  if ('data' in t.image && (Object.getOwnPropertyDescriptor(t.image, 'data')?.get || t.image.data)) s.source.data = t.image;
   s.needsUpdate = true;
   return s as THREE.Texture;
 }
@@ -101,7 +102,8 @@ async function fill(r: THREE.WebGLRenderer, t: any, s: any, e: Encoded, pacer: P
   s.source.dataReady = true;
   const gl = r.getContext() as WebGL2RenderingContext, st = r.state, H = handle(), target = arr ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_2D;
   const srgb = THREE.ColorManagement.getTransfer(t.colorSpace) === THREE.SRGBTransfer;
-  const fmt = e.alpha ? (srgb ? 0x8c4f : 0x83f3) : (srgb ? 0x8c4c : 0x83f0), block = e.alpha ? 16 : 8;
+  const other = e.codec && codecFormat(e.codec, srgb);
+  const fmt = other ? other.gl : e.alpha ? (srgb ? 0x8c4f : 0x83f3) : (srgb ? 0x8c4c : 0x83f0), block = other ? other.block : e.alpha ? 16 : 8;
   const drop = () => { s.dispose(); return null; };
   if (!H) return drop();
   for (let l = 0; l < e.mips.length; l++) {

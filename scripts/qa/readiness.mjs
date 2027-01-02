@@ -1,9 +1,10 @@
 // Slice readiness and cost tracking on a production build.
-// node scripts/qa/readiness.mjs [--track=id] [--tiers=low,medium,high] [--points=8] [--out=out/readiness]
+// node scripts/qa/readiness.mjs [--track=id] [--tiers=low,medium,high] [--points=8] [--out=out/readiness] [--memory]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 import { launchBrowser, serveStatic } from './lib/browser.mjs';
+import { memoryByTier } from './lib/memory/integrate.mjs';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const track = arg('track', 'marina-night'), tiers = arg('tiers', 'low,medium,high').split(','), N = Number(arg('points', 8)), out = arg('out', 'out/readiness');
@@ -94,5 +95,7 @@ try {
     await page.close();
   }
 } finally { await browser.close(); srv.close(); }
+// Process memory of the first race per tier, measured after the browser above has closed.
+if (process.argv.includes('--memory')) report.memory = await memoryByTier(process.cwd(), out, tiers);
 writeFileSync(join(out, 'readiness.json'), JSON.stringify(report, null, 1));
 console.log(JSON.stringify({ ...report, tiers: Object.fromEntries(Object.entries(report.tiers).map(([k, { samples, ...v }]) => [k, v])) }, null, 1));

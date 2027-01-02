@@ -85,18 +85,20 @@ export interface Lean {
   pick(k: number, l: number, d: number): Range;
 }
 
-export function leanBodies(bodies: Body[], verts: Float32Array, index: Uint32Array, eager: boolean, steps = STEPS): Lean {
+export function leanBodies(bodies: Body[], verts: Float32Array, index: Uint32Array, eager: boolean, steps = STEPS, packed?: ((id: number, pos: Float32Array, p: number, attr: Float32Array, a: number) => void) | null): Lean {
   let room = 0;
   for (const B of bodies) steps.forEach((S, l) => { room += Math.ceil(B.lods[l]![1] * 0.7) * S.length; });
   const all = new Float32Array(Math.ceil((index.length + room) / 1024) * 1024);
   all.set(index);
   let at = index.length, grown = false;
-  const read = (id: number, pos: Float32Array, p: number, attr: Float32Array, a: number) => {
+  const src: ArrayLike<number> & { subarray(a: number, b: number): ArrayLike<number> } = packed ? all : index;
+  if (packed) verts = new Float32Array(0);
+  const read = packed ?? ((id: number, pos: Float32Array, p: number, attr: Float32Array, a: number) => {
     const q = id * VF;
     pos[p] = verts[q]!; pos[p + 1] = verts[q + 1]!; pos[p + 2] = verts[q + 2]!;
     attr[a] = verts[q + 4]!; attr[a + 1] = verts[q + 5]!; attr[a + 2] = verts[q + 6]!; attr[a + 3] = verts[q + 3]! * 4; attr[a + 4] = verts[q + 12]! * 4;
-  };
-  const lazy = new Lazy<Range | null>(steps, eager, (k, l) => { const [f, c] = bodies[k]!.lods[l]!; return gather(index.subarray(f, f + c), read); }, (list, _k, _l, before) => {
+  });
+  const lazy = new Lazy<Range | null>(steps, eager, (k, l) => { const [f, c] = bodies[k]!.lods[l]!; return gather(src.subarray(f, f + c), read); }, (list, _k, _l, before) => {
     if (!list || at + list.length > all.length) return before;
     all.set(list, at); at += list.length; grown = true;
     return [at - list.length, list.length];

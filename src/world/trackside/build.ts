@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { dropBakeMaps } from '../../perf/mem/dressing/park';
+import { dressingSave } from '../../perf/mem/dressing/stats';
 import { GAME_TITLE } from '../../core/brand';
 import type { Track } from '../../sim/track';
 import { along, bakeSliced, bakeSteps, bakeStretch, heroStretch, type Bake } from './bake';
@@ -120,7 +122,7 @@ export function buildTrackside(input: TrackData | Track, opts: TracksideOptions 
   // A short stretch bakes at once; a whole route bakes in slices while the scans load.
   let baked: Bake | undefined = hero && !hero.whole ? bakeStretch(ctx, hero) : undefined;
   if (baked) baking = true;
-  const pending = hero?.whole ? bakeSteps(ctx, hero) : null;
+  let pending = hero?.whole ? bakeSteps(ctx, hero) : null;
   // Which span each road vertex belongs to.
   const spanOf = new Map<Geo, Int16Array>();
   if (hero?.whole) for (const r of ctx.roadSpans) {
@@ -195,6 +197,7 @@ export function buildTrackside(input: TrackData | Track, opts: TracksideOptions 
   const lods = hero ? new LodStream(ctx, addTo, (l, o) => { o.removeFromParent(); const list = layers[l]!; list.splice(list.indexOf(o), 1); }, bake, mats.solid, mats.fence, shadows, reach, [0, 65000, 200000, 400000][tier]!) : null;
   if (lods) { stats.triangles += lods.farTris; stats.meshes += lods.count; }
   ctx.chunks.clear();
+  if (dressingSave()) { ctx.roadSpans.length = 0; spanOf.clear(); scanParts.clear(); }
 
   let crowd: Crowd | null = null;
   const ownCrowd = (v: boolean) => {
@@ -268,11 +271,12 @@ export function buildTrackside(input: TrackData | Track, opts: TracksideOptions 
     }
     ready = loadScans(opts.host).then(async (sc) => {
       if (disposed) return;
-      if (!sc) { info.state = 'missing'; showFallback(); return; }
+      if (!sc) { if (dressingSave()) pending = null; info.state = 'missing'; showFallback(); return; }
       if (pending) {
         if (gate) { await gate; if (disposed) return; }
         baking = true;
         const b = await bakeSliced(pending, opts.streamNow ? 200 : 6, () => disposed);
+        if (dressingSave()) pending = null;
         if (!b || disposed) return;
         baked = b; info.bakeMs = Math.round(b.ms); info.decals = b.decals.length;
       }
@@ -280,6 +284,7 @@ export function buildTrackside(input: TrackData | Track, opts: TracksideOptions 
       const ids = new Set<number>();
       if (lean) for (const { mesh, road } of scanMeshes) if (road) { const A = mesh.geometry.attributes.aMat!.array; for (let i = 1; i < A.length; i += 4) ids.add(Math.floor(A[i]! + 0.5)); }
       const tex = bakeTextures(baked!, ctx.paths[0]!.p.closed ? ctx.paths[0]!.p.length : 0);
+      dropBakeMaps(baked);
       // Hosts that keep drawing their own lights would otherwise light the road twice.
       const sm = buildScanMaterials(U, sc, tex.uniforms, opts.host, release && opts.host?.realLights !== false && !opts.host?.bakedLight ? 0 : 1,
         { lean: lean ? { ids } : undefined, lib: !!sc.shared, local: !!hero.local, garden: !!hero.local && theme.id === 'garden', high: tier >= 2, ultra: tier >= 3, warm: theme.id === 'skyline', wear: wearMeshes.length > 0, spill: hero.local ? opts.host?.spill : undefined, spillClock: opts.host?.spillClock });
@@ -338,6 +343,7 @@ export function buildTrackside(input: TrackData | Track, opts: TracksideOptions 
     dispose() {
       if (disposed) return;
       disposed = true; go();
+      if (dressingSave()) pending = null;
       release?.(); scanFree?.(); fieldOff();
       group.removeFromParent();
       for (const c of chunks) c.mesh.geometry.dispose();

@@ -9,6 +9,9 @@ import { CHUNK, DETAIL, DETAIL_BUDGET, KERB, REC, type ChunkedMesh, type DetailB
 import { Composer, type ChunkedBuild } from './compose';
 import { LAYERS } from './layers';
 import { VIEWS } from './views';
+import { roadsPart } from '../../../perf/mem/roads/flags';
+import { FixedTextures } from '../../../perf/mem/roads/fixed';
+import { dropConverted, dropHandedOver, mergeSources, packSource, shareable, type Source } from '../../../perf/mem/roads/tiles';
 
 export function toGeometry(m: MeshData): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
@@ -33,7 +36,7 @@ export function toGeometry(m: MeshData): THREE.BufferGeometry {
   return g;
 }
 
-interface Cell { key: string; lod: Lod; group: THREE.Group; build: TileBuild; updates: ((e: RoadEnv) => void)[]; release?: () => void; superKey: string | null; near: ChunkView[] }
+interface Cell { key: string; lod: Lod; group: THREE.Group; build: TileBuild; updates: ((e: RoadEnv) => void)[]; release?: () => void; superKey: string | null; near: ChunkView[]; shared?: Map<string, Source>; order?: string[] }
 interface ChunkView { m: THREE.Mesh; c: ChunkedMesh; on: Uint8Array }
 export interface RoadWorldOpts extends Partial<HostInfo> {
   radius?: [number, number, number];
@@ -61,6 +64,8 @@ export class RoadWorld {
   private focus = new THREE.Vector3();
   private focused = false;
   private detail: DetailBudget;
+  private slim = roadsPart('sources');
+  private fixed: FixedTextures | null = null;
 
   constructor(readonly city: City, clear: Clearance, readonly layers: LayerDef[] = Object.values(LAYERS), private opts: RoadWorldOpts = {}) {
     this.group.name = 'roads';
@@ -73,6 +78,7 @@ export class RoadWorld {
     this.composer.chunked = true;
     this.detail = DETAIL_BUDGET[info.quality] ?? DETAIL_BUDGET.high;
     this.group.add(this.inst);
+    if (info.renderer && roadsPart('textures')) this.fixed = new FixedTextures(info.renderer, this.group);
     this.host = { ...info, city, clear, shared: this.mats, root: this.group };
     for (const l of layers) { const v = (VIEWS as Record<string, LayerView>)[l.id]; if (v) this.views.set(l.id, v); }
     this.ready = Promise.all([this.mats.ready, ...[...this.views.values()].map((v) => v.init?.(this.host))]).then(() => {});
@@ -104,6 +110,7 @@ export class RoadWorld {
     const m = this.mesh(c.channel, c.data, 0), g = m.geometry;
     if (!c.shadow) { m.castShadow = false; m.userData.noReflection = true; m.userData.casts = false; }
     if (g.index!.array === c.data.index) g.setIndex(new THREE.BufferAttribute(c.data.index.slice(), 1));
+    if (this.slim) dropConverted(c.data);
     g.index!.setUsage(THREE.DynamicDrawUsage);
     const v = { m, c, on: new Uint8Array(c.table.length / REC).fill(2) };
     this.select(v);
@@ -134,8 +141,8 @@ export class RoadWorld {
   private dark = false;
   private get lean() { const q = this.composer.quality; return q === 'low' || q === 'medium'; }
   private caster(m: THREE.Mesh, on: boolean) { m.userData.casts = on; m.castShadow = on && !this.dark; }
-  private mesh(ch: string, d: MeshData, lod: Lod) {
-    const cm = this.material(ch), mesh = new THREE.Mesh(toGeometry(d), cm.material);
+  private mesh(ch: string, d: MeshData | THREE.BufferGeometry, lod: Lod) {
+    const cm = this.material(ch), mesh = new THREE.Mesh(d instanceof THREE.BufferGeometry ? d : toGeometry(d), cm.material);
     mesh.name = 'roads:' + ch;
     this.caster(mesh, lod === 0 && (cm.castShadow ?? true));
     mesh.receiveShadow = cm.receiveShadow ?? true;
@@ -152,7 +159,16 @@ export class RoadWorld {
     this.remove(key);
     const k = lod === 1 ? 2 : 4;
     const cell: Cell = { key, lod, group: new THREE.Group(), build, updates: [], superKey: lod ? `${lod}:${Math.floor(tx / k)}_${Math.floor(tz / k)}` : null, near: [] };
-    if (cell.superKey) this.dirty.add(cell.superKey);
+    if (cell.superKey) {
+      this.dirty.add(cell.superKey);
+      if (this.slim) {
+        // Kept in channel order, so merged meshes are added in the same order as before.
+        cell.shared = new Map();
+        for (const [ch, d] of build.meshes) if (shareable(ch)) { cell.shared.set(ch, packSource(d)); }
+        cell.order = [...build.meshes.keys()];
+        for (const ch of cell.shared.keys()) build.meshes.delete(ch);
+      }
+    }
     else {
       for (const [ch, d] of build.meshes) {
         cell.group.add(this.mesh(ch, d, lod));
@@ -166,6 +182,7 @@ export class RoadWorld {
     if (build.lights.length && this.opts.lights) rel.push(this.opts.lights(build.lights, lod));
     if (build.planting?.length && this.opts.plant) rel.push(this.opts.plant(build.planting));
     cell.release = () => rel.forEach((r) => r());
+    if (this.slim) dropHandedOver(build);
     if (build.instances.length) this.instDirty = true;
     this.group.add(cell.group);
     this.cells.set(key, cell);
@@ -217,10 +234,20 @@ export class RoadWorld {
       if (old) { this.group.remove(old); dispose(old); this.supers.delete(sk); }
       const by = new Map<string, MeshData[]>();
       let lod: Lod = 1;
-      for (const c of this.cells.values()) if (c.superKey === sk) { lod = c.lod; for (const [ch, d] of c.build.meshes) { const l = by.get(ch); if (l) l.push(d); else by.set(ch, [d]); } }
+      const src = new Map<string, Source[]>();
+      for (const c of this.cells.values()) if (c.superKey === sk) {
+        lod = c.lod;
+        if (c.order) for (const ch of c.order) {
+          const s = c.shared!.get(ch);
+          if (!by.has(ch)) by.set(ch, []);
+          if (!s) by.get(ch)!.push(c.build.meshes.get(ch)!);
+          else { const l = src.get(ch); if (l) l.push(s); else src.set(ch, [s]); }
+        }
+        else for (const [ch, d] of c.build.meshes) { const l = by.get(ch); if (l) l.push(d); else by.set(ch, [d]); }
+      }
       if (by.size) {
         const g = new THREE.Group();
-        for (const [ch, l] of by) g.add(this.mesh(ch, mergeMeshes(l), lod));
+        for (const [ch, l] of by) { const s = src.get(ch); g.add(this.mesh(ch, s ? mergeSources(s) : mergeMeshes(l), lod)); }
         this.supers.set(sk, g); this.group.add(g);
       }
       if (performance.now() - t0 > budgetMs) break;
@@ -252,6 +279,7 @@ export class RoadWorld {
 
   update(env: RoadEnv) {
     this.flush();
+    this.fixed?.tick();
     // Moonlight shadows from street detail are invisible and costly.
     const dark = env.night > 0.7 && env.quality !== 'high' && env.quality !== 'ultra';
     if (dark !== this.dark) { this.dark = dark; this.group.traverse((o) => { if (o.userData.casts) o.castShadow = !dark; }); }

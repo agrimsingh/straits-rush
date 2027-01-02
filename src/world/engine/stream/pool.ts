@@ -56,6 +56,9 @@ export class WorkerPool {
   get down() { return this.dead; }
 
   get size() { return this.o.size; }
+  /** Most jobs in flight at once, up to `size`. */
+  limit = Infinity;
+  setLimit(n: number) { const more = n > this.limit; this.limit = n; if (more) this.pump(); }
   get queued() { return this.queue.length; }
   get busy() { return this.slots.filter((s) => s.job).length; }
   get workers() { return this.slots.length; }
@@ -213,7 +216,7 @@ export class WorkerPool {
     while (this.queue.length && !this.dead && !this.resume) {
       const idle = this.slots.filter((s) => !s.job);
       // One worker probes whether the outage is over.
-      if (!idle.length && this.slots.length >= (this.round ? 1 : this.o.size)) return;
+      if (!idle.length && this.slots.length >= (this.round ? 1 : Math.min(this.o.size, this.limit))) return;
       let bi = 0, best = Infinity;
       for (let i = 0; i < this.queue.length; i++) { const p = this.queue[i].prio(); if (p < best) { best = p; bi = i; } }
       const j = this.queue[bi];

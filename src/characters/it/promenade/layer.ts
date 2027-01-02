@@ -1,4 +1,6 @@
 /** Draws the visitors on the Marina Bay promenade at night as fitted 3D bodies in candid poses. */
+import { bc3 } from '../../../perf/mem/crowds/formats';
+import { fixed, freeArray, freePack } from '../../../perf/mem/crowds/free';
 import { wrap } from '../../../core/wrap';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
@@ -67,17 +69,18 @@ function compress(job: PackJob): Promise<{ data: Uint8Array; width: number; heig
 
 async function atlas(r: THREE.WebGLRenderer, img: Img) {
   const bc = r.extensions.has('WEBGL_compressed_texture_s3tc') && r.extensions.has('WEBGL_compressed_texture_s3tc_srgb');
-  const mips = bc ? await compress({ img: { ...img, data: img.data.slice() }, kind: 'albedo', scale: 1 }).catch(() => null) : null;
+  let mips = bc ? await compress({ img: { ...img, data: img.data.slice() }, kind: 'albedo', scale: 1 }).catch(() => null) : null;
   let tex: THREE.Texture, bytes: number;
   if (mips) {
-    tex = new THREE.CompressedTexture(mips as unknown as ImageData[], mips[0]!.width, mips[0]!.height, THREE.RGBA_S3TC_DXT5_Format as THREE.CompressedPixelFormat);
+    ({ tex, mips } = bc3(mips));
     tex.generateMipmaps = false; bytes = mips.reduce((s, m) => s + m.data.byteLength, 0);
   } else {
     tex = new THREE.DataTexture(img.data, img.w, img.h, THREE.RGBAFormat);
     tex.generateMipmaps = true; bytes = (img.w * img.h * 16) / 3;
   }
   tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.anisotropy = 4; tex.needsUpdate = true;
-  return { tex, bytes };
+  if (mips) freeArray(img.data, 'promenade');
+  return { tex: fixed(tex, 'promenade'), bytes };
 }
 
 export async function loadLayer(ctx: WorldContext) {
@@ -88,6 +91,7 @@ export async function loadLayer(ctx: WorldContext) {
   const [D, img] = await Promise.all([load(M, g, t), decodeImage(im, 'bodies.webp', 4096)]);
   const light = await bodyLight(ctx.renderer);
   const { tex, bytes } = await atlas(ctx.renderer, img);
+  freePack(pk, 'promenade');
   const more = audienceBodies(ctx, M, D), G = more?.G ?? store(M, D);
   const tone = new Tone(ctx.services.get<{ pipeline: { post: unknown } }>('render')?.pipeline?.post as PostLike | undefined);
   const U = { ...G.uniforms, ...light?.uniforms, ...tone.uniforms, prTime: { value: 0 }, prLook: { value: new THREE.Vector4() }, prLook2: { value: new THREE.Vector4() }, prGrade: { value: new THREE.Vector4() } };

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { landmarkUniforms, patchStandard } from './material';
+import { canRepaint } from '../../../perf/mem/loaders/lmpack';
+import { isShed } from '../../../perf/mem/loaders/shed';
 
 /**
  * Procedural canvas texture helper. Returns null outside the browser, so callers must handle null.
@@ -105,6 +107,8 @@ function signSheet(signs: SignSpec[]): SignSheet {
   };
   const tex = canvasTexture(W, H, paint(false))!;
   const etex = varied ? canvasTexture(W, H, paint(true))! : tex;
+  canRepaint(tex, () => canvasTexture(W, H, paint(false))?.image);
+  if (etex !== tex) canRepaint(etex, () => canvasTexture(W, H, paint(true))?.image);
   return { map: tex, emit: etex, glow, rects, edited: new Map(), users: 0 };
 }
 
@@ -171,8 +175,10 @@ export class SignAtlas {
     const sh = this.sheet, mat = this.material;
     const share = (slot: string, t: THREE.Texture | null) => {
       if (!t || t === sh.map || t === sh.emit || !(t as THREE.CanvasTexture).isCanvasTexture) return t;
+      if (isShed(t)) return t;
       const key = slot + (t.image as HTMLCanvasElement).toDataURL();
-      const hit = sh.edited.get(key);
+      let hit = sh.edited.get(key);
+      if (hit && isShed(hit)) hit = undefined;
       if (hit && hit !== t) { t.dispose(); return hit; }
       sh.edited.set(key, t);
       return t;

@@ -5,6 +5,7 @@ import type { BudgetLease, StreamBudget } from '../../engine/stream/budget';
 import { bakeStats } from './bake/live';
 import { lodDistancesFor, type Lod } from './pure';
 import type { LandmarkInstance } from './runtime';
+import { lmLoad } from '../../../perf/mem/loaders/lmpack';
 import { CREDIT, creditOpen, extUniforms, packCredit, textureBytes } from './texpack';
 
 const MB = 1048576;
@@ -46,6 +47,7 @@ export class Residency {
 
   constructor(private all: () => Iterable<LandmarkInstance>, pool?: StreamBudget | null, private fixed = FALLBACK) {
     this.pool = pool ?? null;
+    lmLoad.busy = () => this.settling;
     this.lease = pool?.join('landmarks', { reclaim: (bytes) => { this.reclaim(bytes); } }) ?? null;
   }
   get detailScale() { return this.lease?.detailScale ?? 1; }

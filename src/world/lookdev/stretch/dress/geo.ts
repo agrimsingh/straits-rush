@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { parkBuilder } from '../../../../perf/mem/dressing/park';
 import { HERO_MATS, type HeroMat } from '../../../buildings/hero/api';
 
 export type V = [number, number, number];
@@ -111,6 +112,7 @@ export class Buf {
     g.setAttribute('dLight', new THREE.InterleavedBufferAttribute(ib, 4, 16));
     g.setIndex(new THREE.BufferAttribute(this.idx.slice(0, this.ni), 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
+    parkBuilder(this, g, 'a', 'dressing builder', 'typed');
     return g;
   }
 }

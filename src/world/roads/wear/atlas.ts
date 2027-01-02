@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../perf/mem/loaders/trim';
 import { assetIO } from '../../../core/assets-io';
 import { guardedRead } from '../../../core/guardedAsset';
 import type { Quality } from '../kit/layer';
@@ -26,7 +27,7 @@ export async function loadDecals(renderer: THREE.WebGLRenderer, q: Quality = 'hi
     const b = await pending, v = new DataView(b), download = b.byteLength;
     if (b.byteLength < 64 || v.getUint32(0, true) !== 0x58544bab || v.getUint32(32, true) !== DECAL_COUNT) return null;
     const L = (loader = new KTX2Loader().detectSupport(renderer));
-    const t = await new Promise<THREE.CompressedArrayTexture>((ok, no) => L.parse(b, (x) => ok(x as THREE.CompressedArrayTexture), no));
+    const t = await new Promise<THREE.CompressedArrayTexture>((ok, no) => L.parse((q === 'medium' || q === 'low') && v.getUint32(20, true) > 256 ? pretrimKtx(b, v.getUint32(20, true) >> 1, true) : b, (x) => ok(x as THREE.CompressedArrayTexture), no));
     const lean = q === 'medium' || q === 'low';
     let mips = t.mipmaps as { data: Uint8Array; width: number; height: number }[];
     if (lean && mips.length > 1 && mips[0].width > 256) {

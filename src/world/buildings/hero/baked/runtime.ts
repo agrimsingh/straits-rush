@@ -1,7 +1,8 @@
 // Runtime for whole-building Blender bakes: one PBR material over a unique atlas, lit by baked maps.
 import { releaseAfterUpload } from '../../../../core/releaseCopy';
 import * as THREE from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../../perf/mem/loaders/trim';
 import { assetIO } from '../../../../core/assets-io';
 import { extendMaterial, inject } from '../../../../render/lighting/shared/shader';
 import { inflate } from '../decode';
@@ -168,7 +169,7 @@ async function loadMaps(b: BakedEntry, host: BakedHost, max: number): Promise<Sh
       const buf = await assetIO.read(HERO_DIR + f); let t: THREE.Texture;
       if (f.endsWith('.ktx2')) {
         if (!k) { k = new KTX2Loader(); if (host.renderer) k.detectSupport(host.renderer); else (k as any).workerConfig = { astcSupported: false, astcHDRSupported: false, etc1Supported: false, etc2Supported: false, dxtSupported: false, bptcSupported: false, pvrtcSupported: false }; }
-        const c = await new Promise<THREE.CompressedTexture>((ok, no) => k!.parse(buf, (x) => ok(x as THREE.CompressedTexture), no));
+        const c = await new Promise<THREE.CompressedTexture>((ok, no) => k!.parse(pretrimKtx(buf, max), (x) => ok(x as THREE.CompressedTexture), no));
         let mips = c.mipmaps as { data: Uint8Array; width: number; height: number }[];
         while (mips.length > 1 && Math.max(mips[0].width, mips[0].height) > max) mips = mips.slice(1);
         c.mipmaps = mips; c.image = { width: mips[0].width, height: mips[0].height };

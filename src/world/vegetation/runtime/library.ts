@@ -1,7 +1,8 @@
 /** Loads atlases and models off the main thread and packs foliage and bark into separate texture arrays. */
 import { CompressedArrayTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RepeatWrapping, RGBAFormat, SRGBColorSpace } from 'three';
 import type { CompressedTexture, WebGLRenderer } from 'three';
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { KTX2Loader } from '../../../perf/mem/loaders/ktx2';
+import { pretrimKtx } from '../../../perf/mem/loaders/trim';
 import { fingerprint, KTX_INDEX, ktxFamilyIndex, ktxPath, type KtxEntry, type KtxIndex } from './compressed';
 import { host } from '../core/env';
 import { atlasPath, modelPath, type AtlasManifest, type SpeciesDef } from '../core/model';
@@ -191,7 +192,7 @@ export interface LaterModels {
 interface Chain { mips: Img[]; format: number }
 
 async function decodeKtx(loader: KTX2Loader, buf: ArrayBuffer, size: number): Promise<Chain> {
-  const t = await new Promise<CompressedTexture>((ok, no) => loader.parse(buf, ok, no));
+  const t = await new Promise<CompressedTexture>((ok, no) => loader.parse(pretrimKtx(buf, size), ok, no));
   if (t.format === (RGBAFormat as number)) throw new Error('no compressed format');
   const all = (t.mipmaps as unknown as { data: Uint8Array; width: number; height: number }[]).map((m) => ({ w: m.width, h: m.height, data: m.data }));
   const k = all.findIndex((m) => m.w === size && m.h === size);

@@ -17,6 +17,7 @@ Output: `out/qa/report.json`, `report.md`, `contact-sheet.jpg`, `shots/`, `logs/
 - **sim**: AI races on every track; NaN, determinism and progress.
 - **browser**: production build in Chrome. Races, free roam, day/night/rain, restart leaks, every quality tier, keyboard driving, landmark views, sandboxes, standalone pages and, once a real UI exists, the menu. Full mode visits every race track and landmark view and boots each tier fresh. Checks for blank frames, console errors and long frames. Frame timing starts once live frames are flowing and records at least five intervals, giving up after 30 s, so one slow frame after loading or a tier switch doesn't count as a stopped game.
 - **eval**: runs checks contributed by `tools/eval`.
+- **memory** (opt-in with `--memory` or `--only=memory`): peak Chrome renderer + GPU process memory of the first race against `memory-budget.json`. Also runs alone as `npm run qa:memory`. See [MEMORY.md](MEMORY.md).
 
 ## Reusing tools/eval
 Eval commands named `gate`, `smoke`, `regress` or `regression` (`tools/eval/<name>/command.ts`) run automatically, and `--eval=<command>` adds others. An npm script named `eval:gate` (or `eval:smoke`, `eval:check`, `eval:quick`) is run as part of the gate. For more control add `tools/eval/gate.json`:

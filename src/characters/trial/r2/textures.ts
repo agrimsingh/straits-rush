@@ -1,3 +1,5 @@
+import { bc3 } from '../../../perf/mem/crowds/formats';
+import { fixed } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { imageSize } from '../../../world/engine/assets/textures';
 import type { Mip } from '../../../world/landmarks/_kit/texpack/bc';
@@ -28,12 +30,15 @@ export async function loadAtlas(r: THREE.WebGLRenderer | undefined, buf: ArrayBu
   let img: Img = await decodeImage(buf, 'atlas.webp', 8192);
   let tex: THREE.Texture, bytes: number, format = 'rgba8';
   const kind: AtlasKind = half ? (srgb ? 'opaque' : 'grey') : !srgb ? 'data' : cutout ? 'cutout' : 'albedo';
-  const mips = !raw && canCompress(r) ? await pack({ img, kind, scale }).catch(() => null) : null;
+  let mips = !raw && canCompress(r) ? await pack({ img, kind, scale }).catch(() => null) : null;
   if (mips) {
-    tex = new THREE.CompressedTexture(mips as any, mips[0]!.width, mips[0]!.height, (half ? THREE.RGB_S3TC_DXT1_Format : kind === 'cutout' ? THREE.RGBA_S3TC_DXT1_Format : THREE.RGBA_S3TC_DXT5_Format) as THREE.CompressedPixelFormat);
+    if (!half && kind !== 'cutout') ({ tex, mips, format } = bc3(mips));
+    else {
+      tex = new THREE.CompressedTexture(mips as any, mips[0]!.width, mips[0]!.height, (half ? THREE.RGB_S3TC_DXT1_Format : THREE.RGBA_S3TC_DXT1_Format) as THREE.CompressedPixelFormat);
+      format = half ? 'bc1' : 'bc1a';
+    }
     tex.generateMipmaps = false;
     bytes = mips.reduce((s, m) => s + m.data.byteLength, 0);
-    format = half ? 'bc1' : kind === 'cutout' ? 'bc1a' : 'bc3';
   } else {
     if (!img.data.byteLength) img = await decodeImage(buf, 'atlas.webp', 8192);
     if (!raw) img = resize(img, ...fitSize(img.w, img.h, scale));
@@ -45,7 +50,7 @@ export async function loadAtlas(r: THREE.WebGLRenderer | undefined, buf: ArrayBu
   tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
   tex.anisotropy = srgb ? 4 : 1; tex.needsUpdate = true;
-  return { tex, bytes, format };
+  return { tex: raw ? tex : fixed(tex, 'atlas'), bytes, format };
 }
 
 export function loadAtlases(r: THREE.WebGLRenderer | undefined, albedo: ArrayBuffer, relief: ArrayBuffer, raw: boolean, budget = ATLAS_BUDGET) {

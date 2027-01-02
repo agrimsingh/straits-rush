@@ -1,3 +1,5 @@
+import { atlasLookup, grown, nextRows, resizeTexture, startRows } from '../../../perf/mem/buildings/grow';
+import { shedTile, shedTileUv } from '../../../perf/mem/buildings/tile';
 import { releaseAfterUpload } from '../../../core/releaseCopy';
 import * as THREE from 'three';
 import { PBR_HOSTS } from '../../../render/materials/pbr/config';
@@ -22,12 +24,15 @@ const ROW = 85; // facades per texture row (85 * 12 texels)
 class FacadeTable {
   data: Float32Array; tex: THREE.DataTexture; free: [number, number][];
   constructor(public rows = 500) {
-    this.data = new Float32Array(rows * 1024 * 4);
+    this.have = startRows(rows, 64);
+    this.data = new Float32Array(this.have * 1024 * 4);
     this.free = [[0, rows * ROW]];
-    this.tex = new THREE.DataTexture(this.data, 1024, rows, THREE.RGBAFormat, THREE.FloatType);
+    this.tex = new THREE.DataTexture(this.data, 1024, this.have, THREE.RGBAFormat, THREE.FloatType);
     this.tex.needsUpdate = true;
     this.tex.onUpdate = () => { this.full = false; this.dirty.clear(); };
   }
+  /** rows held in memory */
+  private have: number;
   private full = true;
   private dirty = new Set<number>();
   private users = new Set<unknown>();
@@ -53,6 +58,8 @@ class FacadeTable {
     const i = this.free.findIndex((f) => f[1] >= n);
     if (i < 0) return -1;
     const s = this.free[i][0]; this.free[i][0] += n; this.free[i][1] -= n; if (!this.free[i][1]) this.free.splice(i, 1);
+    const need = Math.ceil((s + n) / ROW);
+    if (need > this.have) { this.have = nextRows(this.have, need, this.rows, 64); this.data = grown(this.data, this.have * 4096); resizeTexture(this.tex, this.data, 1024, this.have); this.full = true; this.dirty.clear(); }
     for (let k = 0; k < n; k++) { const q = s + k; this.data.set(src.subarray(k * FACADE_FLOATS, (k + 1) * FACADE_FLOATS), (Math.floor(q / ROW) * 1024 + (q % ROW) * FACADE_TEXELS) * 4); } this.touch(Math.floor(s / ROW), Math.floor((s + n - 1) / ROW));
     return s;
   }
@@ -142,7 +149,7 @@ export class BuildingMaterials {
       apply: (s) => {
         s.vertexShader = inject(inject(s.vertexShader, 'common', 'attribute vec2 bUv; attribute vec4 bTint; attribute vec4 bKind; varying vec2 vTUv; varying vec4 vTCol;'), 'begin_vertex', 'vTUv = bUv; vTCol = vec4(pow(bTint.rgb, vec3(2.2)), bKind.z / 60.0);');
         let f = inject(s.fragmentShader, 'common', 'uniform sampler2D bAtlas; uniform vec4 bEnv; varying vec2 vTUv; varying vec4 vTCol;');
-        f = inject(f, 'map_fragment', `float tc = texture2D(bAtlas, vTUv).r; diffuseColor = vec4(vTCol.rgb, ${this.atlas.sdf ? 'clamp((tc - 0.5) / max(fwidth(tc), 0.01) + 0.5, 0.0, 1.0)' : 'tc'});`);
+        f = inject(f, 'map_fragment', `float tc = ${atlasLookup('texture2D(bAtlas, vTUv).r')}; diffuseColor = vec4(vTCol.rgb, ${this.atlas.sdf ? 'clamp((tc - 0.5) / max(fwidth(tc), 0.01) + 0.5, 0.0, 1.0)' : 'tc'});`);
         f = inject(f, 'emissivemap_fragment', 'totalEmissiveRadiance = vTCol.rgb * vTCol.a * smoothstep(0.1, 0.5, bEnv.x) * bEnv.z;');
         s.fragmentShader = f;
       },
@@ -196,6 +203,8 @@ export class BuildingMaterials {
     ];
     const mk = (idx: Uint32Array) => { const g = new THREE.BufferGeometry(); for (const [n, a] of attrs) g.setAttribute(n, a); g.setIndex(new THREE.BufferAttribute(idx, 1)); return g; };
     const geo = mk(d.idx); geo.computeBoundingSphere(); geo.computeBoundingBox();
+    const bytes = d.pos.byteLength + d.nrm.byteLength + d.uv.byteLength + d.tint.byteLength + d.kind.byteLength + d.slot.byteLength + d.idx.byteLength;
+    shedTile(d, attrs, deferText);
     const mesh = new THREE.Mesh(geo, shadows ? this.opaque : this.far); mesh.castShadow = shadows; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; mesh.name = 'buildings';
     group.add(mesh);
     const patches = new Set<CloseHandle>(), openNow = new Map<string, OpenMode>();
@@ -235,6 +244,7 @@ export class BuildingMaterials {
         tgeo = mk(offParts.size ? textIdx(new Uint32Array(keep.length)) : Uint32Array.from(keep)); tgeo.boundingSphere = geo.boundingSphere; tgeo.boundingBox = geo.boundingBox;
         const tm = new THREE.Mesh(tgeo, this.text); tm.matrixAutoUpdate = false; tm.receiveShadow = true; tm.name = 'buildings-text'; group.add(tm);
       }
+      shedTileUv(d, attrs[2][1], deferText);
       return true;
     };
     if (d.texts.length) { if (deferText) this.textJobs.push({ step }); else { step(Infinity); this.atlas.flush(); } }
@@ -296,7 +306,7 @@ export class BuildingMaterials {
         }
         return true;
       },
-      bytes: d.pos.byteLength + d.nrm.byteLength + d.uv.byteLength + d.tint.byteLength + d.kind.byteLength + d.slot.byteLength + d.idx.byteLength,
+      bytes,
       dispose: () => {
         dead = true; for (const h of [...patches]) h.dispose(); group.removeFromParent(); for (const p of proxies.values()) p.geometry.dispose();
         geo.dispose(); tgeo?.dispose(); this.table.release(base, nF); for (const t of held) this.atlas.release(t);

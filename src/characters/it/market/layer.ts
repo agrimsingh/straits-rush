@@ -1,4 +1,5 @@
 /** Vendors, shoppers and people carrying bags on market streets by day, drawn with the fitted pedestrians. */
+import { freeMesh } from '../../../perf/mem/crowds/free';
 import * as THREE from 'three';
 import { assetIO } from '../../../core/assets-io';
 import { gaitFor, gaitRows } from '../../../world/crowds/people/anim';
@@ -69,6 +70,7 @@ export async function createMarket(H: Host): Promise<MarketLayer | null> {
       const [geo, A, K] = await Promise.all([decode(bm, bin!), loadAtlas(r, alb!, true, false, 1, false, true), loadAtlas(r, msk!, false, false, 1, false, true)]);
       tailor(bm, geo);
       const batch = new Batch(bm, geo, A.tex, K.tex, 32, 60000, H.cascades, marketProps().filter(([n]) => /fan|skewers|carrierR|trinket/.test(n)));
+      freeMesh(geo, 'market'); batch.settle();
       batch.mesh.name = 'characters-market';
       batch.thrift(H.save ?? null);
       H.host.root.add(batch.mesh, batch.caster);

@@ -1,4 +1,6 @@
 /** Finds the shirt on each grandstand body, so a team colour covers all of it and nothing else. Node-safe. */
+import { crowdSave } from '../../../perf/mem/crowds/free';
+import { leanKitMap } from '../../../perf/mem/crowds/kit';
 import type { Pose } from '../stands/layout';
 
 /** Bodies in long coats, patterned tops or headscarves that run into the shirt. */
@@ -34,6 +36,7 @@ export interface Kit {
 
 /** Finds the shirt of every body in the crowd's atlas. */
 export function kitMap(col: ArrayLike<number>, cloth: ArrayLike<number>, W: number, poses: Pose[], boxes: Box[]): Kit {
+  if (crowdSave()) return leanKitMap(col, cloth, W, poses, boxes);
   const out = new Uint8Array(cloth), cover = new Float32Array(poses.length);
   poses.forEach((q, b) => {
     const box = boxes[b]!, { x0, x1, k, ox, oy } = box, hip = q.hip[1]!, neck = q.neck[1]!;
